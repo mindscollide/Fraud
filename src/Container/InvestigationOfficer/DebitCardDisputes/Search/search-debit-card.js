@@ -33,6 +33,7 @@ import {
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchDebitCardDispute = () => {
   var cnic = localStorage.getItem("cnic");
@@ -323,6 +324,7 @@ const SearchDebitCardDispute = () => {
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchDebitCardDisputes(searchData, State));
   };
 

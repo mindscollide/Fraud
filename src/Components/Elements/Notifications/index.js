@@ -1,12 +1,45 @@
 import { useEffect } from "react";
 import { notification } from "antd";
 import { BellFilled, CloseOutlined } from "@ant-design/icons";
+import {
+  NOT_FOUND_MESSAGE,
+  NOT_FOUND_KEY,
+  isNotFoundMessage,
+} from "../../../Common/Functions/messages";
 
 const Message = {
   success: "success",
   error: "error",
   info: "info",
   warning: "warning",
+};
+
+// The one place a notification is built. "No Records Found" / "Record Not
+// Found" (whatever the backend or a page says) always reads "Records Not
+// Found" and shares one key, so the page's own notification and the global
+// one for the same search show as a single toast.
+const showNotification = (message, onClose) => {
+  const notFound = isNotFoundMessage(message);
+  const text = notFound ? NOT_FOUND_MESSAGE : message;
+  // longer messages stay up longer so the whole text can be read
+  const length = typeof text === "string" ? text.length : 0;
+  const duration = Math.min(8, Math.max(3.5, length / 14));
+  notification.open({
+    ...(notFound ? { key: NOT_FOUND_KEY } : {}),
+    message: text,
+    placement: "topRight",
+    duration,
+    icon: (
+      <span className="app-notification-icon">
+        <BellFilled />
+      </span>
+    ),
+    closeIcon: <CloseOutlined />,
+    className: "app-teal-notification",
+    // drives the time-left bar along the bottom (see App.less)
+    style: { "--notification-duration": `${duration}s` },
+    onClose,
+  });
 };
 
 // Kept as a controlled component with the exact same {setOpen, open, message}
@@ -27,24 +60,7 @@ const Notification = ({ setOpen, open, message }) => {
 
   useEffect(() => {
     if (open && message !== "") {
-      // longer messages stay up longer so the whole text can be read
-      const text = typeof message === "string" ? message : "";
-      const duration = Math.min(8, Math.max(3.5, text.length / 14));
-      notification.open({
-        message,
-        placement: "topRight",
-        duration,
-        icon: (
-          <span className="app-notification-icon">
-            <BellFilled />
-          </span>
-        ),
-        closeIcon: <CloseOutlined />,
-        className: "app-teal-notification",
-        // drives the time-left bar along the bottom (see App.less)
-        style: { "--notification-duration": `${duration}s` },
-        onClose: handleClose,
-      });
+      showNotification(message, handleClose);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, message]);
@@ -52,4 +68,4 @@ const Notification = ({ setOpen, open, message }) => {
   return null;
 };
 
-export { Notification, Message };
+export { Notification, Message, showNotification };

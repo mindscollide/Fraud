@@ -9,6 +9,8 @@ import {SomeThingWentWrongRemove} from '../../store/actions/ui-actions'
 import { useNavigate } from "react-router-dom";
 import Helper from "../../Common/Functions/history_logout";
 import { preloadLookups } from "../../store/actions/lookup-actions";
+import { showNotification } from "../../Components/Elements/Notifications";
+import { NOT_FOUND_MESSAGE } from "../../Common/Functions/messages";
 const Dashboard = () => {
   const state = useSelector((state) => state);
   const navigate = useNavigate();
@@ -36,6 +38,12 @@ const Dashboard = () => {
       setLoad(false);
     }
   }, [reports.isLoading]);
+  // a search the user ran found nothing (store/not-found-middleware.js)
+  useEffect(() => {
+    if (ui.NotFoundCount > 0) {
+      showNotification(NOT_FOUND_MESSAGE);
+    }
+  }, [ui.NotFoundCount]);
   useEffect(() => {
     if (ui.SomeThingWentWrong===true) {
       setOpen({

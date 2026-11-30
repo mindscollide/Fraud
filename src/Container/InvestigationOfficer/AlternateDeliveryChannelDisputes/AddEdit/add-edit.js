@@ -134,7 +134,8 @@ const AddEditADCDispute = () => {
   //DataRangeHandler
   const [clearDateSelect, setDateClearSelect] = useState("");
   const date2 = moment().format("YYYYMMDD");
-  const previousYearDate = moment().subtract(12, "months").format("YYYYMMDD");
+  // default range: the last 6 months (the backend finds nothing for From = To = today)
+  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
 
   const [State, setState] = useState({
     FromDate: previousYearDate,

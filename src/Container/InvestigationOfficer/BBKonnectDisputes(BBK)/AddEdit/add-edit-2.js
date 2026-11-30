@@ -541,6 +541,7 @@ const AddEditBBKDispute2 = () => {
                       />
                     </div>
                     <div className="u-margin-top-20px" />
+                    <div className="dateRangePicker">
                     <StartToEndDate
                       size="large"
                       change={setDate}
@@ -559,6 +560,7 @@ const AddEditBBKDispute2 = () => {
                       DateRange={true}
                       required
                     />
+                    </div>
                   </>
                 ) : null}
               </>
@@ -581,6 +583,7 @@ const AddEditBBKDispute2 = () => {
                   click={accountSearch2Handler}
                 />
                 <div className="u-margin-top-20px" />
+                <div className="dateRangePicker">
                 <StartToEndDate
                   size="large"
                   change={setDate}
@@ -599,6 +602,7 @@ const AddEditBBKDispute2 = () => {
                   className="DatePickerDC"
                   required
                 />
+                </div>
               </>
             ) : (
               <>
