@@ -328,7 +328,7 @@ const SearchADCD = () => {
   const View = (e, value) => {
     localStorage.setItem(
       "ReferenceNumber",
-      JSON.stringify(value.refrenceNumber)
+      JSON.stringify(value.refrenceNumber),
     );
     localStorage.setItem("CNICNumber", JSON.stringify(value.cnicNumber));
     localStorage.removeItem("CaseStatus");
@@ -348,7 +348,7 @@ const SearchADCD = () => {
 
     localStorage.setItem(
       "ReferenceNumber",
-      JSON.stringify(value.refrenceNumber)
+      JSON.stringify(value.refrenceNumber),
     );
     localStorage.removeItem("CaseStatus");
     setCaseStatus("");
@@ -471,7 +471,7 @@ const SearchADCD = () => {
             onClick={() => {
               let disputeID = record.pK_ADCDID;
               dispatch(
-                GetDisputeStatusADC(disputeID, showModal, setAction, actions)
+                GetDisputeStatusADC(disputeID, showModal, setAction, actions),
               );
             }}
             className="icon-edit-list icon-size-one beachGreen u-cursor-pointer"
@@ -510,6 +510,7 @@ const SearchADCD = () => {
       key: "creationDate",
       align: "center",
       render: (text) => DateDisplayFormat(text),
+      width: 100,
       // width: "3%",
     },
     {
@@ -518,44 +519,39 @@ const SearchADCD = () => {
       key: "creationDate",
       align: "center",
       render: (text) => TimeAndDisplayFormat(text),
+      width: 80,
       // width: "3%",
+      width: 80,
     },
     {
       title: "Status",
       dataIndex: "statusDescription",
       key: "statusDescription",
       align: "center",
+      width: 80,
     },
     {
       title: "Reason",
       dataIndex: "reason",
       key: "reason",
       align: "center",
+      width: 200,
     },
     {
       title: "Description",
       dataIndex: "comments",
       key: "comments",
       align: "center",
+      width: 200,
     },
     {
       title: "Action By",
       dataIndex: "userName",
       key: "userName",
       align: "center",
+      width: 150,
     },
   ];
-
-  // const okayButtonProp = {
-  //   primaryButton: {
-  //     text: "Close",
-  //     class: "btnBorderStyledBeach",
-  //     click: () => handleCancel(),
-  //   },
-  //   secondaryButton: {
-  //     text: "",
-  //   },
-  // };
 
   useEffect(() => {
     if (
@@ -603,7 +599,7 @@ const SearchADCD = () => {
     setCaseStatusOptions(
       caseStatus.map((data, index) => {
         return data.statusDescription;
-      })
+      }),
     );
   }, [setupForms.StatusData]);
 
@@ -639,7 +635,7 @@ const SearchADCD = () => {
     setCity(
       valueCity.map((data, index) => {
         return data.name;
-      })
+      }),
     );
   }, [setupForms.CityData]);
 
@@ -875,7 +871,7 @@ const SearchADCD = () => {
       <Modal
         closeModal={handleCancel}
         modalState={isModalVisible}
-        width={700}
+        width={1000}
         modalTitle={<Title level={3}>View Status History</Title>}
       >
         {/* this data will be pass to modal when View Approval Icon will be clicked */}

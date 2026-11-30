@@ -156,7 +156,7 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
@@ -182,7 +182,7 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
@@ -238,7 +238,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
         ...state,
         SearchCreditCardDisputeData: [],
         GetCreditCardDisputesData: action.response,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         Loading: false,
       };
 
@@ -308,7 +311,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetCreditCardDisputesForEditByCnicAndRefrenceNumberData:
           action.response,
       };
@@ -382,7 +388,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusCCData: newData,
         ShowNotification: true,
       };
@@ -409,7 +418,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusDCData: newDataDC,
         ShowNotification: true,
       };
@@ -436,7 +448,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusADCData: newDataADC,
         ShowNotification: true,
       };
@@ -482,7 +497,7 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
@@ -595,7 +610,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetDebitCardDisputesData: action.response,
       };
 
@@ -800,7 +818,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetADCDisputesForEditData: action.response,
         SearchADCDisputesData: [],
         GetADCDisputesForViewData: [],
@@ -855,7 +876,7 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
@@ -876,7 +897,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetADCDisputesForViewData: action.response,
         SearchADCDisputesData: [],
         GetADCDisputesForEditData: [],
@@ -1045,21 +1069,28 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return { ...state, Loading: true };
 
     case actions.SEARCH_BBKDISPUTE_UNIT_SUCCESS:
+      console.log("SEARCH_BBKDISPUTE_UNIT_SUCCESS", action.response);
+
       let SearchBBKonnectDisputeArray = action.response.bbKonnectDisputes.map(
         (item, index) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         SearchBBKDisputeData: SearchBBKonnectDisputeArray,
       };
 
     case actions.SEARCH_BBKDISPUTE_UNIT_FAIL:
+      console.log("SEARCH_BBKDISPUTE_UNIT_FAIL", action.response);
+
       return {
         ...state,
         Loading: false,
@@ -1087,7 +1118,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetBBKDisputesData: action.response,
       };
 
@@ -1111,7 +1145,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetBBKDisputesForEditByCnicAndRefrenceNumberData: action.response,
       };
 
@@ -1218,7 +1255,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusBBKData: newDataBBK,
         ShowNotification: true,
       };
@@ -1283,7 +1323,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusGlobalData: newDataGlobal,
         ShowNotification: true,
       };
@@ -1307,12 +1350,15 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
         (item, index) => ({
           ...item,
           key: index,
-        })
+        }),
       );
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusSAPendingForDeletionData: newDataSAPendingForDeletion,
         ShowNotification: true,
       };
@@ -1407,12 +1453,15 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         SearchNonApiDisputesData: SearchNonApiDisputeArray,
       };
 
@@ -1431,7 +1480,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetNonApiDisputesData: action.response,
       };
 
@@ -1455,7 +1507,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetNonApiDisputesForEditByCnicAndRefrenceNumberData: action.response,
       };
 
@@ -1494,7 +1549,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetApprovalStatusNONAPIData: newDataNONAPI,
         ShowNotification: true,
       };
@@ -1531,7 +1589,7 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
@@ -1551,7 +1609,7 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
         ...state,
         Loading: false,
         ResponseMessage: action.response.responseMessage,
-        SearchNDDisputeData: [],
+        SearchNDDisputeData: action.response.negativeDispute,
         ShowNotification: true,
       };
 

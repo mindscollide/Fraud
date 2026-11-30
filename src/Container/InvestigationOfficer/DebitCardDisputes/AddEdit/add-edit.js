@@ -10,6 +10,7 @@ import {
   StartToEndDate,
   GroupedButtons,
   Modal,
+  SelectBox,
 } from "../../../../Components/Elements";
 import { useSelector, useDispatch } from "react-redux";
 import {
@@ -183,7 +184,7 @@ const AddEditDebitCardDispute = () => {
         GetTransactionDetailsByAccountAndCnicDC({
           AccountNumber: accountNumber,
           CNIC: inputData,
-        })
+        }),
       );
     }
   };
@@ -416,7 +417,7 @@ const AddEditDebitCardDispute = () => {
                     {/* SRS 14.1.1: the date range (default 6 months back)
                         goes with the account choice; Proceed on "create a
                         new record?" searches IRIS with it */}
-                    <div className="dateRangePicker u-margin-top-15px u-display-flex u-justify-content-space-between">
+                    {/* <div className="dateRangePicker u-margin-top-15px u-display-flex u-justify-content-space-between">
                       <StartToEndDate
                         size="large"
                         change={setDate}
@@ -433,6 +434,32 @@ const AddEditDebitCardDispute = () => {
                         }
                         className="DatePickerDC"
                         DateRange={true}
+                        required
+                      />
+                    </div> */}
+
+                    {/* SRS 14.1.1: date range (default 6 months back → today) shown together
+    with the account dropdown; the user can edit it before searching */}
+                    <div
+                      className="dateRangePicker u-margin-top-15px"
+                      style={{ width: "100%" }}
+                    >
+                      <StartToEndDate
+                        size="large"
+                        DateRange
+                        change={setDate}
+                        key={clearDateSelect}
+                        startvalue={
+                          State.FromDate !== null && State.FromDate !== ""
+                            ? DateDisplayFormat(State.FromDate)
+                            : null
+                        }
+                        endvalue={
+                          State.ToDate !== null && State.ToDate !== ""
+                            ? DateDisplayFormat(State.ToDate)
+                            : null
+                        }
+                        className="DatePickerDC"
                         required
                       />
                     </div>

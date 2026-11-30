@@ -1464,6 +1464,22 @@ const AddNewCustomerDetailsDC = () => {
   const TransactionDeatilHandlerChange = (e) => {
     let name = e.target.name;
     let value = e.target.value;
+    const NO_DASH_FIELDS = [
+      "ApprovalCode",
+      "ARN",
+      "POSMode",
+      "CategoryCodeMCC",
+      "MerchantID",
+      "AcquirerTerminalID",
+      "AcquirerID",
+    ];
+    if (NO_DASH_FIELDS.includes(name)) {
+      setTrsDetails((prev) => ({
+        ...prev,
+        [name]: value.replace(/-/g, "").trimStart(),
+      }));
+      return;
+    }
     if (
       name !== "TransactionDate" &&
       name !== "OtherBankAccountNumber" &&
@@ -1473,28 +1489,13 @@ const AddNewCustomerDetailsDC = () => {
       name !== "TransactionAmountOtherCurrency" &&
       name !== "DisputeAmount" &&
       name !== "MerchantName" &&
-      // name !== "MerchantID" &&
       name !== "MerchantCity" &&
-      // name !== "CategoryCodeMCC" &&
-      name !== "AcquirerID" &&
-      name !== "AcquirerTerminalID" &&
       name !== "ON_OFF_US" &&
       (value !== "" || value === false)
     ) {
-      // setTrsDetails({
-      //   ...trsDetails,
-      //   [name]: value.trimStart(),
-      // });
-
       setTrsDetails({
         ...trsDetails,
-        [name]:
-          name === "ApprovalCode" ||
-          name === "ARN" ||
-          name === "POSMode" ||
-          name === "CategoryCodeMCC"
-            ? value.replace(/-/g, "").trimStart()
-            : value.trimStart(),
+        [name]: value.trimStart(),
       });
     } else if (name === "ON_OFF_US") {
       setTrsDetails({
@@ -1535,61 +1536,6 @@ const AddNewCustomerDetailsDC = () => {
         });
       }
     } else if (name === "OtherBankBranchCode" && value === "") {
-      setTrsDetails({
-        ...trsDetails,
-        [name]: "",
-      });
-    }
-    // else if (name === "MerchantID" && value !== "") {
-    //   var valueCheck = value.replace(/[^\d-]/g, "");
-    //   if (valueCheck != "") {
-    //     setTrsDetails({
-    //       ...trsDetails,
-    //       [name]: valueCheck,
-    //     });
-    //   }
-    // } else if (name === "MerchantID" && value === "") {
-    //   setTrsDetails({
-    //     ...trsDetails,
-    //     [name]: "",
-    //   });
-    // }
-    // else if (name === "CategoryCodeMCC" && value !== "") {
-    //   var valueCheck = value.replace(/[^\d-]/g, "");
-    //   if (valueCheck != "") {
-    //     setTrsDetails({
-    //       ...trsDetails,
-    //       [name]: valueCheck,
-    //     });
-    //   }
-    // } else if (name === "CategoryCodeMCC" && value === "") {
-    //   setTrsDetails({
-    //     ...trsDetails,
-    //     [name]: "",
-    //   });
-    // }
-    else if (name === "AcquirerID" && value !== "") {
-      var valueCheck = value.replace(/[^\d-]/g, "");
-      if (valueCheck != "") {
-        setTrsDetails({
-          ...trsDetails,
-          [name]: valueCheck,
-        });
-      }
-    } else if (name === "AcquirerID" && value === "") {
-      setTrsDetails({
-        ...trsDetails,
-        [name]: "",
-      });
-    } else if (name === "AcquirerTerminalID" && value !== "") {
-      var valueCheck = value.replace(/[^\d-]/g, "");
-      if (valueCheck != "") {
-        setTrsDetails({
-          ...trsDetails,
-          [name]: valueCheck,
-        });
-      }
-    } else if (name === "AcquirerTerminalID" && value === "") {
       setTrsDetails({
         ...trsDetails,
         [name]: "",
@@ -3761,7 +3707,7 @@ const AddNewCustomerDetailsDC = () => {
                 value={trsDetails.MerchantID}
                 change={TransactionDeatilHandlerChange}
                 fullWidth
-                textLength={20}
+                textLength={6}
               />
             </Col>
             <Col lg={6} md={6} sm={24} xs={24}>
@@ -4183,17 +4129,6 @@ const AddNewCustomerDetailsDC = () => {
                 value={caseDecisionValue}
                 change={CaseDecisionHandler}
               />
-              {/* <TextField
-                fullWidth
-                label="Case Decision"
-                size="small"
-                autoComplete="off"
-                name="CaseDecision"
-                textLength={50}
-                maxLength={50}
-                value={DCDisputes.CaseDecision}
-                change={DCDisputeHandler}
-              /> */}
             </Col>
             <Col lg={6} md={6} sm={24} xs={24}>
               <FormattedInputs
@@ -4236,7 +4171,7 @@ const AddNewCustomerDetailsDC = () => {
                 change={DCDisputeHandler}
               />
             </Col>
-            <Col lg={6} md={6} sm={24} xs={24}>
+            <Col lg={12} md={12} sm={24} xs={24}>
               <TextField
                 fullWidth
                 label={lbl(DCDisputes.Remarks, "Remarks")}
