@@ -338,8 +338,13 @@ const SearchGlobalDisputes = (object, State) => {
     CustomerName: object.CustomerName,
     TransactionId: object.TransactionId,
     TotalTransactionAmount: object.TotalTransactionAmount,
-    fk_csid: parseInt(object.fk_csid),
-    FK_CTID: parseInt(object.FK_CTID),
+    // Callers that leave these out (the edit pages' refresh after a save)
+    // used to send NaN -> null, which Fraud_Approval failed to read.
+    // Defaults match the backend's: any status (-1), any city (0).
+    fk_csid: Number.isNaN(parseInt(object.fk_csid))
+      ? -1
+      : parseInt(object.fk_csid),
+    FK_CTID: parseInt(object.FK_CTID) || 0,
   };
   return (dispatch) => {
     dispatch(investigationOfficerInit());
@@ -2196,10 +2201,12 @@ const SearchTransactionDetailsByAccountNumberWithCnicLookup = (object) => {
 
 // Account-number search (Debit Card / ADC / Non-API): fetch every CNIC linked to the account
 // (joint holders) so the user can pick one before the Bank Database search.
-// Resolves to the CNIC list; [] when none (the not-found modal is opened).
+// Resolves to the CNIC list; [] when none (the not-found modal is opened,
+// unless quiet: then the caller decides what to do with an empty list).
 const GetAllCnicByAccountNumber = (
   accountNumber,
-  url = InvestigationOfficerAPIDC
+  url = InvestigationOfficerAPIDC,
+  { quiet = false } = {}
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
   return (dispatch) => {
@@ -2219,7 +2226,9 @@ const GetAllCnicByAccountNumber = (
       .then(async (response) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
-          return dispatch(GetAllCnicByAccountNumber(accountNumber, url));
+          return dispatch(
+            GetAllCnicByAccountNumber(accountNumber, url, { quiet })
+          );
         }
         const result = response.data.responseResult;
         if (
@@ -2232,6 +2241,10 @@ const GetAllCnicByAccountNumber = (
           dispatch(LOADERFALSE());
           return result.cniCs;
         }
+        if (quiet) {
+          dispatch(LOADERFALSE());
+          return [];
+        }
         dispatch(
           GetAllAccountsFail(
             (result && result.responseMessage) ||
@@ -2242,7 +2255,7 @@ const GetAllCnicByAccountNumber = (
         return [];
       })
       .catch((response) => {
-        dispatch(SomeThingWentWrong(response));
+        if (!quiet) dispatch(SomeThingWentWrong(response));
         dispatch(LOADERFALSE());
         return [];
       });

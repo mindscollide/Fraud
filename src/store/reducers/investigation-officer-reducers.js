@@ -1518,11 +1518,11 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
         ...state,
         Loading: false,
         ResponseMessage:
-          action.response.responseMessage !== undefined &&
-          action.response.responseMessage !== null
-            ? action.response.responseMessage
-            : action.response,
-        ShowNotifiation: true,
+          action.response?.responseMessage ||
+          (typeof action.response === "string" && action.response) ||
+          "No Records Found",
+        SearchNDDisputeData: [],
+        ShowNotification: true,
       };
 
     case actions.SEARCH_NDB_UNIT_SUCCESS:
@@ -1541,7 +1541,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
             ? ""
             : action.response.responseMessage,
         Loading: false,
-        ShowNotifiation: true,
+        // "Record Found" needs no toast; anything else is worth showing
+        ShowNotification:
+          action.response.responseMessage !== "Record Found" &&
+          !!action.response.responseMessage,
       };
     case actions.SEARCH_NDBISPUTE_UNIT_FAIL:
       return {

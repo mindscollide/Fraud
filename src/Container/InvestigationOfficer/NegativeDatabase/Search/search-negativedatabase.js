@@ -177,14 +177,14 @@ const SearchNegativeDatabase = () => {
 
   // For Loader
   useEffect(() => {
-    if (investigationOfficer.ShowNotifiation === true) {
+    if (investigationOfficer.ShowNotification === true) {
       setOpen({
         flag: true,
         message: investigationOfficer.ResponseMessage,
       });
       dispatch(HideNotification());
     }
-  }, [investigationOfficer.ShowNotifiation]);
+  }, [investigationOfficer.ShowNotification]);
 
   useEffect(() => {
     if (investigationOfficer.SearchNDDisputeData.length > 0) {

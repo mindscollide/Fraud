@@ -6,6 +6,7 @@ import {
   Button,
   Notification,
   Loader,
+  SelectBox,
   SelectBoxWithButton,
   StartToEndDate,
   GroupedButtons,
@@ -44,7 +45,7 @@ const AddEditNONAPIDispute = () => {
   const [isCnicNo, setIsCnicNo] = useState(true);
   const [cnicFound, setCnicFound] = useState(false);
   const [account, setAccount] = useState([]);
-  const [accountNumber, setAccountNumber] = useState([]);
+  const [accountNumber, setAccountNumber] = useState("");
   const state = useSelector((state) => state);
   const { investigationOfficer } = state;
   const dispatch = useDispatch();
@@ -57,6 +58,8 @@ const AddEditNONAPIDispute = () => {
   // Account Number flow: CNICs linked to the searched account (joint holders)
   const [cnicList, setCnicList] = useState([]);
   const [selectedCnic, setSelectedCnic] = useState("");
+  // more than one CNIC linked to the account = joint account: pick one
+  const isJointAccount = cnicList.length > 1;
 
   const clearAccountResults = () => {
     setCnicList([]);
@@ -100,7 +103,7 @@ const AddEditNONAPIDispute = () => {
   // Selected Dropdown value
   const accountNumberHandler = (e, value) => {
     setAccountFound(false);
-    setAccountNumber(value);
+    setAccountNumber(value || "");
     let numberAccount = investigationOfficer.AccountsDataNONAPI;
     numberAccount.map((data, index) => {
       if (value === data) {
@@ -157,7 +160,8 @@ const AddEditNONAPIDispute = () => {
   //DataRangeHandler
   const [clearDateSelect, setDateClearSelect] = useState("");
   const date2 = moment().format("YYYYMMDD");
-  const previousYearDate = moment().subtract(12, "months").format("YYYYMMDD");
+  // default range: the last 6 months (the backend finds nothing for From = To = today)
+  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
 
   const [State, setState] = useState({
     FromDate: previousYearDate,
@@ -185,10 +189,12 @@ const AddEditNONAPIDispute = () => {
     }
   };
 
+  // Proceed on "not in System Database, create a new record?" for the
+  // CNIC + account: search the Bank Database with the date range shown
+  // under the account dropdown, which opens the new dispute form
   const newDataHAndler = async (e) => {
     await dispatch(customerFoundModal(false));
-    setAccountFound(true);
-    setBtnStatusSelect(true);
+    searchHandlerForAccount();
     // setIsModalVisible(false);
     // dispatch(RESETALLSTATE());
     // if (inputData) {
@@ -217,7 +223,7 @@ const AddEditNONAPIDispute = () => {
 
   // Search Bank Database with the account + the CNIC picked from the dropdown
   const searchHandlerForAccountCnic = () => {
-    if (!selectedCnic) return;
+    if (!selectedCnic || !State.FromDate || !State.ToDate) return;
     localStorage.setItem("State", JSON.stringify(State));
     localStorage.setItem("route", JSON.stringify(2));
     let Data = {
@@ -253,6 +259,9 @@ const AddEditNONAPIDispute = () => {
   const cnicSearchHandler = () => {
     // dispatch(GetTransactionDetailsByCnicNONAPI(inputData));
     // setAccountNumber("");
+    // a new CNIC: drop the previous one's accounts
+    setAccount([]);
+    setAccountNumber("");
     if (inputData) {
       dispatch(GetAllAccountsByCnicNonAPI(inputData));
     }
@@ -315,6 +324,11 @@ const AddEditNONAPIDispute = () => {
     },
   };
   const accountSearchHandler = async () => {
+    if (!accountNumber) return;
+    if (!State.FromDate || !State.ToDate) {
+      setOpen({ flag: true, message: "Please select a date range" });
+      return;
+    }
     let Data = {
       AccountNumber: accountNumber,
       CNIC: inputData,
@@ -454,7 +468,11 @@ const AddEditNONAPIDispute = () => {
                   name="CnicNumber"
                   click={cnicSearchHandler}
                 />
-                {cnicFound ? (
+                {/* CNIC validated: account dropdown + date range (default
+                    last 6 months); the arrow stays disabled until an account
+                    is picked, and Proceed on "create a new record?" searches
+                    the Bank Database with this range */}
+                {cnicFound && account.length > 0 ? (
                   <>
                     <div className="u-margin-top-15px">
                       <SelectBoxWithButton
@@ -475,42 +493,29 @@ const AddEditNONAPIDispute = () => {
                         click={accountSearchHandler}
                         change={accountNumberHandler}
                         value={accountNumber}
-
-                        // disable={btnStatusSelect}
+                        disableButton={!accountNumber}
                       />
                     </div>
 
                     <div className="dateRangePicker u-margin-top-15px u-display-flex u-justify-content-space-between">
-                      {accountFound ? (
-                        <StartToEndDate
-                          size="large"
-                          change={setDate}
-                          key={clearDateSelect}
-                          startvalue={
-                            State.FromDate !== null && State.FromDate !== ""
-                              ? DateDisplayFormat(State.FromDate)
-                              : null
-                          }
-                          endvalue={
-                            State.ToDate !== null && State.ToDate !== ""
-                              ? DateDisplayFormat(State.ToDate)
-                              : null
-                          }
-                          className="DatePickerDC"
-                          DateRange={true}
-                          required
-                        />
-                      ) : null}
-                      {accountFound ? (
-                        <Col lg={4} md={4} sm={24}>
-                          <Button
-                            applyClass="btnDarkSolid"
-                            text="Search"
-                            className="downloadButton"
-                            click={searchHandlerForAccount}
-                          />
-                        </Col>
-                      ) : null}
+                      <StartToEndDate
+                        size="large"
+                        change={setDate}
+                        key={clearDateSelect}
+                        startvalue={
+                          State.FromDate !== null && State.FromDate !== ""
+                            ? DateDisplayFormat(State.FromDate)
+                            : null
+                        }
+                        endvalue={
+                          State.ToDate !== null && State.ToDate !== ""
+                            ? DateDisplayFormat(State.ToDate)
+                            : null
+                        }
+                        className="DatePickerDC"
+                        DateRange={true}
+                        required
+                      />
                     </div>
                   </>
                 ) : null}
@@ -535,29 +540,26 @@ const AddEditNONAPIDispute = () => {
                   click={accountSearch2Handler}
                 />
 
+                {/* Account found: date range (default last 6 months) with a
+                    Proceed icon. A joint account (more than one CNIC) also
+                    gets a CNIC dropdown above it; a single CNIC is used as is. */}
                 {cnicList.length > 0 ? (
                   <>
-                    <div className="u-margin-top-15px">
-                      <SelectBoxWithButton
-                        icon={
-                          <i className="icon-arrow-right icon-size-one"></i>
-                        }
-                        name="CNIC"
-                        applyClass="account-number"
-                        label={selectedCnic !== "" && "Select CNIC"}
-                        placeholder={"Select CNIC *"}
-                        textFieldSize="small"
-                        fullWidth
-                        autoComplete="off"
-                        required
-                        option={cnicList}
-                        click={searchHandlerForAccountCnic}
-                        change={(e, value) => setSelectedCnic(value || "")}
-                        value={selectedCnic}
-                      />
-                    </div>
+                    {isJointAccount ? (
+                      <div className="u-margin-top-15px">
+                        <SelectBox
+                          name="CNIC"
+                          label={selectedCnic !== "" ? "Select CNIC" : ""}
+                          placeholder={"Select CNIC *"}
+                          option={cnicList}
+                          value={selectedCnic}
+                          change={(e, value) => setSelectedCnic(value || "")}
+                          required
+                        />
+                      </div>
+                    ) : null}
 
-                    <div className="dateRangePicker">
+                    <div className="dateRangePicker u-margin-top-15px u-display-flex u-justify-content-space-between">
                       <StartToEndDate
                         size="large"
                         DateRange
@@ -575,6 +577,14 @@ const AddEditNONAPIDispute = () => {
                         }
                         className="DatePickerDC"
                         required
+                      />
+                      <Button
+                        applyClass="btnDarkSolid"
+                        icon={<i className="icon-arrow-right icon-size-one"></i>}
+                        click={searchHandlerForAccountCnic}
+                        disableBtn={
+                          !selectedCnic || !State.FromDate || !State.ToDate
+                        }
                       />
                     </div>
                   </>
