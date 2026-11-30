@@ -131,7 +131,7 @@ const AddEditDCDispute = () => {
       parseInt(check) === parseInt(2),
       check !== undefined,
       check !== null,
-      check !== ""
+      check !== "",
     );
     if (
       AccountNumber !== "" &&
@@ -227,7 +227,7 @@ const AddEditDCDispute = () => {
         CNIC: knownCnic(),
         From: State.FromDate,
         To: State.ToDate,
-      })
+      }),
     );
     dispatch(RESETALLSTATE());
   };
@@ -352,7 +352,7 @@ const AddEditDCDispute = () => {
       setAccount(
         numberAccount.map((data, index) => {
           return data;
-        })
+        }),
       );
     } else if (
       investigationOfficer.ResponseMessage === "No Records Found" &&

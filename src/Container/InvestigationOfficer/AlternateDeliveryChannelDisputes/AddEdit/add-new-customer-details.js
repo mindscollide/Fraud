@@ -193,7 +193,7 @@ const AddNewCustomerDetailsADC = () => {
 
   // uploadlist
   const [ListOfADCDisputeDocuments, setListOfADCDisputeDocuments] = useState(
-    []
+    [],
   );
 
   //   for current date
@@ -573,10 +573,10 @@ const AddNewCustomerDetailsADC = () => {
             var i = index;
             i = index + 1;
             return { ...item, key: i + "" };
-          }
+          },
         );
         setListOfTransactionDetailsAlreadyExsist(
-          GetTransactionDetailsByCNICArray
+          GetTransactionDetailsByCNICArray,
         );
       }
     }
@@ -588,7 +588,7 @@ const AddNewCustomerDetailsADC = () => {
     setSourceTypeName(
       nameSource.map((data, index) => {
         return data.name;
-      })
+      }),
     );
   }, [setupForms.SourceData]);
 
@@ -805,7 +805,7 @@ const AddNewCustomerDetailsADC = () => {
   // update transection data
   const update = (e, record) => {
     var objIndex = ListOfADCTransactionDetailsObjects.findIndex(
-      (obj) => obj.TransactionID === record.TransactionID
+      (obj) => obj.TransactionID === record.TransactionID,
     );
     // trsDetails, setTrsDetails
     setRecordIndex(objIndex);
@@ -1382,8 +1382,8 @@ const AddNewCustomerDetailsADC = () => {
             setTrsDetails,
             setTransactionIDError,
             setTIDErrMsg,
-            setSourceType
-          )
+            setSourceType,
+          ),
         );
       }
     } else {
@@ -1393,8 +1393,8 @@ const AddNewCustomerDetailsADC = () => {
           setTrsDetails,
           setTransactionIDError,
           setTIDErrMsg,
-          setSourceType
-        )
+          setSourceType,
+        ),
       );
     }
   };
@@ -1424,7 +1424,7 @@ const AddNewCustomerDetailsADC = () => {
   function ValidateIPaddress(ipaddress) {
     if (
       /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(
-        ipaddress
+        ipaddress,
       )
     ) {
       return true;
@@ -1463,6 +1463,8 @@ const AddNewCustomerDetailsADC = () => {
       "ApprovalCode",
       "POSMode",
       "MerchantCategoryCodeMCC",
+      "MerchantID",
+      "IMEINumber",
     ];
 
     if (NO_DASH_FIELDS.includes(name)) {
@@ -1474,18 +1476,13 @@ const AddNewCustomerDetailsADC = () => {
     }
 
     if (
-      // name !=="HBLAccountNumber" &&
       name !== "TransactionDate" &&
       name !== "BeneficiaryAccountNumber" &&
       name !== "BeneficiaryBankName" &&
       name !== "BranchCode" &&
       name !== "DisputeAmount" &&
       name !== "TransactionAmount" &&
-      // name !== "MerchantCity" &&
-      // name !== "MerchantID" &&
-      // name !== "MerchantCategoryCodeMCC" &&
       name !== "MobileNumber" &&
-      // name !== "IMEINumber" &&
       name !== "ON_OFF_US" &&
       name !== "IPAddress" &&
       (value !== "" || value === false)
@@ -1702,7 +1699,7 @@ const AddNewCustomerDetailsADC = () => {
     setSourceOfIB(
       nameSourceOfIB.map((data, index) => {
         return data.name;
-      })
+      }),
     );
   }, [setupForms.SourceOfIBChannelCreationData]);
 
@@ -2506,7 +2503,7 @@ const AddNewCustomerDetailsADC = () => {
   // Delete Upload Document
   const deleteUploadDocument = (record) => {
     const filteredItems = ListOfADCDisputeDocuments.filter(
-      (item) => item !== record
+      (item) => item !== record,
     );
     setListOfADCDisputeDocuments(filteredItems);
   };
@@ -2800,7 +2797,7 @@ const AddNewCustomerDetailsADC = () => {
             });
           } else if (data.ADCDispute.FK_CDEID !== 0) {
             dispatch(
-              SaveAndApprovedADCDisputes(data, searchData, searchDataofdate)
+              SaveAndApprovedADCDisputes(data, searchData, searchDataofdate),
             );
             let newdata2 = [...ListOfADCTransactionDetailsObjects];
             let newIdex = [];
@@ -2861,7 +2858,7 @@ const AddNewCustomerDetailsADC = () => {
               });
             } else if (data.ADCDispute.FK_CDEID !== 0) {
               dispatch(
-                SaveAndApprovedADCDisputes(data, searchData, searchDataofdate)
+                SaveAndApprovedADCDisputes(data, searchData, searchDataofdate),
               );
             }
           } else {
@@ -2939,7 +2936,7 @@ const AddNewCustomerDetailsADC = () => {
     setCaseDecision(
       valueCaseDecision.map((data, index) => {
         return data.name;
-      })
+      }),
     );
   }, [setupForms.CaseDecisionData]);
 
@@ -2968,7 +2965,7 @@ const AddNewCustomerDetailsADC = () => {
     setCity(
       valueCity.map((data, index) => {
         return data.name;
-      })
+      }),
     );
   }, [setupForms.CityData]);
 
@@ -3182,7 +3179,7 @@ const AddNewCustomerDetailsADC = () => {
                 value={trsDetails.BeneficiaryAccountNumber}
                 label={lbl(
                   trsDetails.BeneficiaryAccountNumber,
-                  "Beneficiary Account Number *"
+                  "Beneficiary Account Number *",
                 )}
                 placeholder={"Beneficiary Account Number *"}
                 change={TransactionDeatilHandlerChange}
@@ -3198,7 +3195,7 @@ const AddNewCustomerDetailsADC = () => {
                 value={trsDetails.BeneficiaryBankName}
                 label={lbl(
                   trsDetails.BeneficiaryBankName,
-                  "Beneficiary Bank Name *"
+                  "Beneficiary Bank Name *",
                 )}
                 placeholder={"Beneficiary Bank Name *"}
                 change={TransactionDeatilHandlerChange}
@@ -3269,7 +3266,7 @@ const AddNewCustomerDetailsADC = () => {
                 size="small"
                 Label={lbl(
                   trsDetails.TransactionAmount,
-                  "Transaction Amount *"
+                  "Transaction Amount *",
                 )}
                 placeholder={"Transaction Amount *"}
                 autoComplete="off"
@@ -3290,7 +3287,7 @@ const AddNewCustomerDetailsADC = () => {
                 autoComplete="off"
                 Label={lbl(
                   trsDetails.DisputeAmount,
-                  "Exposure / Dispute Amount *"
+                  "Exposure / Dispute Amount *",
                 )}
                 placeholder={"Exposure / Dispute Amount *"}
                 value={
@@ -3341,7 +3338,7 @@ const AddNewCustomerDetailsADC = () => {
                 value={trsDetails.MerchantID}
                 fullWidth
                 change={TransactionDeatilHandlerChange}
-                textLength={20}
+                textLength={6}
               />
             </Col>
             <Col lg={6} md={6} sm={24} xs={24}>
@@ -3382,7 +3379,7 @@ const AddNewCustomerDetailsADC = () => {
                 autoComplete="off"
                 label={lbl(
                   trsDetails.MerchantCategoryCodeMCC,
-                  "Merchant Category Code *"
+                  "Merchant Category Code *",
                 )}
                 placeholder={"Merchant Category Code *"}
                 value={trsDetails.MerchantCategoryCodeMCC}
@@ -3449,7 +3446,7 @@ const AddNewCustomerDetailsADC = () => {
             <Col lg={6} md={6} sm={24} xs={24}>
               {lbl(
                 trsDetails.IPAddress,
-                <p className="PlaceholderCard">IP Address *</p>
+                <p className="PlaceholderCard">IP Address *</p>,
               )}
 
               <InputMask
@@ -3535,7 +3532,7 @@ const AddNewCustomerDetailsADC = () => {
             </h1>
           </Col>
           <Row gutter={8} className="u-margin-top-22px">
-            <Col lg={6} md={6} sm={24}>
+            <Col lg={5} md={5} sm={24}>
               <DatePicker
                 label={lbl(ADCDisputes.CaseReceivedDate, "Case Received Date")}
                 placeholder={"Case Received Date"}
@@ -3553,13 +3550,13 @@ const AddNewCustomerDetailsADC = () => {
                 // defaultValue="{moment()}"
               />
             </Col>
-            <Col lg={6} md={6} sm={24}>
+            <Col lg={5} md={5} sm={24}>
               <TextField
                 fullWidth
                 autoComplete="off"
                 label={lbl(
                   ADCDisputes.CaseReceivedChannel,
-                  "Case Received Channel"
+                  "Case Received Channel",
                 )}
                 placeholder={"Case Received Channel"}
                 value={ADCDisputes.CaseReceivedChannel}
@@ -3570,26 +3567,30 @@ const AddNewCustomerDetailsADC = () => {
                 textLength={20}
               />
             </Col>
-            <Col lg={6} md={6} sm={24} xs={24} className="u-text-align-center">
-              <label>
-                <b>Case Resolved</b>
-              </label>
-              <br />
-              <Radio.Group
-                name="IsCaseResolved"
-                value={ADCDisputes.IsCaseResolved}
-                onChange={ADCDisputeHandler}
-                disable={true}
-              >
-                <Radio disabled value={true}>
-                  Yes
-                </Radio>
-                <Radio disabled value={false}>
-                  No
-                </Radio>
-              </Radio.Group>
+            <Col lg={4} md={4} sm={24} xs={24} className="u-text-align-center">
+              <div>
+                <label>
+                  <b>Case Resolved</b>
+                </label>
+                <br />
+                <span className="u-margin-left-15px">
+                  <Radio.Group
+                    name="IsCaseResolved"
+                    value={ADCDisputes.IsCaseResolved}
+                    onChange={ADCDisputeHandler}
+                    disable={true}
+                  >
+                    <Radio disabled value={true}>
+                      Yes
+                    </Radio>
+                    <Radio disabled value={false}>
+                      No
+                    </Radio>
+                  </Radio.Group>
+                </span>
+              </div>
             </Col>
-            <Col lg={6} md={6} sm={24}>
+            <Col lg={5} md={5} sm={24}>
               <DatePicker
                 size="large"
                 width="100%"
@@ -3606,27 +3607,27 @@ const AddNewCustomerDetailsADC = () => {
                 disable
               />
             </Col>
-            <Col lg={6} md={6} sm={24}>
-              <Paper>
-                <TextField
-                  fullWidth
-                  label={lbl(
-                    ADCDisputes.TotalTransactionAmount,
-                    "Total Dispute Amount"
-                  )}
-                  placeholder={"Total Dispute Amount"}
-                  value={
-                    ADCDisputes.TotalTransactionAmount === null ||
-                    ADCDisputes.TotalTransactionAmount === -99999999999999999999
-                      ? null
-                      : CommaFormter(ADCDisputes.TotalTransactionAmount)
-                  }
-                  size="small"
-                  textLength={30}
-                  name="TotalTransactionAmount"
-                  disable={true}
-                />
-              </Paper>
+            <Col lg={5} md={5} sm={24}>
+              {/* <Paper> */}
+              <TextField
+                fullWidth
+                label={lbl(
+                  ADCDisputes.TotalTransactionAmount,
+                  "Total Dispute Amount",
+                )}
+                placeholder={"Total Dispute Amount"}
+                value={
+                  ADCDisputes.TotalTransactionAmount === null ||
+                  ADCDisputes.TotalTransactionAmount === -99999999999999999999
+                    ? null
+                    : CommaFormter(ADCDisputes.TotalTransactionAmount)
+                }
+                size="small"
+                textLength={30}
+                name="TotalTransactionAmount"
+                disable={true}
+              />
+              {/* </Paper> */}
             </Col>
           </Row>
 
@@ -3753,34 +3754,42 @@ const AddNewCustomerDetailsADC = () => {
             </Col>
 
             <Col lg={6} md={6} sm={24} xs={24} className="u-text-align-center">
-              <label>
-                <b>Demographic Change</b>
-              </label>
-              <br />
-              <Radio.Group
-                name="IsDemographicChange"
-                value={ADCDisputes.IsDemographicChange}
-                onChange={ADCDisputeHandler}
-              >
-                <Radio value={true}>Yes</Radio>
-                <Radio value={false}>No</Radio>
-              </Radio.Group>
+              <div>
+                <label>
+                  <b>Demographic Change</b>
+                </label>
+                <br />
+                <span className="u-margin-left-15px">
+                  <Radio.Group
+                    name="IsDemographicChange"
+                    value={ADCDisputes.IsDemographicChange}
+                    onChange={ADCDisputeHandler}
+                  >
+                    <Radio value={true}>Yes</Radio>
+                    <Radio value={false}>No</Radio>
+                  </Radio.Group>
+                </span>
+              </div>
             </Col>
           </Row>
-          <Row gutter={8} className="u-margin-top-22px u-text-align-center">
-            <Col lg={6} md={6} sm={24} xs={24}>
-              <label>
-                <b>Flexi Loan</b>
-              </label>
-              <br />
-              <Radio.Group
-                name="IsFlexiLoan"
-                value={ADCDisputes.IsFlexiLoan}
-                onChange={ADCDisputeHandler}
-              >
-                <Radio value={true}>Yes</Radio>
-                <Radio value={false}>No</Radio>
-              </Radio.Group>
+          <Row gutter={8} className="u-margin-top-22px ">
+            <Col lg={6} md={6} sm={24} xs={24} className="u-text-align-center">
+              <div>
+                <label>
+                  <b>Flexi Loan</b>
+                </label>
+                <br />
+                <span className="u-margin-left-15px">
+                  <Radio.Group
+                    name="IsFlexiLoan"
+                    value={ADCDisputes.IsFlexiLoan}
+                    onChange={ADCDisputeHandler}
+                  >
+                    <Radio value={true}>Yes</Radio>
+                    <Radio value={false}>No</Radio>
+                  </Radio.Group>
+                </span>
+              </div>
             </Col>
             <Col lg={6} md={6} sm={24} xs={24}>
               <TextField
@@ -3801,7 +3810,7 @@ const AddNewCustomerDetailsADC = () => {
                 fullWidth
                 label={lbl(
                   ADCDisputes.CustomerClamiedInformation,
-                  "Customer Clamied Information"
+                  "Customer Clamied Information",
                 )}
                 placeholder={"Customer Clamied Information"}
                 size="small"
@@ -3817,7 +3826,7 @@ const AddNewCustomerDetailsADC = () => {
                 fullWidth
                 Label={lbl(
                   ADCDisputes.ExpectedRecoveryFromHBLBeneficiary,
-                  "Expected Recovery From Bank"
+                  "Expected Recovery From Bank",
                 )}
                 placeholder={"Expected Recovery From Bank *"}
                 size="small"
@@ -3829,7 +3838,7 @@ const AddNewCustomerDetailsADC = () => {
                     -99999999999999999999
                     ? null
                     : CommaFormter(
-                        ADCDisputes.ExpectedRecoveryFromHBLBeneficiary
+                        ADCDisputes.ExpectedRecoveryFromHBLBeneficiary,
                       )
                 }
                 change={ADCDisputeHandler}
@@ -3843,7 +3852,7 @@ const AddNewCustomerDetailsADC = () => {
                 fullWidth
                 Label={lbl(
                   ADCDisputes.ExpectedRecoveryFromMemberBankBeneficiary,
-                  "Expected Recovery From Member Bank"
+                  "Expected Recovery From Member Bank",
                 )}
                 placeholder={"Expected Recovery From Member Bank *"}
                 size="small"
@@ -3856,7 +3865,7 @@ const AddNewCustomerDetailsADC = () => {
                     -99999999999999999999
                     ? null
                     : CommaFormter(
-                        ADCDisputes.ExpectedRecoveryFromMemberBankBeneficiary
+                        ADCDisputes.ExpectedRecoveryFromMemberBankBeneficiary,
                       )
                 }
                 change={ADCDisputeHandler}
@@ -3864,18 +3873,22 @@ const AddNewCustomerDetailsADC = () => {
               />
             </Col>
             <Col lg={6} md={6} sm={24} xs={24} className="u-text-align-center">
-              <label>
-                <b>Customer / Beneficiary SIM Blocked</b>
-              </label>
-              <br />
-              <Radio.Group
-                name="CustomerSimBlocked"
-                value={ADCDisputes.CustomerSimBlocked}
-                onChange={ADCDisputeHandler}
-              >
-                <Radio value={true}>Yes</Radio>
-                <Radio value={false}>No</Radio>
-              </Radio.Group>
+              <div>
+                <label>
+                  <b>Customer / Beneficiary SIM Blocked</b>
+                </label>
+                <br />
+                <span className="u-margin-left-15px">
+                  <Radio.Group
+                    name="CustomerSimBlocked"
+                    value={ADCDisputes.CustomerSimBlocked}
+                    onChange={ADCDisputeHandler}
+                  >
+                    <Radio value={true}>Yes</Radio>
+                    <Radio value={false}>No</Radio>
+                  </Radio.Group>
+                </span>
+              </div>
             </Col>
             <Col lg={6} md={6} sm={24} xs={24}>
               <TextField
@@ -3891,19 +3904,21 @@ const AddNewCustomerDetailsADC = () => {
               />
             </Col>
             <Col lg={6} md={6} sm={24} xs={24} className="u-text-align-center">
-              <label>
-                <b>iOS / Android</b>
-              </label>
-              <br />
-              <Radio.Group
-                name="Android_ISO"
-                value={ADCDisputes.Android_ISO}
-                onChange={ADCDisputeHandler}
-              >
-                <Radio value={1}>Android</Radio>
-                <Radio value={2}>iOS</Radio>
-                <Radio value={3}>Web</Radio>
-              </Radio.Group>
+              <div>
+                <label>
+                  <b>iOS / Android</b>
+                </label>
+                <br />
+                <Radio.Group
+                  name="Android_ISO"
+                  value={ADCDisputes.Android_ISO}
+                  onChange={ADCDisputeHandler}
+                >
+                  <Radio value={1}>Android</Radio>
+                  <Radio value={2}>iOS</Radio>
+                  <Radio value={3}>Web</Radio>
+                </Radio.Group>
+              </div>
             </Col>
           </Row>
 
@@ -3913,7 +3928,7 @@ const AddNewCustomerDetailsADC = () => {
                 option={sourceOfIB}
                 label={lbl(
                   sourceOfIBName,
-                  "Select Source of IB Channel Creation"
+                  "Select Source of IB Channel Creation",
                 )}
                 placeholder={"Select Source of IB Channel Creation"}
                 name="FK_SIBCCID"
