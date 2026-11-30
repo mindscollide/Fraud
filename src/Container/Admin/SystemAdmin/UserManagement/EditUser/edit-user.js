@@ -20,9 +20,7 @@ import {
   getAllUserData,
   editSystemUser,
 } from "../../../../../store/actions/request-actions";
-import {
-  GetAllTransactionTypes,
-} from "../../../../../store/actions/setup-forms-actions";
+import { GetAllTransactionTypes } from "../../../../../store/actions/setup-forms-actions";
 import { ensureLookup } from "../../../../../store/actions/lookup-actions";
 import { SearchOutlined as Search } from "@ant-design/icons";
 
@@ -145,7 +143,7 @@ const EditUser = () => {
     const picked = typeof val === "string" ? val : e?.target?.value;
     if (typeof picked !== "string") return;
     const selectedRegion = (setupForms.RegionData || []).find(
-      (data) => data.name === picked
+      (data) => data.name === picked,
     );
     if (selectedRegion) {
       setclassificationofAdvance((prev) => ({
@@ -244,13 +242,13 @@ const EditUser = () => {
     setTransactionTypes(
       transactionName.map((data, index) => {
         return data.ttName;
-      })
+      }),
     );
   }, [setupForms.TransactionTypesData]);
 
   const userRegionhandler = (text) => {
     const match = (setupForms.RegionData || []).find(
-      (data) => data.pK_RID === text
+      (data) => data.pK_RID === text,
     );
     return match ? match.name : "";
   };
@@ -371,7 +369,7 @@ const EditUser = () => {
       class: "btnBorderStyledBeach",
       size: "",
       disable: "",
-      click: () => null,
+      click: () => handleProceed(),
     },
     secondaryButton: {
       text: "Cancle",
@@ -380,7 +378,7 @@ const EditUser = () => {
       class: "btnBorderStyledRed",
       size: "",
       disable: "",
-      click: () => null,
+      click: () => handleCancel(),
     },
   };
 
@@ -408,7 +406,7 @@ const EditUser = () => {
   const edit = (e, record) => {
     // Region: always reset, so a previous user's region never carries over
     const currentRegion = (setupForms.RegionData || []).find(
-      (data) => data.pK_RID === record.regionID
+      (data) => data.pK_RID === record.regionID,
     );
     setRegion(currentRegion ? currentRegion.name : "");
 
@@ -447,14 +445,14 @@ const EditUser = () => {
       setUserRolesName(
         userRoles.map((role, i) => {
           return role.name;
-        })
+        }),
       );
     }
     if (userStatus) {
       setUserStatusName(
         userStatus.map((status, i) => {
           return status.name;
-        })
+        }),
       );
     }
   }, []);
@@ -469,7 +467,7 @@ const EditUser = () => {
       setUserRegion(
         RegionData.map((role, i) => {
           return role.name;
-        })
+        }),
       );
     }
   }, [setupForms.RegionData]);
@@ -673,18 +671,20 @@ const EditUser = () => {
           >
             <div className="u-padding-40px u-display-flex u-justify-content-center">
               <div className="icon-update-user icon-size-two"></div>
-              <Title level={3} align="center">
-                Are you sure you want to update the user?
+              <Title level={3} align="center" className="u-margin-top-2pct">
+                Are you sure you want to upda te the user?
               </Title>
             </div>
-            <div className="u-text-align-center">
+            <GroupedButtons data={buttonProps} />
+
+            {/* <div className="u-text-align-center">
               <Button
                 click={handleProceed}
                 applyClass="btnBorderStyledBeach"
                 text="Proceed"
                 endIcon={<i className="icon-proceed icon-size-one"></i>}
               />
-            </div>
+            </div> */}
           </Modal>
         </>
       )}

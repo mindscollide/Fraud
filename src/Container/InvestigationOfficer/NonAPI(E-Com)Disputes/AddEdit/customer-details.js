@@ -73,11 +73,12 @@ const CustomerDetailsNONAPIDispute = () => {
   const [transactionDetails, setTransactionDetailsNIC] = useState([]);
 
   const [cityValue, setCityValue] = useState("");
+  const city = (setupForms.CityData || []).map((data) => data.name);
 
   const View = (e, value) => {
     localStorage.setItem(
       "ReferenceNumber",
-      JSON.stringify(value.refrenceNumber)
+      JSON.stringify(value.refrenceNumber),
     );
     let Data = { CNICNumber: cnic, ReferenceNumber: value.refrenceNumber };
     dispatch(enableGoBack());
@@ -88,7 +89,7 @@ const CustomerDetailsNONAPIDispute = () => {
     localStorage.setItem("cnic2", cnic);
     localStorage.setItem(
       "ReferenceNumber",
-      JSON.stringify(value.refrenceNumber)
+      JSON.stringify(value.refrenceNumber),
     );
     localStorage.setItem("accountNumber", value.accountNumber);
     let data = { CNICNumber: cnic, ReferenceNumber: value.refrenceNumber };
@@ -131,7 +132,7 @@ const CustomerDetailsNONAPIDispute = () => {
         });
       }
       setAllTransactionDetailsByCNIC(
-        investigationOfficer.GetTransactionDetailsByCnicNONAPIexistData
+        investigationOfficer.GetTransactionDetailsByCnicNONAPIexistData,
       );
     }
   }, [investigationOfficer.GetTransactionDetailsByCnicNONAPIexistData]);
@@ -140,7 +141,7 @@ const CustomerDetailsNONAPIDispute = () => {
   // customer's fK_CTID (the list is usually cached before the record lands)
   useEffect(() => {
     const match = (setupForms.CityData || []).find(
-      (data) => Number(data.pK_CTID) === Number(customer.fK_CTID)
+      (data) => Number(data.pK_CTID) === Number(customer.fK_CTID),
     );
     setCityValue(match ? match.name : "");
   }, [setupForms.CityData, customer.fK_CTID]);
@@ -304,6 +305,16 @@ const CustomerDetailsNONAPIDispute = () => {
     navigate("/Fraud/NONAPIDisputes/AddEditNONAPI");
   };
 
+  const hasValue = (v) =>
+    v !== undefined &&
+    v !== null &&
+    v !== "" &&
+    v !== -99999999999999999999 &&
+    !(Array.isArray(v) && v.length === 0);
+
+  // show the label only when the field has a value, otherwise "" (placeholder only)
+  const lbl = (value, text) => (hasValue(value) ? text : "");
+
   return (
     <>
       <Paper>
@@ -347,7 +358,9 @@ const CustomerDetailsNONAPIDispute = () => {
             </Col>
             <Col lg={6} md={6} sm={24} xs={24}>
               <SelectBox
-                label="City"
+                label={lbl(cityValue, "City")}
+                placeholder="City"
+                option={city}
                 value={cityValue}
                 name="fK_CTID"
                 disable={true}

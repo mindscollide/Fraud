@@ -187,7 +187,7 @@ const GetCreditCardDisputesByCnicAndReferenceNumberForEditInit = (response) => {
 };
 
 const GetCreditCardDisputesByCnicAndReferenceNumberForEditSuccess = (
-  response
+  response,
 ) => {
   return {
     type: actions.GET_CREDITCARDDISPUTESFOREDITBYCNICANDREFERENCENUMBER_UNIT_SUCCESS,
@@ -361,7 +361,7 @@ const SearchGlobalDisputes = (object, State) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              SearchGlobalDisputeCaseSuccess(response.data.responseResult)
+              SearchGlobalDisputeCaseSuccess(response.data.responseResult),
             );
           } else {
             dispatch(SearchGlobalDisputeCaseFail(response.data.responseResult));
@@ -404,7 +404,7 @@ const GetTransactionDetailsByCnic = (object) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
-              GetTransactionDetailsByCnicSuccess(response.data.responseResult)
+              GetTransactionDetailsByCnicSuccess(response.data.responseResult),
             );
             if (
               response.data.responseResult.responseMessage ===
@@ -417,13 +417,13 @@ const GetTransactionDetailsByCnic = (object) => {
               dispatch(customerFoundModal(false));
               await dispatch(ensureLookup("city"));
               navigate(
-                "/Fraud/CreditCardDispute/CustomerDetailsCreditCardDispute"
+                "/Fraud/CreditCardDispute/CustomerDetailsCreditCardDispute",
               );
               localStorage.setItem("CNICNumber", JSON.stringify(object));
             }
           } else {
             dispatch(
-              GetTransactionDetailsByCnicFail(response.data.responseResult)
+              GetTransactionDetailsByCnicFail(response.data.responseResult),
             );
           }
         }
@@ -481,7 +481,7 @@ const GetIRISCustomerByCnicCC = (object) => {
             } else {
               localStorage.setItem("cnicNumber", object.CNIC);
               dispatch(
-                GetIRISCustomerByCnicCCSuccess(response.data.responseResult)
+                GetIRISCustomerByCnicCCSuccess(response.data.responseResult),
               );
               navigate("/Fraud/CreditCardDispute/AddNewCustomerDetails");
             }
@@ -548,7 +548,7 @@ const SearchCreditCardDisputes = (object, State) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
-              SearchCreditCardDisputeSuccess(response.data.responseResult)
+              SearchCreditCardDisputeSuccess(response.data.responseResult),
             );
           } else {
             dispatch(SearchCreditCardDisputeFail(response.data.responseResult));
@@ -589,14 +589,14 @@ const SaveCreditCardDisputes = (object, seacrchData1, seacrchDate2) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
 
             await localStorage.setItem("CaseStatus", seacrchData1.fk_csid);
             await localStorage.setItem("parent", "sub1");
             await localStorage.setItem("child", "3");
             await dispatch(
-              SearchCreditCardDisputes(seacrchData1, seacrchDate2)
+              SearchCreditCardDisputes(seacrchData1, seacrchDate2),
             );
             navigate("/Fraud/CreditCardDispute/Search");
           } else {
@@ -619,7 +619,7 @@ const SaveCreditCardDisputes = (object, seacrchData1, seacrchDate2) => {
 const SaveAndApprovedCreditCardDisputes = (
   object,
   seacrchData1,
-  seacrchDate2
+  seacrchDate2,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -643,8 +643,8 @@ const SaveAndApprovedCreditCardDisputes = (
             SaveAndApprovedCreditCardDisputes(
               object,
               seacrchData1,
-              seacrchDate2
-            )
+              seacrchDate2,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -652,10 +652,10 @@ const SaveAndApprovedCreditCardDisputes = (
             await localStorage.setItem("parent", "sub1");
             await localStorage.setItem("child", "3");
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await dispatch(
-              SearchCreditCardDisputes(seacrchData1, seacrchDate2)
+              SearchCreditCardDisputes(seacrchData1, seacrchDate2),
             );
             navigate("/Fraud/CreditCardDispute/Search");
           } else {
@@ -699,7 +699,7 @@ const GetCreditCardDisputesByCnic = (object, TTID) => {
           if (response.data.responseResult.isExecuted === true) {
             localStorage.setItem("CNICNumber", object.CNICNumber);
             dispatch(
-              GetCreditCardDisputesByCnicSuccess(response.data.responseResult)
+              GetCreditCardDisputesByCnicSuccess(response.data.responseResult),
             );
             if (!TTID) {
               localStorage.removeItem("FK_TTID");
@@ -712,8 +712,8 @@ const GetCreditCardDisputesByCnic = (object, TTID) => {
           } else {
             dispatch(
               GetCreditCardDisputesByCnicFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
@@ -736,7 +736,7 @@ const GetCreditCardDisputesForEditByCnicAndRefrenceNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getCreditCardDisputesForEditByCnicAndRefrenceNumber.RequestMethod
+      getCreditCardDisputesForEditByCnicAndRefrenceNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -755,8 +755,8 @@ const GetCreditCardDisputesForEditByCnicAndRefrenceNumber = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
               GetCreditCardDisputesByCnicAndReferenceNumberForEditSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             await dispatch(ensureLookup("caseDecision"));
             await dispatch(ensureLookup("fraudType"));
@@ -771,8 +771,8 @@ const GetCreditCardDisputesForEditByCnicAndRefrenceNumber = (object) => {
           } else {
             dispatch(
               GetCreditCardDisputesByCnicAndReferenceNumberForEditFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           }
         }
@@ -843,7 +843,7 @@ const UpdateCreditCardDisputeDetails = (object) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
-              UpdateCreditCardDisputeSuccess(response.data.responseResult)
+              UpdateCreditCardDisputeSuccess(response.data.responseResult),
             );
 
             if (flagForGlobalDispute === "true") {
@@ -851,11 +851,11 @@ const UpdateCreditCardDisputeDetails = (object) => {
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
 
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -864,7 +864,7 @@ const UpdateCreditCardDisputeDetails = (object) => {
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "3");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(ensureLookup("fraudType"));
               await dispatch(SearchCreditCardDisputes(Data, date));
@@ -1185,18 +1185,18 @@ const UpdateAndApproveCreditCardDisputeDetails = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
               UpdateAndApproveCreditCardDisputeSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", Data.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -1205,7 +1205,7 @@ const UpdateAndApproveCreditCardDisputeDetails = (object) => {
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "3");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(ensureLookup("fraudType"));
               await dispatch(SearchCreditCardDisputes(Data, date));
@@ -1221,8 +1221,8 @@ const UpdateAndApproveCreditCardDisputeDetails = (object) => {
           } else {
             dispatch(
               UpdateAndApproveCreditCardDisputeFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             localStorage.setItem("child", "3");
             localStorage.setItem("parent", "sub1");
@@ -1259,7 +1259,7 @@ const GetDebitCardDisputesByCnicFail = (response) => {
 };
 
 const GetDebitCardDisputesByCnicAndReferenceNumberForEditSuccess = (
-  response
+  response,
 ) => {
   return {
     type: actions.GET_DEBITCARDDISPUTESFOREDITBYCNICANDREFERENCENUMBER_UNIT_SUCCESS,
@@ -1354,7 +1354,7 @@ const GetTransactionDetailsByCnicDC = (object, onNotFound) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByCnicDebitCard.RequestMethod
+      getTransactionDetailsByCnicDebitCard.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -1376,8 +1376,8 @@ const GetTransactionDetailsByCnicDC = (object, onNotFound) => {
         ) {
           dispatch(
             GetTransactionDetailsByCnicDebitCardSuccess(
-              response.data.responseResult
-            )
+              response.data.responseResult,
+            ),
           );
           localStorage.setItem("CNICNumber", object);
           navigate("/Fraud/DebitCardDisputes/CustomerDetailsDebitCardDispute");
@@ -1417,7 +1417,7 @@ const GetTransactionDetailsByAccountAndCnicDC = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByCnicDebitCard.RequestMethod
+      getTransactionDetailsByCnicDebitCard.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -1439,12 +1439,12 @@ const GetTransactionDetailsByAccountAndCnicDC = (object) => {
             ) {
               dispatch(
                 GetTransactionDetailsByCnicDebitCardSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               localStorage.setItem("CNICNumber", object.CNIC);
               navigate(
-                "/Fraud/DebitCardDisputes/CustomerDetailsDebitCardDispute"
+                "/Fraud/DebitCardDisputes/CustomerDetailsDebitCardDispute",
               );
             }
           } else {
@@ -1486,13 +1486,13 @@ const SaveDebitCardDisputes = (object, searchData, searchDataofdate) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await localStorage.setItem("CaseStatus", searchData.fk_csid);
             await localStorage.setItem("parent", "sub2");
             await localStorage.setItem("child", "5");
             await dispatch(
-              SearchDebitCardDisputes(searchData, searchDataofdate)
+              SearchDebitCardDisputes(searchData, searchDataofdate),
             );
             navigate("/Fraud/DebitCardDisputes/Search");
           } else {
@@ -1515,7 +1515,7 @@ const SaveDebitCardDisputes = (object, searchData, searchDataofdate) => {
 const SaveAndApprovedDebitCardDisputes = (
   object,
   searchData,
-  searchDataofdate
+  searchDataofdate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -1539,8 +1539,8 @@ const SaveAndApprovedDebitCardDisputes = (
             SaveAndApprovedDebitCardDisputes(
               object,
               searchData,
-              searchDataofdate
-            )
+              searchDataofdate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -1549,23 +1549,23 @@ const SaveAndApprovedDebitCardDisputes = (
             await localStorage.setItem("child", "5");
             if (searchData && searchDataofdate) {
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchDebitCardDisputes(searchData, searchDataofdate)
+                SearchDebitCardDisputes(searchData, searchDataofdate),
               );
             }
 
             navigate("/Fraud/DebitCardDisputes/Search");
           } else {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await dispatch(LOADERFALSE());
           }
         } else {
           await dispatch(
-            ShowNotification(response.data.responseResult.responseMessage)
+            ShowNotification(response.data.responseResult.responseMessage),
           );
           await dispatch(LOADERFALSE());
         }
@@ -1617,7 +1617,7 @@ const SearchDebitCardDisputes = (object, State) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              SearchDebitCardDisputeSuccess(response.data.responseResult)
+              SearchDebitCardDisputeSuccess(response.data.responseResult),
             );
           } else {
             dispatch(SearchDebitCardDisputeFail(response.data.responseResult));
@@ -1665,7 +1665,7 @@ const SearchCustomerByCnic = (object) => {
             ) {
               localStorage.setItem("CNICNumber", object);
               navigate(
-                "/Fraud/DebitCardDisputes/CustomerDetailsDebitCardDispute"
+                "/Fraud/DebitCardDisputes/CustomerDetailsDebitCardDispute",
               );
             }
           } else {
@@ -1725,7 +1725,7 @@ const GetAllAccountsByCnic = ({ object, setCnicFound }) => {
               GetTransactionDetailsByCnicDC(object, () => {
                 dispatch(GetAllAccountsSuccess(result));
                 if (setCnicFound) setCnicFound(true);
-              })
+              }),
             );
           } else {
             // ask "create a new record?" first; Proceed shows the dropdown.
@@ -1754,7 +1754,7 @@ const GetIRISTransactionDetailsByTransactionId = (
   setTransactionIDError,
   setTIDErrMsg,
   setSourceType,
-  setTransactionCurrencyCodeValue
+  setTransactionCurrencyCodeValue,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
 
@@ -1769,7 +1769,7 @@ const GetIRISTransactionDetailsByTransactionId = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getIRISTransactionDetailsByTransactionId.RequestMethod
+      getIRISTransactionDetailsByTransactionId.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -1790,8 +1790,8 @@ const GetIRISTransactionDetailsByTransactionId = (
               setTransactionIDError,
               setTIDErrMsg,
               setSourceType,
-              setTransactionCurrencyCodeValue
-            )
+              setTransactionCurrencyCodeValue,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -1918,7 +1918,7 @@ const SearchTransactionDetailsByAccountNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchTransactionDetailsByAccountNumber.RequestMethod
+      searchTransactionDetailsByAccountNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -1937,8 +1937,8 @@ const SearchTransactionDetailsByAccountNumber = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetTransactionDetailsByCnicDebitCardSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             localStorage.setItem("cnic", object.CNIC);
             localStorage.setItem("accountNumber", object.AccountNumber);
@@ -1974,7 +1974,7 @@ const SearchDebitCardDisputesByCnicAndReferenceNumber = (object, TTID) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchDisputesByCnicAndReferenceNumber.RequestMethod
+      searchDisputesByCnicAndReferenceNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -1989,12 +1989,12 @@ const SearchDebitCardDisputesByCnicAndReferenceNumber = (object, TTID) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            SearchDebitCardDisputesByCnicAndReferenceNumber(object, TTID)
+            SearchDebitCardDisputesByCnicAndReferenceNumber(object, TTID),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              GetDebitCardDisputesByCnicSuccess(response.data.responseResult)
+              GetDebitCardDisputesByCnicSuccess(response.data.responseResult),
             );
             localStorage.setItem("CNICNumber", object.CNICNumber);
             if (!TTID) {
@@ -2010,8 +2010,8 @@ const SearchDebitCardDisputesByCnicAndReferenceNumber = (object, TTID) => {
           } else {
             dispatch(
               GetDebitCardDisputesByCnicFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
@@ -2034,7 +2034,7 @@ const GetDebitCardDisputesForEditByCnicAndRefrenceNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchDisputesForEditByCnicAndReferenceNumber.RequestMethod
+      searchDisputesForEditByCnicAndReferenceNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -2053,8 +2053,8 @@ const GetDebitCardDisputesForEditByCnicAndRefrenceNumber = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetDebitCardDisputesByCnicAndReferenceNumberForEditSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             navigate("/Fraud/DebitCardDisputes/EditDebitCardDispute");
             await dispatch(ensureLookup("fraudType"));
@@ -2065,15 +2065,15 @@ const GetDebitCardDisputesForEditByCnicAndRefrenceNumber = (object) => {
           } else {
             dispatch(
               GetDebitCardDisputesByCnicAndReferenceNumberForEditFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           }
         } else {
           dispatch(
             GetDebitCardDisputesByCnicAndReferenceNumberForEditFail(
-              response.data.responseResult
-            )
+              response.data.responseResult,
+            ),
           );
         }
       })
@@ -2094,7 +2094,7 @@ const SearchTransactionDetailsByAccountNumberInIRIS = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      SearchIRISTransactionDetailsByAccountNumber.RequestMethod
+      SearchIRISTransactionDetailsByAccountNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -2121,8 +2121,8 @@ const SearchTransactionDetailsByAccountNumberInIRIS = (object) => {
               localStorage.setItem("dcIrisCnic", object.CNIC || "");
               dispatch(
                 GetTransactionDetailsByCnicDebitCardIRISSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/DebitCardDisputes/AddNewDispute");
             }
@@ -2130,8 +2130,8 @@ const SearchTransactionDetailsByAccountNumberInIRIS = (object) => {
             dispatch(accountNumberNotFoundModal(true));
             dispatch(
               GetTransactionDetailsByCnicDebitCardIRISFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             // setIRISFailmodal(true);
           }
@@ -2156,7 +2156,7 @@ const SearchTransactionDetailsByAccountNumberWithCnicLookup = (object) => {
     form.append("RequestMethod", getAllCnicByAccountNumber.RequestMethod);
     form.append(
       "RequestData",
-      JSON.stringify({ AccountNumber: object.AccountNumber })
+      JSON.stringify({ AccountNumber: object.AccountNumber }),
     );
     axios({
       method: "post",
@@ -2168,7 +2168,7 @@ const SearchTransactionDetailsByAccountNumberWithCnicLookup = (object) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            SearchTransactionDetailsByAccountNumberWithCnicLookup(object)
+            SearchTransactionDetailsByAccountNumberWithCnicLookup(object),
           );
         } else if (
           response.data.responseCode === 200 &&
@@ -2180,7 +2180,7 @@ const SearchTransactionDetailsByAccountNumberWithCnicLookup = (object) => {
             SearchTransactionDetailsByAccountNumberInIRIS({
               ...object,
               CNIC: response.data.responseResult.cniCs[0],
-            })
+            }),
           );
         } else {
           dispatch(accountNumberNotFoundModal(true));
@@ -2199,7 +2199,7 @@ const SearchTransactionDetailsByAccountNumberWithCnicLookup = (object) => {
 // Resolves to the CNIC list; [] when none (the not-found modal is opened).
 const GetAllCnicByAccountNumber = (
   accountNumber,
-  url = InvestigationOfficerAPIDC
+  url = InvestigationOfficerAPIDC,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
   return (dispatch) => {
@@ -2208,7 +2208,7 @@ const GetAllCnicByAccountNumber = (
     form.append("RequestMethod", getAllCnicByAccountNumber.RequestMethod);
     form.append(
       "RequestData",
-      JSON.stringify({ AccountNumber: accountNumber })
+      JSON.stringify({ AccountNumber: accountNumber }),
     );
     return axios({
       method: "post",
@@ -2235,8 +2235,8 @@ const GetAllCnicByAccountNumber = (
         dispatch(
           GetAllAccountsFail(
             (result && result.responseMessage) ||
-              "No CNIC found for this Account Number."
-          )
+              "No CNIC found for this Account Number.",
+          ),
         );
         dispatch(accountNumberNotFoundModal(true));
         return [];
@@ -2269,7 +2269,7 @@ const UpdateDebitCardDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -2292,22 +2292,22 @@ const UpdateDebitCardDisputeDetails = (
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            UpdateDebitCardDisputeDetails(object, searchData, searchDataofdate)
+            UpdateDebitCardDisputeDetails(object, searchData, searchDataofdate),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateDebitCardDisputeSuccess(response.data.responseResult)
+              UpdateDebitCardDisputeSuccess(response.data.responseResult),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -2316,11 +2316,11 @@ const UpdateDebitCardDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "5");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(ensureLookup("fraudType"));
               await dispatch(
-                SearchDebitCardDisputes(searchData, searchDataofdate)
+                SearchDebitCardDisputes(searchData, searchDataofdate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DebitCardDisputes/Search");
@@ -2352,7 +2352,7 @@ const UpdateAndApproveDebitCardDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -2363,7 +2363,7 @@ const UpdateAndApproveDebitCardDisputeDetails = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      updateAndApproveDebitDisputeDetails.RequestMethod
+      updateAndApproveDebitDisputeDetails.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -2381,25 +2381,25 @@ const UpdateAndApproveDebitCardDisputeDetails = (
             UpdateAndApproveDebitCardDisputeDetails(
               object,
               searchData,
-              searchDataofdate
-            )
+              searchDataofdate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
               UpdateAndApproveDebitCardDisputeSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -2408,11 +2408,11 @@ const UpdateAndApproveDebitCardDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "5");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(ensureLookup("fraudType"));
               await dispatch(
-                SearchDebitCardDisputes(searchData, searchDataofdate)
+                SearchDebitCardDisputes(searchData, searchDataofdate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DebitCardDisputes/Search");
@@ -2484,7 +2484,7 @@ const GetTransactionDetailsByAccountNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByAccountNumber.RequestMethod
+      getTransactionDetailsByAccountNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -2513,8 +2513,8 @@ const GetTransactionDetailsByAccountNumber = (object) => {
               localStorage.setItem("AccountNumber", object);
               dispatch(
                 GetTransactionDetailsByAccountNumberDebitSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/DebitCardDisputes/CustomerDetailsForAccount");
             }
@@ -2522,16 +2522,16 @@ const GetTransactionDetailsByAccountNumber = (object) => {
             dispatch(accountNumberFoundModal(true));
             dispatch(
               GetTransactionDetailsByAccountNumberDebitFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
           dispatch(RESETALLSTATE());
           dispatch(
             GetTransactionDetailsByAccountNumberDebitFail(
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -2577,7 +2577,7 @@ const GetTransactionDetailsByCnicADC = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByCnicDebitCardADC.RequestMethod
+      getTransactionDetailsByCnicDebitCardADC.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -2599,7 +2599,7 @@ const GetTransactionDetailsByCnicADC = (object) => {
             ) {
               await localStorage.setItem("CNICNumber", object.CNIC);
               dispatch(
-                GetTransactionDetailsByADCSuccess(response.data.responseResult)
+                GetTransactionDetailsByADCSuccess(response.data.responseResult),
               );
               localStorage.setItem("CNICNumber", object.CNIC);
               navigate("/Fraud/ADCD/CustomerDetailsADCD");
@@ -2609,15 +2609,15 @@ const GetTransactionDetailsByCnicADC = (object) => {
             dispatch(customerFoundModal(true));
             dispatch(
               GetTransactionDetailsByADCFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
           // dispatch(RESETALLSTATE());
         } else {
           // dispatch(RESETALLSTATE());
           dispatch(
-            GetTransactionDetailsByADCFail(response.data.responseMessage)
+            GetTransactionDetailsByADCFail(response.data.responseMessage),
           );
         }
       })
@@ -2668,15 +2668,15 @@ const GetAllAccountsByCnicADC = ({ object, setCnicFound }) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              GetAllAccountsADCSuccess(response.data.responseResult)
+              GetAllAccountsADCSuccess(response.data.responseResult),
             );
             setCnicFound(true);
           } else {
             dispatch(customerNotFoundModal(true));
             dispatch(
               GetAllAccountsADCFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
           dispatch(GetAllAccountsADCFail(response.data.responseMessage));
@@ -2698,7 +2698,7 @@ const SearchTransactionDetailsByAccountNumberADC = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchTransactionDetailsByAccountNumberADC.RequestMethod
+      searchTransactionDetailsByAccountNumberADC.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -2717,8 +2717,8 @@ const SearchTransactionDetailsByAccountNumberADC = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetTransactionDetailsByCnicADCSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             localStorage.setItem("cnic", object.CNIC);
             localStorage.setItem("accountNumber", object.AccountNumber);
@@ -2734,7 +2734,7 @@ const SearchTransactionDetailsByAccountNumberADC = (object) => {
             }
           } else {
             dispatch(
-              GetTransactionDetailsByCnicADCFail(response.data.responseResult)
+              GetTransactionDetailsByCnicADCFail(response.data.responseResult),
             );
           }
         }
@@ -2752,7 +2752,7 @@ const GetIRISTransactionDetailsByTransactionIdADC = (
   setTrsDetails,
   setTransactionIDError,
   setTIDErrMsg,
-  setSourceType
+  setSourceType,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
 
@@ -2766,7 +2766,7 @@ const GetIRISTransactionDetailsByTransactionIdADC = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getIRISTransactionDetailsByTransactionIdADC.RequestMethod
+      getIRISTransactionDetailsByTransactionIdADC.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -2785,8 +2785,8 @@ const GetIRISTransactionDetailsByTransactionIdADC = (
               object,
               setTrsDetails,
               setTransactionIDError,
-              setTIDErrMsg
-            )
+              setTIDErrMsg,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -2953,7 +2953,7 @@ const SearchADCDisputes = (object, State) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              SearchADCDisputeSuccess(response.data.responseResult)
+              SearchADCDisputeSuccess(response.data.responseResult),
             );
           } else {
             dispatch(SearchADCDisputeFail(response.data.responseResult));
@@ -2999,7 +2999,7 @@ const SaveADCDisputes = (object, searchData, searchDataofdate) => {
             await dispatch(SearchADCDisputes(searchData, searchDataofdate));
             navigate("/Fraud/ADCD/Search");
             dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
           } else {
             dispatch(investigationOfficerFail(response.data.responseResult));
@@ -3037,7 +3037,7 @@ const SaveAndApprovedADCDisputes = (object, searchData, searchDataofdate) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            SaveAndApprovedADCDisputes(object, searchData, searchDataofdate)
+            SaveAndApprovedADCDisputes(object, searchData, searchDataofdate),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -3047,7 +3047,7 @@ const SaveAndApprovedADCDisputes = (object, searchData, searchDataofdate) => {
             localStorage.setItem("parent", "sub2");
             localStorage.setItem("child", "7");
             dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
           } else {
             dispatch(investigationOfficerFail(response.data.responseResult));
@@ -3112,7 +3112,7 @@ const SearchTransactionDetailsADCByCNICAndReferenceNumber = (object, TTID) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchTransactionDetailsByCnicAndReferenceNumberADC.RequestMethod
+      searchTransactionDetailsByCnicAndReferenceNumberADC.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -3127,12 +3127,12 @@ const SearchTransactionDetailsADCByCNICAndReferenceNumber = (object, TTID) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            SearchTransactionDetailsADCByCNICAndReferenceNumber(object, TTID)
+            SearchTransactionDetailsADCByCNICAndReferenceNumber(object, TTID),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              GetADCDisputesByCnicSuccess(response.data.responseResult)
+              GetADCDisputesByCnicSuccess(response.data.responseResult),
             );
             await dispatch(ensureLookup("sourceOfIB"));
             await dispatch(ensureLookup("fraudType"));
@@ -3179,7 +3179,7 @@ const UpdateADCDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -3207,23 +3207,23 @@ const UpdateADCDisputeDetails = (
               searchData,
               searchDataofdate,
               DataForGlobal,
-              DataForGlobalDate
-            )
+              DataForGlobalDate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateADCDisputeSuccess(response.data.responseResult)
+              UpdateADCDisputeSuccess(response.data.responseResult),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -3232,7 +3232,7 @@ const UpdateADCDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "7");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(SearchADCDisputes(searchData, searchDataofdate));
               localStorage.removeItem("FlagForGlobalDispute");
@@ -3240,7 +3240,7 @@ const UpdateADCDisputeDetails = (
             }
           } else {
             await dispatch(
-              investigationOfficerFail(response.data.responseResult)
+              investigationOfficerFail(response.data.responseResult),
             );
             localStorage.setItem("child", "7");
             localStorage.setItem("parent", "sub2");
@@ -3261,7 +3261,7 @@ const UpdateAndApproveADCDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -3271,7 +3271,7 @@ const UpdateAndApproveADCDisputeDetails = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      updateAndApproveADCDisputeDetails.RequestMethod
+      updateAndApproveADCDisputeDetails.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -3291,23 +3291,23 @@ const UpdateAndApproveADCDisputeDetails = (
               searchData,
               searchDataofdate,
               DataForGlobal,
-              DataForGlobalDate
-            )
+              DataForGlobalDate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateAndApproveADCDisputeSuccess(response.data.responseResult)
+              UpdateAndApproveADCDisputeSuccess(response.data.responseResult),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -3316,7 +3316,7 @@ const UpdateAndApproveADCDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "7");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(SearchADCDisputes(searchData, searchDataofdate));
               localStorage.removeItem("FlagForGlobalDispute");
@@ -3347,7 +3347,7 @@ const SearchTransactionDetailsByAccountNumberInIRISADC = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchIRISTransactionDetailsByAccountNumber.RequestMethod
+      searchIRISTransactionDetailsByAccountNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -3376,8 +3376,8 @@ const SearchTransactionDetailsByAccountNumberInIRISADC = (object) => {
               dispatch(RESETALLSTATE());
               dispatch(
                 GetTransactionDetailsByAccountNumberADCSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/ADCD/AddNewCustomerDetailsADC");
             }
@@ -3386,8 +3386,8 @@ const SearchTransactionDetailsByAccountNumberInIRISADC = (object) => {
             dispatch(accountNumberNotFoundModal(true));
             dispatch(
               GetTransactionDetailsByAccountNumberADCFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           }
         } else {
@@ -3432,7 +3432,7 @@ const SearchADCDisputesForEditByCnicAndReferenceNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchADCDisputesForEditByCnicAndReferenceNumber.RequestMethod
+      searchADCDisputesForEditByCnicAndReferenceNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -3451,8 +3451,8 @@ const SearchADCDisputesForEditByCnicAndReferenceNumber = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
               GetADCDisputesByCnicAndReferenceNumberForEditSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             await dispatch(ensureLookup("sourceOfIB"));
             await dispatch(ensureLookup("caseDecision"));
@@ -3461,13 +3461,13 @@ const SearchADCDisputesForEditByCnicAndReferenceNumber = (object) => {
           } else {
             dispatch(
               GetADCDisputesByCnicAndReferenceNumberForEditFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           }
         } else {
           dispatch(
-            GetADCDisputesByCnicAndReferenceNumberForEditFail(response.data)
+            GetADCDisputesByCnicAndReferenceNumberForEditFail(response.data),
           );
         }
       })
@@ -3510,7 +3510,7 @@ const GetTransactionDetailsByAccountNumberADC = ({
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByAccountNumber.RequestMethod
+      getTransactionDetailsByAccountNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -3528,7 +3528,7 @@ const GetTransactionDetailsByAccountNumberADC = ({
             GetTransactionDetailsByAccountNumberADC({
               object,
               setAccountFoundAccTab,
-            })
+            }),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -3547,8 +3547,8 @@ const GetTransactionDetailsByAccountNumberADC = ({
               localStorage.setItem("AccountNumber", object);
               dispatch(
                 GetTransactionDetailsByAccountNumberADCSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
 
               navigate("/Fraud/ADCD/CustomerDetailsADCAccount");
@@ -3557,15 +3557,15 @@ const GetTransactionDetailsByAccountNumberADC = ({
             dispatch(accountNumberFoundModal(true));
             dispatch(
               GetTransactionDetailsByAccountNumberADCFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
           dispatch(
             GetTransactionDetailsByAccountNumberADCFail(
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -3852,20 +3852,20 @@ const GetAllAccountsByMobileNumberBBK = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetAllAccountsByMobileNumberBBKSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           } else {
             dispatch(mobileNumberNotFoundModal(true));
             dispatch(
               GetAllAccountsByMobileNumberBBKFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
           dispatch(
-            GetAllAccountsByMobileNumberBBKFail(response.data.responseMessage)
+            GetAllAccountsByMobileNumberBBKFail(response.data.responseMessage),
           );
         }
       })
@@ -3888,7 +3888,7 @@ const GetTransactionDetailsByCnicBBK = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByCNICBBKonnect.RequestMethod
+      getTransactionDetailsByCNICBBKonnect.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -3910,8 +3910,8 @@ const GetTransactionDetailsByCnicBBK = (object) => {
             ) {
               dispatch(
                 GetTransactionDetailsByCnicBBKSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               await localStorage.setItem("CNICNumber", object.CNIC);
               navigate("/Fraud/BBKonnect/CustomerDetailsBBKDispute");
@@ -3942,7 +3942,7 @@ const SearchTransactionDetailsByAccountNumberInIRISBBK = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchIRISTransactionDetailsByAccountNumberBBK.RequestMethod
+      searchIRISTransactionDetailsByAccountNumberBBK.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -3968,8 +3968,8 @@ const SearchTransactionDetailsByAccountNumberInIRISBBK = (object) => {
               localStorage.setItem("accountNumber", object.AccountNumber);
               dispatch(
                 GetIrisTransactionDetailsByAccountNumberBBKSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/BBKonnect/AddNewDispute");
             }
@@ -3977,14 +3977,14 @@ const SearchTransactionDetailsByAccountNumberInIRISBBK = (object) => {
             dispatch(accountNumberNotFoundModal(true));
             dispatch(
               GetIrisTransactionDetailsByAccountNumberBBKFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             // setIRISFailmodal(true);
           }
         } else {
           dispatch(
-            GetIrisTransactionDetailsByAccountNumberBBKFail(response.data)
+            GetIrisTransactionDetailsByAccountNumberBBKFail(response.data),
           );
         }
       })
@@ -4005,7 +4005,7 @@ const SearchTransactionDetailsByMobileNumberInIRISBBK = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      SearchTransactionDetailsByMobileNumberInIRISBBK.RequestMethod
+      SearchTransactionDetailsByMobileNumberInIRISBBK.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -4031,8 +4031,8 @@ const SearchTransactionDetailsByMobileNumberInIRISBBK = (object) => {
               localStorage.setItem("accountNumber", object.AccountNumber);
               dispatch(
                 GetIrisTransactionDetailsByMobileNumberBBKSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/BBKonnect/AddNewDispute");
             }
@@ -4040,14 +4040,14 @@ const SearchTransactionDetailsByMobileNumberInIRISBBK = (object) => {
             dispatch(mobileNumberNotFoundModal(true));
             dispatch(
               GetIrisTransactionDetailsByMobileNumberBBKFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             // setIRISFailmodal(true);
           }
         } else {
           dispatch(
-            GetIrisTransactionDetailsByMobileNumberBBKFail(response.data)
+            GetIrisTransactionDetailsByMobileNumberBBKFail(response.data),
           );
         }
       })
@@ -4065,7 +4065,7 @@ const GetIRISTransactionDetailsByTransactionIdBBK = (
   setTransactionIDError,
   setTIDErrMsg,
   setSourceType,
-  setTransactionCurrencyCodeValue
+  setTransactionCurrencyCodeValue,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
 
@@ -4080,7 +4080,7 @@ const GetIRISTransactionDetailsByTransactionIdBBK = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getIRISTransactionDetailsByTransactionIdBBK.RequestMethod
+      getIRISTransactionDetailsByTransactionIdBBK.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -4101,8 +4101,8 @@ const GetIRISTransactionDetailsByTransactionIdBBK = (
               setTransactionIDError,
               setTIDErrMsg,
               setSourceType,
-              setTransactionCurrencyCodeValue
-            )
+              setTransactionCurrencyCodeValue,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -4219,7 +4219,7 @@ const SaveBBKDisputes = (object, searchData, searchDataofdate) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await localStorage.setItem("CaseStatus", searchData.fk_csid);
             await localStorage.setItem("parent", "sub2");
@@ -4264,7 +4264,7 @@ const SaveAndApprovedBBKDisputes = (object, searchData, searchDataofdate) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            SaveAndApprovedBBKDisputes(object, searchData, searchDataofdate)
+            SaveAndApprovedBBKDisputes(object, searchData, searchDataofdate),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -4273,20 +4273,20 @@ const SaveAndApprovedBBKDisputes = (object, searchData, searchDataofdate) => {
             await localStorage.setItem("child", "11");
             if (searchData && searchDataofdate) {
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(SearchBBKDisputes(searchData, searchDataofdate));
             }
             navigate("/Fraud/BBKonnect/Search");
           } else {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await dispatch(LOADERFALSE());
           }
         } else {
           await dispatch(
-            ShowNotification(response.data.responseResult.responseMessage)
+            ShowNotification(response.data.responseResult.responseMessage),
           );
           await dispatch(LOADERFALSE());
         }
@@ -4343,7 +4343,7 @@ const SearchBBKDisputes = (object, State) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              SearchBBKDisputeSuccess(response.data.responseResult)
+              SearchBBKDisputeSuccess(response.data.responseResult),
             );
           } else {
             dispatch(SearchBBKDisputeFail(response.data.responseResult));
@@ -4369,7 +4369,7 @@ const SearchBBKDisputesByCnicAndReferenceNumber = (object, TTID) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchBBKonnectDisputesByCnicAndReferenceNumber.RequestMethod
+      searchBBKonnectDisputesByCnicAndReferenceNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -4387,7 +4387,7 @@ const SearchBBKDisputesByCnicAndReferenceNumber = (object, TTID) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              GetBBKDisputesByCnicSuccess(response.data.responseResult)
+              GetBBKDisputesByCnicSuccess(response.data.responseResult),
             );
             await dispatch(ensureLookup("fraudType"));
             await dispatch(ensureLookup("source"));
@@ -4402,8 +4402,8 @@ const SearchBBKDisputesByCnicAndReferenceNumber = (object, TTID) => {
           } else {
             dispatch(
               GetBBKDisputesByCnicFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
@@ -4427,7 +4427,7 @@ const GetBBKDisputesForEditByCnicAndReferenceNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchBBKonnectDisputesForEditByCnicAndReferenceNumber.RequestMethod
+      searchBBKonnectDisputesForEditByCnicAndReferenceNumber.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -4446,22 +4446,22 @@ const GetBBKDisputesForEditByCnicAndReferenceNumber = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetBBKDisputesByCnicAndReferenceNumberForEditSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             navigate("/Fraud/BBKonnect/EditBBKDispute");
           } else {
             dispatch(
               GetBBKDisputesByCnicAndReferenceNumberForEditFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           }
         } else {
           dispatch(
             GetBBKDisputesByCnicAndReferenceNumberForEditFail(
-              response.data.responseResult
-            )
+              response.data.responseResult,
+            ),
           );
         }
       })
@@ -4478,7 +4478,7 @@ const UpdateBBKDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -4500,22 +4500,22 @@ const UpdateBBKDisputeDetails = (
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            UpdateBBKDisputeDetails(object, searchData, searchDataofdate)
+            UpdateBBKDisputeDetails(object, searchData, searchDataofdate),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateBBKDisputeSuccess(response.data.responseResult)
+              UpdateBBKDisputeSuccess(response.data.responseResult),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -4524,7 +4524,7 @@ const UpdateBBKDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "11");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(SearchBBKDisputes(searchData, searchDataofdate));
               localStorage.removeItem("FlagForGlobalDispute");
@@ -4559,7 +4559,7 @@ const UpdateAndApproveBBKDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -4584,23 +4584,23 @@ const UpdateAndApproveBBKDisputeDetails = (
             UpdateAndApproveBBKDisputeDetails(
               object,
               searchData,
-              searchDataofdate
-            )
+              searchDataofdate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateAndApproveBBKDisputeSuccess(response.data.responseResult)
+              UpdateAndApproveBBKDisputeSuccess(response.data.responseResult),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -4609,7 +4609,7 @@ const UpdateAndApproveBBKDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "11");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(SearchBBKDisputes(searchData, searchDataofdate));
               localStorage.removeItem("FlagForGlobalDispute");
@@ -4645,7 +4645,7 @@ const GetTransactionDetailsByAccountNumberBBK = ({ object, setFound }) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByAccountNumberBBKonnect.RequestMethod
+      getTransactionDetailsByAccountNumberBBKonnect.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -4660,7 +4660,7 @@ const GetTransactionDetailsByAccountNumberBBK = ({ object, setFound }) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            GetTransactionDetailsByAccountNumberBBK({ object, setFound })
+            GetTransactionDetailsByAccountNumberBBK({ object, setFound }),
           );
         } else if (response.data.responseCode === 200) {
           await dispatch(RESETALLSTATE());
@@ -4678,8 +4678,8 @@ const GetTransactionDetailsByAccountNumberBBK = ({ object, setFound }) => {
               localStorage.setItem("AccountNumber", object);
               dispatch(
                 GetTransactionDetailsByAccountNumberBBKSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/BBKonnect/CustomerDetailsForAccount");
             }
@@ -4687,16 +4687,16 @@ const GetTransactionDetailsByAccountNumberBBK = ({ object, setFound }) => {
             dispatch(accountNumberFoundModal(true));
             dispatch(
               GetTransactionDetailsByAccountNumberBBKFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
           dispatch(RESETALLSTATE());
           dispatch(
             GetTransactionDetailsByAccountNumberBBKFail(
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -4719,7 +4719,7 @@ const GetTransactionDetailsByMobileNumberBBK = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByMobileNumberBBKonnect.RequestMethod
+      getTransactionDetailsByMobileNumberBBKonnect.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -4743,8 +4743,8 @@ const GetTransactionDetailsByMobileNumberBBK = (object) => {
             ) {
               dispatch(
                 GetTransactionDetailsByMobileNumberBBKSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               await localStorage.setItem("MobileNumber", object);
               navigate("/Fraud/BBKonnect/CustomerDetailsMobileBBKDispute");
@@ -4753,16 +4753,16 @@ const GetTransactionDetailsByMobileNumberBBK = (object) => {
             dispatch(mobileNumberFoundModal(true));
             dispatch(
               GetTransactionDetailsByMobileNumberBBKFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
           // dispatch(RESETALLSTATE());
           dispatch(
             GetTransactionDetailsByMobileNumberBBKFail(
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -4816,7 +4816,7 @@ const GetDisputeStatusGlobal = (
   object,
   setIsModalVisible2,
   setAction,
-  actions
+  actions,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
   let Data = {
@@ -4844,13 +4844,13 @@ const GetDisputeStatusGlobal = (
               object,
               setIsModalVisible2,
               setAction,
-              actions
-            )
+              actions,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
-              GetDisputeStatusGlobalSuccess(response.data.responseResult)
+              GetDisputeStatusGlobalSuccess(response.data.responseResult),
             );
             setIsModalVisible2(true);
             setAction({
@@ -4892,7 +4892,7 @@ const GetDisputeStatusSAPendingForDeletion = (
   object,
   setIsModalVisible2,
   setAction,
-  actions
+  actions,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
   let Data = {
@@ -4904,7 +4904,7 @@ const GetDisputeStatusSAPendingForDeletion = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getDisputeStatusSAPendingForDeletion.RequestMethod
+      getDisputeStatusSAPendingForDeletion.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -4923,15 +4923,15 @@ const GetDisputeStatusSAPendingForDeletion = (
               object,
               setIsModalVisible2,
               setAction,
-              actions
-            )
+              actions,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetDisputeStatusSAPendingForDeletionSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             setIsModalVisible2(true);
             setAction({
@@ -5098,7 +5098,7 @@ const GetTransactionDetailsByCnicNONAPI = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByCnicNonApi.RequestMethod
+      getTransactionDetailsByCnicNonApi.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -5120,8 +5120,8 @@ const GetTransactionDetailsByCnicNONAPI = (object) => {
             ) {
               dispatch(
                 GetTransactionDetailsByCnicNonApiSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               localStorage.setItem("CNICNumber", object.CNIC);
               navigate("/Fraud/NONAPIDisputes/CustomerDetailsNONAPIDispute");
@@ -5174,8 +5174,8 @@ const GetAllAccountsByCnicNonAPI = (object) => {
             dispatch(customerNotFoundModal(true));
             dispatch(
               GetAllAccountsNonApiFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
@@ -5199,7 +5199,7 @@ const SearchTransactionDetailsByAccountNumberInIRISNONAPI = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchIRISTransactionDetailsByAccountNumberNonApi.RequestMethod
+      searchIRISTransactionDetailsByAccountNumberNonApi.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -5226,8 +5226,8 @@ const SearchTransactionDetailsByAccountNumberInIRISNONAPI = (object) => {
               localStorage.setItem("npiIrisCnic", object.CNIC || "");
               dispatch(
                 GetTransactionDetailsByAccountNumberNonApiIRISSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/NONAPIDisputes/AddNewDispute");
             }
@@ -5235,14 +5235,14 @@ const SearchTransactionDetailsByAccountNumberInIRISNONAPI = (object) => {
             dispatch(accountNumberNotFoundModal(true));
             dispatch(
               GetTransactionDetailsByAccountNumberNonApiIRISFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             // setIRISFailmodal(true);
           }
         } else {
           dispatch(
-            GetTransactionDetailsByAccountNumberNonApiIRISFail(response.data)
+            GetTransactionDetailsByAccountNumberNonApiIRISFail(response.data),
           );
         }
       })
@@ -5266,7 +5266,7 @@ const GetTransactionDetailsByAccountNumberNonApi = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getTransactionDetailsByAccountNumberNonApi.RequestMethod
+      getTransactionDetailsByAccountNumberNonApi.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -5295,8 +5295,8 @@ const GetTransactionDetailsByAccountNumberNonApi = (object) => {
               localStorage.setItem("AccountNumber", object);
               dispatch(
                 GetTransactionDetailsByAccountNumberNonApiIRISSuccess(
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/NONAPIDisputes/CustomerDetailsForAccount");
             }
@@ -5304,16 +5304,16 @@ const GetTransactionDetailsByAccountNumberNonApi = (object) => {
             dispatch(accountNumberFoundModal(true));
             dispatch(
               GetTransactionDetailsByAccountNumberNonApiIRISFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
           dispatch(RESETALLSTATE());
           dispatch(
             GetTransactionDetailsByAccountNumberNonApiIRISFail(
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -5330,7 +5330,7 @@ const GetIRISTransactionDetailsByTransactionIdNonApi = (
   setTransactionIDError,
   setTIDErrMsg,
   setSourceType,
-  setTransactionCurrencyCodeValue
+  setTransactionCurrencyCodeValue,
 ) => {
   let token = JSON.parse(localStorage.getItem("token"));
 
@@ -5345,7 +5345,7 @@ const GetIRISTransactionDetailsByTransactionIdNonApi = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      getIRISTransactionDetailsByTransactionIdNonApi.RequestMethod
+      getIRISTransactionDetailsByTransactionIdNonApi.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(Data));
     axios({
@@ -5366,8 +5366,8 @@ const GetIRISTransactionDetailsByTransactionIdNonApi = (
               setTransactionIDError,
               setTIDErrMsg,
               setSourceType,
-              setTransactionCurrencyCodeValue
-            )
+              setTransactionCurrencyCodeValue,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -5503,7 +5503,7 @@ const SaveNonApiDisputes = (object, searchData, searchDataofdate) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await localStorage.setItem("CaseStatus", searchData.fk_csid);
             await localStorage.setItem("parent", "sub2");
@@ -5548,7 +5548,7 @@ const SaveAndApproveNonApiDisputes = (object, searchData, searchDataofdate) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            SaveAndApproveNonApiDisputes(object, searchData, searchDataofdate)
+            SaveAndApproveNonApiDisputes(object, searchData, searchDataofdate),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
@@ -5557,23 +5557,23 @@ const SaveAndApproveNonApiDisputes = (object, searchData, searchDataofdate) => {
             await localStorage.setItem("child", "9");
             if (searchData && searchDataofdate) {
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchNonApiDisputes(searchData, searchDataofdate)
+                SearchNonApiDisputes(searchData, searchDataofdate),
               );
             }
 
             navigate("/Fraud/NONAPIDisputes/Search");
           } else {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await dispatch(LOADERFALSE());
           }
         } else {
           await dispatch(
-            ShowNotification(response.data.responseResult.responseMessage)
+            ShowNotification(response.data.responseResult.responseMessage),
           );
           await dispatch(LOADERFALSE());
         }
@@ -5629,7 +5629,7 @@ const SearchNonApiDisputes = (object, State) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              SearchNonApiDisputeSuccess(response.data.responseResult)
+              SearchNonApiDisputeSuccess(response.data.responseResult),
             );
           } else {
             dispatch(SearchNonApiDisputeFail(response.data.responseResult));
@@ -5655,7 +5655,7 @@ const SearchNonApiDisputesByCnicAndReferenceNumber = (object, TTID) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchDisputesByCnicAndReferenceNumberNonApi.RequestMethod
+      searchDisputesByCnicAndReferenceNumberNonApi.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -5673,7 +5673,7 @@ const SearchNonApiDisputesByCnicAndReferenceNumber = (object, TTID) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              GetNonApiDisputesByCnicViewSuccess(response.data.responseResult)
+              GetNonApiDisputesByCnicViewSuccess(response.data.responseResult),
             );
             await dispatch(ensureLookup("fraudType"));
             await dispatch(ensureLookup("source"));
@@ -5688,8 +5688,8 @@ const SearchNonApiDisputesByCnicAndReferenceNumber = (object, TTID) => {
           } else {
             dispatch(
               GetNonApiDisputesByCnicViewFail(
-                response.data.responseResult.responseMessage
-              )
+                response.data.responseResult.responseMessage,
+              ),
             );
           }
         } else {
@@ -5713,7 +5713,7 @@ const GetNonApiDisputesForEditByCnicAndReferenceNumber = (object) => {
     let form = new FormData();
     form.append(
       "RequestMethod",
-      searchDisputesForEditByCnicAndReferenceNumberNonApi.RequestMethod
+      searchDisputesForEditByCnicAndReferenceNumberNonApi.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -5732,22 +5732,22 @@ const GetNonApiDisputesForEditByCnicAndReferenceNumber = (object) => {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
               GetNonApiDisputesByCnicAndReferenceNumberForEditSuccess(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
             navigate("/Fraud/NONAPIDisputes/EditNONAPIDispute");
           } else {
             dispatch(
               GetNonApiDisputesByCnicAndReferenceNumberForEditFail(
-                response.data.responseResult
-              )
+                response.data.responseResult,
+              ),
             );
           }
         } else {
           dispatch(
             GetNonApiDisputesByCnicAndReferenceNumberForEditFail(
-              response.data.responseResult
-            )
+              response.data.responseResult,
+            ),
           );
         }
       })
@@ -5763,7 +5763,7 @@ const UpdateNonApiDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -5785,22 +5785,22 @@ const UpdateNonApiDisputeDetails = (
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            UpdateNonApiDisputeDetails(object, searchData, searchDataofdate)
+            UpdateNonApiDisputeDetails(object, searchData, searchDataofdate),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateNonApiDisputeSuccess(response.data.responseResult)
+              UpdateNonApiDisputeSuccess(response.data.responseResult),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -5809,10 +5809,10 @@ const UpdateNonApiDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "9");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchNonApiDisputes(searchData, searchDataofdate)
+                SearchNonApiDisputes(searchData, searchDataofdate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/NONAPIDisputes/Search");
@@ -5844,7 +5844,7 @@ const UpdateAndApproveNonApiDisputeDetails = (
   searchData,
   searchDataofdate,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -5854,7 +5854,7 @@ const UpdateAndApproveNonApiDisputeDetails = (
     let form = new FormData();
     form.append(
       "RequestMethod",
-      updateAndApproveNonApiDisputeDetails.RequestMethod
+      updateAndApproveNonApiDisputeDetails.RequestMethod,
     );
     form.append("RequestData", JSON.stringify(object));
     axios({
@@ -5872,23 +5872,25 @@ const UpdateAndApproveNonApiDisputeDetails = (
             UpdateAndApproveNonApiDisputeDetails(
               object,
               searchData,
-              searchDataofdate
-            )
+              searchDataofdate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              UpdateAndApproveNonApiDisputeSuccess(response.data.responseResult)
+              UpdateAndApproveNonApiDisputeSuccess(
+                response.data.responseResult,
+              ),
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -5897,10 +5899,10 @@ const UpdateAndApproveNonApiDisputeDetails = (
               await localStorage.setItem("parent", "sub2");
               await localStorage.setItem("child", "9");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchNonApiDisputes(searchData, searchDataofdate)
+                SearchNonApiDisputes(searchData, searchDataofdate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/NONAPIDisputes/Search");
@@ -5950,12 +5952,12 @@ const GetDisputeStatusNONAPI = (object, showModal, setAction, actions) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
           dispatch(
-            GetDisputeStatusNONAPI(object, showModal, setAction, actions)
+            GetDisputeStatusNONAPI(object, showModal, setAction, actions),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
-              GetDisputeStatusNonApiSuccess(response.data.responseResult)
+              GetDisputeStatusNonApiSuccess(response.data.responseResult),
             );
             showModal();
             setAction({
@@ -6023,7 +6025,7 @@ const GetDisputesByCnicNDB = (object) => {
             }
 
             dispatch(
-              GetTransactionDetailsByCnicFail(response.data.responseResult)
+              GetTransactionDetailsByCnicFail(response.data.responseResult),
             );
           }
         }
@@ -6062,7 +6064,7 @@ const GetTransactionDetailsByCnicNDB = (object) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             dispatch(
-              GetTransactionDetailsByCnicSuccess(response.data.responseResult)
+              GetTransactionDetailsByCnicSuccess(response.data.responseResult),
             );
           } else {
             if (
@@ -6078,7 +6080,7 @@ const GetTransactionDetailsByCnicNDB = (object) => {
               localStorage.setItem("CNICNumber", JSON.stringify(object));
             }
             dispatch(
-              GetTransactionDetailsByCnicFail(response.data.responseResult)
+              GetTransactionDetailsByCnicFail(response.data.responseResult),
             );
           }
         }
@@ -6104,6 +6106,7 @@ const SearchNDBDisputeSuccess = (response) => {
   };
 };
 const SearchNDBisputeFail = (response) => {
+  console.log("SearchNDBisputeFail", response);
   return {
     type: actions.SEARCH_NDBISPUTE_UNIT_FAIL,
     response: response,
@@ -6147,13 +6150,14 @@ const SearchNDBDisputes = (search) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              SearchNDBDisputeSuccess(response.data.responseResult)
+              SearchNDBDisputeSuccess(response.data.responseResult),
             );
           } else {
+            console.log("here i am");
             dispatch(SearchNDBisputeFail(response.data.responseResult));
           }
         } else {
-          dispatch(SearchNDBDisputeFail(response.data.responseMessage));
+          dispatch(SearchNDBisputeFail(response.data));
         }
       })
       .catch((response) => {
@@ -6187,7 +6191,7 @@ const SaveDisputeNegativeDB = (object, searchData) => {
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             await dispatch(
-              ShowNotification(response.data.responseResult.responseMessage)
+              ShowNotification(response.data.responseResult.responseMessage),
             );
             await localStorage.setItem("CaseStatus", searchData.fk_csid);
             await localStorage.setItem("parent", "sub2");
@@ -6213,7 +6217,7 @@ const EditDisputeNegativeDB = (
   object,
   searchData,
   DataForGlobal,
-  DataForGlobalDate
+  DataForGlobalDate,
 ) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
@@ -6239,24 +6243,24 @@ const EditDisputeNegativeDB = (
               object,
               searchData,
               DataForGlobal,
-              DataForGlobalDate
-            )
+              DataForGlobalDate,
+            ),
           );
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             console.log(
               flagForGlobalDispute,
-              "flagForGlobalDisputeflagForGlobalDisputeflagForGlobalDispute"
+              "flagForGlobalDisputeflagForGlobalDisputeflagForGlobalDispute",
             );
             if (flagForGlobalDispute === "true") {
               await localStorage.setItem("CaseStatus", DataForGlobal.fk_csid);
               await localStorage.setItem("parent", "sub1");
               await localStorage.setItem("child", "1");
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(
-                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate)
+                SearchGlobalDisputes(DataForGlobal, DataForGlobalDate),
               );
               localStorage.removeItem("FlagForGlobalDispute");
               navigate("/Fraud/DisputeCases/Search");
@@ -6266,10 +6270,10 @@ const EditDisputeNegativeDB = (
               await localStorage.setItem("child", "13");
               console.log(
                 response.data.responseResult.responseMessage,
-                "ResponseMessageResponseMessage"
+                "ResponseMessageResponseMessage",
               );
               await dispatch(
-                ShowNotification(response.data.responseResult.responseMessage)
+                ShowNotification(response.data.responseResult.responseMessage),
               );
               await dispatch(SearchNDBDisputes(searchData));
               localStorage.removeItem("FlagForGlobalDispute");
@@ -6312,7 +6316,7 @@ const GetNegativeDBViewByCnic = (object, ttid) => {
           if (response.data.responseResult.isExecuted === true) {
             localStorage.setItem("CNICNumber", object.CNICNumber);
             await dispatch(
-              GetCreditCardDisputesByCnicSuccess(response.data.responseResult)
+              GetCreditCardDisputesByCnicSuccess(response.data.responseResult),
             );
 
             if (
@@ -6322,7 +6326,7 @@ const GetNegativeDBViewByCnic = (object, ttid) => {
             }
           } else {
             dispatch(
-              GetCreditCardDisputesByCnicFail(response.data.responseResult)
+              GetCreditCardDisputesByCnicFail(response.data.responseResult),
             );
           }
         } else {
