@@ -427,7 +427,14 @@ const AddEditDebitCardDispute = () => {
                             ? DateDisplayFormat(State.FromDate)
                             : null
                         }
-                        click={searchHandlerForAccount}
+                        endvalue={
+                          State.ToDate !== null && State.ToDate !== ""
+                            ? DateDisplayFormat(State.ToDate)
+                            : null
+                        }
+                        className="DatePickerDC"
+                        DateRange={true}
+                        required
                       />
                     </div> */}
 

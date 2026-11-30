@@ -691,9 +691,41 @@ i.icon-add.icon-size-one.AddMore p {
 //   display: none;
 // }
 
+// Date range row on the Add / Edit search screens: the range picker fills
+// the row and the search / proceed button beside it stays small.
 .dateRangePicker {
   margin-top: 20px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+
+  // the picker (or the wrapper holding it) takes all the free width
+  > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ant-picker-range {
+    width: 100%;
+    margin-left: 0 !important; // StartToEndDate adds an inline 5px
+  }
+
+  // beats the 100% x 100% sizing of btnDarkSolid (a CSS-module class)
+  .ant-btn {
+    width: auto !important;
+    height: 40px !important;
+    min-width: 48px;
+    padding: 0 16px;
+  }
+
+  // some pages wrap the button in a grid column
+  .ant-col {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    padding: 0 !important;
+  }
 }
 
 h4.ant-typography.SignUpRequestTitle {
