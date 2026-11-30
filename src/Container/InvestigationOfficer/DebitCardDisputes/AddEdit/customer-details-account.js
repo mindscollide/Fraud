@@ -349,6 +349,7 @@ const CustomerDetailsDebitCardDisputeAccount = () => {
             <Col lg={6} md={6} sm={24} xs={24}>
               <SelectBox
                 label="Select City"
+                option={(setupForms.CityData || []).map((data) => data.name)}
                 value={cityValue}
                 name="fK_CTID"
                 disable={true}

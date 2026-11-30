@@ -364,6 +364,7 @@ const CustomerDetailsADCAccount = () => {
               <SelectBox
                 label="City"
                 placeholder={"City"}
+                option={(setupForms.CityData || []).map((data) => data.name)}
                 value={cityValue}
                 name="fK_CTID"
                 disable={true}

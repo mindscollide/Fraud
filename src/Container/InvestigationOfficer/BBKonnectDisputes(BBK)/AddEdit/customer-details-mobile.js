@@ -360,7 +360,7 @@ const CustomerDetailsBBKDisputeMobile = () => {
               <SelectBox
                 label="City"
                 placeholder={"Select City"}
-                option={city}
+                option={(setupForms.CityData || []).map((data) => data.name)}
                 value={cityValue}
                 change={CityNameHandler}
                 name="fK_CTID"
