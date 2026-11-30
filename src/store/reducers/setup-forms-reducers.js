@@ -184,7 +184,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let IndividualInvolvedArray = action.response.individualInvolved.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -229,7 +229,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let FraudNotAFraudArray = action.response.fraudNOTFraud.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -252,7 +252,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let CompanySegmentArray = action.response.companySegment.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -275,7 +275,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let ForgedDocumentsArray = action.response.forgedDocuments.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -380,7 +380,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let CityAndRegionMappingArray = action.response.cityRegionMappings.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -435,7 +435,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let EscalationMatrixArray = action.response.escalationMatrixs.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -459,7 +459,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let ApprovalReasonsArray = action.response.approvalReasons.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -483,7 +483,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let RejectionReasonsArray = action.response.rejectionReasons.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -506,7 +506,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let TransactionTypesArray = action.response.transactionTypes.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
@@ -530,13 +530,16 @@ const SetupFormReducer = (state = initialState, action) => {
       let PendingForApprovalArray = action.response.pendingForApprovalCases.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
 
       return {
         ...state,
         // Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         PendingForDeletionSystemAdminData: PendingForApprovalArray,
         ShowNotification: true,
       };
@@ -594,12 +597,15 @@ const SetupFormReducer = (state = initialState, action) => {
           var i = index;
           i = index + 1;
           return { ...item, key: i + "" };
-        }
+        },
       );
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         ViewDeleteDisputeCasesData: ViewDeleteDisputeCasesArray,
       };
 
@@ -691,7 +697,7 @@ const SetupFormReducer = (state = initialState, action) => {
       let CaseDecisionArray = action.response.caseDecision.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
       return {
         ...state,
