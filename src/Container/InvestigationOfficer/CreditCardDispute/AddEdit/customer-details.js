@@ -265,9 +265,13 @@ const CustomerDetailsCreditCardDispute = () => {
     }
   }, [investigationOfficer.Loading]);
 
-  //Show API Response MEssage
+  //Show API Response MEssage ("Record Found" is the normal outcome of opening
+  //this page, so it needs no notification)
   useEffect(() => {
-    if (investigationOfficer.ResponseMessage) {
+    if (
+      investigationOfficer.ResponseMessage &&
+      investigationOfficer.ResponseMessage !== "Record Found"
+    ) {
       setOpen({
         flag: true,
         message: investigationOfficer.ResponseMessage,
@@ -314,7 +318,7 @@ const CustomerDetailsCreditCardDispute = () => {
 
   return (
     <>
-      <Paper section>
+      <Paper>
         <Row gutter={16}>
           <Col lg={18} md={18}>
             <h1 className="u-font-size-18px u-margin-top-15px u-margin-left-20px u-color-ec8d57">

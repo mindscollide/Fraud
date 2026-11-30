@@ -35,6 +35,7 @@ import {
 } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
 import { isPageReload } from "../../../../Common/Functions/page-reload";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchCreditCardDispute = () => {
   const { Title } = Typography;
@@ -347,6 +348,7 @@ const SearchCreditCardDispute = () => {
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchCreditCardDisputes(searchData, State));
   };
 

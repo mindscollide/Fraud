@@ -38,6 +38,14 @@ const makeTabDisable = () => {
     type: actions.CLOSED_TAB,
   };
 };
+// Dispatched by a Search button just before it searches: if that search comes
+// back empty, "Records Not Found" is shown (a search the page runs on its own,
+// e.g. while loading, does not).
+const armNotFound = () => {
+  return {
+    type: actions.ARM_NOT_FOUND,
+  };
+};
 export {
   enableGoBack,
   disableGoBack,
@@ -46,4 +54,5 @@ export {
   SomeThingWentWrongRemove,
   makeTabDisable,
   makeTabActive,
+  armNotFound,
 };

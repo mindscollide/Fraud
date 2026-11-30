@@ -561,7 +561,9 @@ const ViewCustomerDetailsNONAPI = () => {
 
   useEffect(() => {
     const hasData = investigationOfficer.GetNonApiDisputesData?.npiDispute;
-    if (hasData) return; // came from the table click, data already loaded
+    // came from the table click: data already loaded, or its fetch is still
+    // running (the click navigates before the answer arrives)
+    if (hasData || investigationOfficer.Loading) return;
 
     const ReferenceNumber = JSON.parse(localStorage.getItem("ReferenceNumber"));
     const CNICNumber = localStorage.getItem("CNICNumber");

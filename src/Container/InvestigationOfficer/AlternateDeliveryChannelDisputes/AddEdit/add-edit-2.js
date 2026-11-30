@@ -165,9 +165,10 @@ const AddEditACDispute = () => {
   const date2 = moment().format("YYYYMMDD");
   const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
 
+  // default range: the last 6 months (the backend finds nothing for From = To = today)
   const [State, setState] = useState({
-    FromDate: "",
-    ToDate: "",
+    FromDate: previousYearDate,
+    ToDate: date2,
   });
 
   const setDate = (e, val) => {
@@ -473,6 +474,7 @@ const AddEditACDispute = () => {
                   click={accountSearch2Handler}
                 />
                 <div className="u-margin-top-20px" />
+                <div className="dateRangePicker">
                 <StartToEndDate
                   size="large"
                   change={setDate}
@@ -491,6 +493,7 @@ const AddEditACDispute = () => {
                   className="DatePickerDC"
                   required
                 />
+                </div>
               </>
             )}
           </Col>

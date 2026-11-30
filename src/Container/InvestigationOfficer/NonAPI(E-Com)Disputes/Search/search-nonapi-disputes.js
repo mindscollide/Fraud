@@ -33,6 +33,7 @@ import {
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchNONAPIDispute = () => {
   var cnic = localStorage.getItem("cnic");
@@ -338,6 +339,7 @@ const SearchNONAPIDispute = () => {
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchNonApiDisputes(searchData, State));
   };
 

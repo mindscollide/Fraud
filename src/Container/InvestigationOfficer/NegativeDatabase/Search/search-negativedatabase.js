@@ -27,6 +27,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchNegativeDatabase = () => {
   const { Title, Text } = Typography;
@@ -148,6 +149,7 @@ const SearchNegativeDatabase = () => {
   };
 
   const handleSearch = () => {
+    dispatch(armNotFound());
     dispatch(SearchNDBDisputes(searchData));
   };
 

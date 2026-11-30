@@ -822,3 +822,8 @@ export const GET_TRANSACTIONCURRENCYCODE_UNIT_SUCCESS =
   "GET_TRANSACTIONCURRENCYCODE_UNIT_SUCCESS";
 export const GET_TRANSACTIONCURRENCYCODE_UNIT_FAIL =
   "GET_TRANSACTIONCURRENCYCODE_UNIT_FAIL";
+
+// "Records Not Found" notification for a search the user just ran
+// (see store/not-found-middleware.js)
+export const ARM_NOT_FOUND = "ARM_NOT_FOUND";
+export const SHOW_NOT_FOUND = "SHOW_NOT_FOUND";
