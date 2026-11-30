@@ -23,6 +23,7 @@ import {
 import { GetAllTransactionTypes } from "../../../../../store/actions/setup-forms-actions";
 import { ensureLookup } from "../../../../../store/actions/lookup-actions";
 import { SearchOutlined as Search } from "@ant-design/icons";
+import { armNotFound } from "../../../../../store/actions/ui-actions";
 
 // Display labels for transaction types returned by the API
 const TRANSACTION_TYPE_LABELS_BY_ID = {
@@ -161,6 +162,7 @@ const EditUser = () => {
 
   // for search
   const searchHandler = () => {
+    dispatch(armNotFound());
     dispatch(getAllUserData(searchData));
   };
   // cleare all states

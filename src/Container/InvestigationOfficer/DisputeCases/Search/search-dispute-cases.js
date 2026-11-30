@@ -50,6 +50,7 @@ import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import styles from "../../investigationOfficer.module.css";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchDisputeIO = () => {
   var cnic = localStorage.getItem("cnic");
@@ -399,8 +400,8 @@ const SearchDisputeIO = () => {
         JSON.stringify(record.referenceNumber),
       );
       dispatch(enableGoBack());
-      await dispatch(GetCreditCardDisputesByCnic(Data));
-      navigate("/Fraud/CreditCardDispute/ViewCustomerDetails");
+      await dispatch(GetCreditCardDisputesByCnic(Data, true));
+      navigate("/Fraud/DisputeCases/ViewCustomerDetails");
     }
     if (record.fK_TTID === 2) {
       await localStorage.setItem("FK_TTID", record.fK_TTID);
@@ -409,8 +410,8 @@ const SearchDisputeIO = () => {
         JSON.stringify(record.referenceNumber),
       );
       dispatch(enableGoBack());
-      await dispatch(SearchDebitCardDisputesByCnicAndReferenceNumber(Data));
-      navigate("/Fraud/DebitCardDisputes/ViewCustomerDetails");
+      await dispatch(SearchDebitCardDisputesByCnicAndReferenceNumber(Data, true));
+      navigate("/Fraud/DisputeCases/ViewCustomerDetailsDC");
     }
     if (record.fK_TTID === 3) {
       await localStorage.setItem("FK_TTID", record.fK_TTID);
@@ -420,9 +421,9 @@ const SearchDisputeIO = () => {
       };
       dispatch(enableGoBack());
       await dispatch(
-        SearchTransactionDetailsADCByCNICAndReferenceNumber(ADCData),
+        SearchTransactionDetailsADCByCNICAndReferenceNumber(ADCData, true),
       );
-      navigate("/Fraud/ADCD/ViewCustomerDetailsADC");
+      navigate("/Fraud/DisputeCases/ViewCustomerDetailsADC");
     }
     if (record.fK_TTID === 4) {
       await localStorage.setItem("FK_TTID", record.fK_TTID);
@@ -431,8 +432,8 @@ const SearchDisputeIO = () => {
         JSON.stringify(record.referenceNumber),
       );
       dispatch(enableGoBack());
-      await dispatch(SearchNonApiDisputesByCnicAndReferenceNumber(Data));
-      navigate("/Fraud/NONAPIDisputes/ViewCustomerDetailsNonApi");
+      await dispatch(SearchNonApiDisputesByCnicAndReferenceNumber(Data, true));
+      navigate("/Fraud/DisputeCases/ViewCustomerDetailsNonApi");
     }
     if (record.fK_TTID === 5) {
       let BBKData = {
@@ -442,8 +443,8 @@ const SearchDisputeIO = () => {
       dispatch(enableGoBack());
 
       console.log(BBKData, "SearchBBKDisputesByCnicAndReferenceNumber");
-      await dispatch(SearchBBKDisputesByCnicAndReferenceNumber(BBKData));
-      navigate("/Fraud/BBKonnect/ViewCustomerDetailsBBK");
+      await dispatch(SearchBBKDisputesByCnicAndReferenceNumber(BBKData, true));
+      navigate("/Fraud/DisputeCases/ViewCustomerDetailsBBK");
     }
     if (record.fK_TTID === 6) {
       localStorage.setItem("cnic", record.cnicNumber);
@@ -458,11 +459,12 @@ const SearchDisputeIO = () => {
       await dispatch(ensureLookup("companySegment"));
       await dispatch(ensureLookup("city"));
       dispatch(enableGoBack());
-      navigate("/Fraud/NegativeDatabase/ViewNegativeDataBase");
+      navigate("/Fraud/DisputeCases/ViewCustomerDetailsND");
     }
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchGlobalDisputes(searchData, State));
   };
 

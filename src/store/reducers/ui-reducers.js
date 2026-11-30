@@ -5,6 +5,9 @@ const initialState = {
   activeEdit: false,
   SomeThingWentWrong: false,
   activeTab: false,
+  // bumped for every search that found nothing; the Dashboard shows the
+  // notification when it changes, so repeating a search shows it again
+  NotFoundCount: 0,
 };
 
 const reducer = (state = initialState, action) => {
@@ -23,6 +26,8 @@ const reducer = (state = initialState, action) => {
       return { ...state, activeTab: true };
     case actions.CLOSED_TAB:
       return { ...state, activeTab: false };
+    case actions.SHOW_NOT_FOUND:
+      return { ...state, NotFoundCount: state.NotFoundCount + 1 };
     default:
       return { ...state };
   }

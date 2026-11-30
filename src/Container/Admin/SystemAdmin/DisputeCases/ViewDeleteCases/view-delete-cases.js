@@ -45,6 +45,7 @@ import {
 
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { armNotFound } from "../../../../../store/actions/ui-actions";
 
 const ViewDeleteCases = () => {
   let inProgressOnly = localStorage.getItem("InProgressOnly");
@@ -228,6 +229,7 @@ const ViewDeleteCases = () => {
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchDeleteCases(searchData, State));
   };
 

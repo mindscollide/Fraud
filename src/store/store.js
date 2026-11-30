@@ -10,6 +10,7 @@ import {
   investigationManagerReducer,
 } from "./reducers/index";
 import * as actions from "./action_types";
+import notFoundMiddleware from "./not-found-middleware";
 
 const AppReducer = combineReducers({
   auth: authReducer,
@@ -37,7 +38,7 @@ const store = configureStore({
     getDefaultMiddleware({
       serializableCheck: false,
       immutableCheck: false,
-    }),
+    }).concat(notFoundMiddleware),
 });
 
 export default store;

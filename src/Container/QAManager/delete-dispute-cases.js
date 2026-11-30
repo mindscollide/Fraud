@@ -38,6 +38,7 @@ import {
   GetDisputeStatusGlobal,
   GetNegativeDBViewByCnic,
 } from "./../../store/actions/investigation-officer-actions";
+import { armNotFound } from "../../store/actions/ui-actions";
 
 const DeleteDisputeCases = () => {
   const { Title } = Typography;
@@ -291,6 +292,7 @@ const DeleteDisputeCases = () => {
 
   //Search On Click
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(GetAllDisputesQM(searchData, State));
   };
 

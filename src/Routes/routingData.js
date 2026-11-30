@@ -407,6 +407,15 @@ const InvestigationOfficerRouteData = [
   },
   //SearchDisputeGlobalIO
   { component: SearchDisputeIO, path: "DisputeCases/Search", ttid: 12 },
+  // Opened from the Dispute Cases search. That search lists every dispute type,
+  // so these are not gated per type (the per-type view routes above are: a
+  // user without Credit Card access would land on /404 from a Credit Card row).
+  { component: ViewCustomerDetails, path: "DisputeCases/ViewCustomerDetails", ttid: 12 },
+  { component: ViewCustomerDetailsDC, path: "DisputeCases/ViewCustomerDetailsDC", ttid: 12 },
+  { component: ViewCustomerDetailsADC, path: "DisputeCases/ViewCustomerDetailsADC", ttid: 12 },
+  { component: ViewCustomerDetailsNONAPI, path: "DisputeCases/ViewCustomerDetailsNonApi", ttid: 12 },
+  { component: ViewCustomerDetailsBBK, path: "DisputeCases/ViewCustomerDetailsBBK", ttid: 12 },
+  { component: ViewNDB, path: "DisputeCases/ViewCustomerDetailsND", ttid: 12 },
   //Report IO
   {
     component: IOCreditCardDisputes,
@@ -472,29 +481,29 @@ const InvestigationManagerRouteData = [
   {
     component: ViewCustomerDetails,
     path: "DisputeCases/ViewCustomerDetails",
-    ttid: 1,
+    ttid: 12,
   },
   {
     component: ViewCustomerDetailsDC,
     path: "DisputeCases/ViewCustomerDetailsDC",
-    ttid: 2,
+    ttid: 12,
   },
   {
     component: ViewCustomerDetailsADC,
     path: "DisputeCases/ViewCustomerDetailsADC",
-    ttid: 3,
+    ttid: 12,
   },
   {
     component: ViewCustomerDetailsNONAPI,
     path: "DisputeCases/ViewCustomerDetailsNonApi",
-    ttid: 4,
+    ttid: 12,
   },
   {
     component: ViewCustomerDetailsBBK,
     path: "DisputeCases/ViewCustomerDetailsBBK",
-    ttid: 5,
+    ttid: 12,
   },
-  { component: ViewNDB, path: "DisputeCases/ViewCustomerDetailsND", ttid: 6 },
+  { component: ViewNDB, path: "DisputeCases/ViewCustomerDetailsND", ttid: 12 },
 ];
 
 const QAManagerRouteData = [

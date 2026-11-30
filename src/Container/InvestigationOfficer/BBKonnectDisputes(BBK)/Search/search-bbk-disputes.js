@@ -38,6 +38,7 @@ import {
   enableGoBack,
   disableGoBack,
 } from "../../../../store/actions/ui-actions";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchBBKDispute = () => {
   // var cnic = localStorage.getItem("cnic");
@@ -321,6 +322,7 @@ const SearchBBKDispute = () => {
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchBBKDisputes(searchData, State));
   };
   const resetData = async () => {

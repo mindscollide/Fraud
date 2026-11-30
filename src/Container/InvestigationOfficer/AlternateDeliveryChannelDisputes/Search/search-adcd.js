@@ -42,6 +42,7 @@ import {
 } from "../../../../store/actions/setup-forms-actions";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchADCD = () => {
   const navigate = useNavigate();
@@ -276,6 +277,7 @@ const SearchADCD = () => {
   };
 
   const handleSearchData = () => {
+    dispatch(armNotFound());
     dispatch(SearchADCDisputes(searchData, State));
   };
 
