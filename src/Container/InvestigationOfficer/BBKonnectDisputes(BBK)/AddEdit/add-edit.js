@@ -276,20 +276,12 @@ const AddEditBBKDispute = () => {
     dispatch(SearchTransactionDetailsByAccountNumberInIRISBBK(Data));
   };
 
-  const newDataHAndlerForMobile = (e) => {
-    setIsModalVisible(false);
-    dispatch(RESETALLSTATE());
-    if (inputDataMobile) {
-      dispatch(GetAllAccountsByMobileNumberBBK(inputDataMobile));
-    }
-    dispatch(customerFoundModal(false));
-    dispatch(customerNotFoundModal(false));
-    dispatch(accountNumberFoundModal(false));
-    dispatch(accountNumberNotFoundModal(false));
-    dispatch(mobileNumberFoundModal(false));
-    dispatch(mobileNumberNotFoundModal(false));
-    setBtnStatus(true);
-    setCnicFound(true);
+  // Proceed: no disputes in the System Database for this mobile number —
+  // search the Bank Database with the account and date range picked under
+  // the mobile number field
+  const newDataHAndlerForMobile = async (e) => {
+    await dispatch(mobileNumberFoundModal(false));
+    accountForMobileSearchHandler();
   };
 
   const handleCancel = () => {
@@ -338,9 +330,24 @@ const AddEditBBKDispute = () => {
     setBtnStatus(true);
   };
 
+  // Mobile Number search, step 1 (search icon): does the mobile number exist?
+  // Fetch its accounts (none = not in the Bank Database, which opens the
+  // "System will not create new record" modal); then the account dropdown
+  // and date range show.
   const mobileSearchHandler = () => {
-    dispatch(GetTransactionDetailsByMobileNumberBBK(inputDataMobile));
     setAccountNumber("");
+    setAccountForMobile([]);
+    setBtnStatus(true);
+    dispatch(GetAllAccountsByMobileNumberBBK(inputDataMobile));
+    setCnicFound(true);
+  };
+
+  // Step 2 (arrow beside the account): does the mobile number have disputes
+  // in the System Database? Found = customer details; none = "create a new
+  // record?" modal, whose Proceed searches the Bank Database.
+  const mobileTransactionsHandler = () => {
+    if (!accountNumber || !State.FromDate || !State.ToDate) return;
+    dispatch(GetTransactionDetailsByMobileNumberBBK(inputDataMobile));
   };
 
   const addButtonProps = {
@@ -801,7 +808,7 @@ const AddEditBBKDispute = () => {
                   name="MobileNumber"
                   click={mobileSearchHandler}
                 />
-                {cnicFound ? (
+                {cnicFound && accountForMobile.length > 0 ? (
                   <>
                     <div className="u-margin-top-15px">
                       <SelectBoxWithButton
@@ -821,7 +828,7 @@ const AddEditBBKDispute = () => {
                         autoComplete="off"
                         required
                         option={accountForMobile}
-                        click={accountForMobileSearchHandler}
+                        click={mobileTransactionsHandler}
                         change={accountNumberForMobileHandler}
                         value={accountNumber}
                         // disable={btnStatusSelect}
@@ -830,7 +837,9 @@ const AddEditBBKDispute = () => {
                           accountNumber == null ||
                           accountNumber === "" ||
                           (Array.isArray(accountNumber) &&
-                            accountNumber.length === 0)
+                            accountNumber.length === 0) ||
+                          !State.FromDate ||
+                          !State.ToDate
                         }
                       />
                     </div>

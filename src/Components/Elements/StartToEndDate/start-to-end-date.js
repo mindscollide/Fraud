@@ -19,10 +19,12 @@ const StartToEndDate = ({
   const { RangePicker } = DatePicker;
   let dateFormat = "DD-MM-YYYY";
   const picker = (e, dateStr) => {
+    // antd 6 passes null (not ["", ""]) when the range is cleared
+    const [from, to] = dateStr || [];
     const date = {
       name: "dater",
-      startDate: dateStr[1] ? dateStr[1] : null,
-      endDate: dateStr[0] ? dateStr[0] : null,
+      startDate: to ? to : null,
+      endDate: from ? from : null,
     };
     change(date, null);
   };
