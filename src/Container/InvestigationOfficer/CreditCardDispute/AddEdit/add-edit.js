@@ -23,8 +23,7 @@ const AddEditCreditCardDispute = () => {
   const [btnStatus, setBtnStatus] = useState(true);
   const [inputData, setInputData] = useState("");
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [actions, setAction] = useState({
     customerFound: false,
     customerNotFound: false,

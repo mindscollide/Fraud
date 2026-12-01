@@ -5,7 +5,7 @@ import InputMask from "react-input-mask";
 import CustomUpload from "../../../../Components/Elements/Upload/Upload";
 import { EditOutlined as Edit } from "@ant-design/icons";
 
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   Paper,
   InputWithBtn,
@@ -54,18 +54,15 @@ const EditDebitCardDispute = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
   const [fraudTypeName, setFraudTypeName] = useState("");
   const [pOC, setPOC] = useState(true);
 
-  const {
-    investigationOfficer,
-    setupForms,
-    loading,
-    reports,
-    selectedRowKeys,
-  } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
+  const loading = useSelector((state) => state.loading);
+  const reports = useSelector((state) => state.reports);
+  const selectedRowKeys = useSelector((state) => state.selectedRowKeys);
 
   //   for  Customer Details section state handler
   const [customerDetails, setCustomerDetails] = useState({
@@ -202,7 +199,7 @@ const EditDebitCardDispute = () => {
   ] = useState([]);
 
   //   for current date
-  const date = moment().format("YYYY-MM-DD");
+  const date = dayjs().format("YYYY-MM-DD");
   const current = new Date();
   const date2 = `${current.getFullYear()}${
     "0" + (current.getMonth() + 1)
@@ -4282,7 +4279,7 @@ const EditDebitCardDispute = () => {
                     : null
                 }
                 change={DateHandler}
-                // defaultValue="{moment()}"
+                // defaultValue="{dayjs()}"
               />
             </Col>
             <Col lg={5} md={5} sm={24} className="u-margin-top-22px">

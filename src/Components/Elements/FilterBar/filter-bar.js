@@ -12,7 +12,7 @@ const FilterBar = ({
     <>
      <Select
     onChange={(value) => change(value)} 
-    suffixIcon = { <i className="icon-list icon-size-one" style={Style.IconStyle}></i>}
+    suffix = { <i className="icon-list icon-size-one" style={Style.IconStyle}></i>}
     style={Style.FieldStyle}
     placeholder={placeholder}
     defaultValue={defaultValue}

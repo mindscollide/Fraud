@@ -29,7 +29,7 @@ const reducer = (state = initialState, action) => {
     case actions.SHOW_NOT_FOUND:
       return { ...state, NotFoundCount: state.NotFoundCount + 1 };
     default:
-      return { ...state };
+      return state;
   }
 };
 

@@ -26,8 +26,7 @@ import {
 const ApprovalFlow = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
   const priorityOptions = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
   const [open, setOpen] = useState({
     flag: false,

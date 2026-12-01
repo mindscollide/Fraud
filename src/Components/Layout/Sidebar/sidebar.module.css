@@ -60,6 +60,20 @@
   padding: 12px 30px 12px 12px !important;
   font-size: 14px;
   color: #2F2F2F !important;
+  /* antd 6 rounds menu titles; the card (.menuMainItem) does the rounding */
+  border-radius: 0 !important;
+}
+
+/* antd 6 zeroes the line height of a title's icon (it expects small .anticon
+   SVGs); the sidebar uses 30px icon-font glyphs, which then collapse to 0px
+   tall and shrink every card by 8px */
+.menuSidebarStyle :global(.ant-menu-submenu > .ant-menu-submenu-title > i) {
+  line-height: 30px !important;
+}
+
+/* antd 6 gives the submenu its own 6px radius, which beats .menuMainItem */
+.menuSidebarStyle .menuMainItem {
+  border-radius: 10px;
 }
 
 /* hide antd's built-in arrow; the chevron is drawn on the title itself */

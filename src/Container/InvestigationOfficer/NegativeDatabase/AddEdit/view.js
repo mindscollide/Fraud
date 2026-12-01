@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   SaveDisputeNegativeDB,
   RESETALLSTATE,
@@ -14,7 +14,7 @@ import {
   Loader,
 } from "../../../../Components/Elements";
 import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import {
   DateDisplayFormat,
@@ -25,10 +25,10 @@ import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const ViewNDB = () => {
   var cnic = localStorage.getItem("cnic");
-  const state = useSelector((state) => state);
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
 
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
 
   const dispatch = useDispatch();
   const [channelType, setChannelType] = useState([]);
@@ -45,9 +45,9 @@ const ViewNDB = () => {
   const [companySegmentTypeName, setCompanySegmentTypeName] = useState([]);
   // const [cityValue, setCityValue] = useState("");
   const [date, setDate] = useState(
-    moment(new Date()).format("DD-MM-YYYY, HH:mm:ss")
+    dayjs(new Date()).format("DD-MM-YYYY, HH:mm:ss")
   );
-  const [time, setTime] = useState(moment(new Date()).format("HH:mm:ss"));
+  const [time, setTime] = useState(dayjs(new Date()).format("HH:mm:ss"));
   const [recordIndex, setRecordIndex] = useState();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [btnRole, setBtnRole] = useState(false);
@@ -85,7 +85,7 @@ const ViewNDB = () => {
     CityCode: "",
     ReferenceNumber: "",
   });
-  //   const date = moment().format("YYYY-MM-DD");
+  //   const date = dayjs().format("YYYY-MM-DD");
   let UserID = JSON.parse(localStorage.getItem("UserDetails"));
   let userid = UserID.userID;
   const [ListOfComments, setListOfComments] = useState([]);

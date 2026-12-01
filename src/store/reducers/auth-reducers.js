@@ -191,7 +191,7 @@ const reducer = (state = initialState, action) => {
     case actions.VALIDATE_EMAIL_AND_PASSWORD_INIT:
       return { ...state, Loading: true, ResponseMessage: "" };
     default:
-      return { ...state };
+      return state;
   }
 };
 

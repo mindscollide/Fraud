@@ -38,7 +38,7 @@ import {
 } from "../../../store/actions/investigation-officer-actions";
 import { ensureLookup } from "../../../store/actions/lookup-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { armNotFound } from "../../../store/actions/ui-actions";
 
 const SearchDisputeIM = () => {
@@ -47,12 +47,12 @@ const SearchDisputeIM = () => {
   const { Title } = Typography;
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
   const [open, setOpen] = useState({
     flag: false,
     message: "",
   });
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [clearDateSelect, setDateClearSelect] = useState("");
   const [State, setState] = useState({
     from: "",

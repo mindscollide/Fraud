@@ -19,7 +19,6 @@ import { useDispatch, useSelector } from "react-redux";
 const IMNONAPIDisputes = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
 
   return (
     <>

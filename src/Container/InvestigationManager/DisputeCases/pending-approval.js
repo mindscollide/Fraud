@@ -20,7 +20,7 @@ import {
   disableGoBack,
 } from "./../../../store/actions/ui-actions";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import {
   HideNotification,
@@ -51,8 +51,9 @@ const PendingApprovals = () => {
   var flagValue = localStorage.getItem("FlagValue");
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { investigationManager, setupForms, investigationOfficer } = state;
+  const investigationManager = useSelector((state) => state.investigationManager);
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [btnStatus, setBtnStatus] = useState(true);
   const [approvalReason, setApprovalReason] = useState([]);
   const [approvalReasonValue, setApprovalReasonValue] = useState([]);

@@ -9,7 +9,7 @@ import {
   MultipleSelectCheckmarks,
   AuthLayout,
 } from "../../../Components/Elements";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import ErrorBar from "./ErrorBar/error-bar";
 import {
@@ -32,11 +32,11 @@ import {
 
 const SignUp = () => {
   // to be use when get the api
-  const state = useSelector((state) => state);
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
   const [finishStatus, setfinishStatus] = useState(false);
   const dispatch = useDispatch();
-  const { auth, ui } = state;
+  const auth = useSelector((state) => state.auth);
+  const ui = useSelector((state) => state.ui);
   const [fields, setFields] = useState(false);
   const [btnDisable, setbtnDisable] = useState(false);
   const [emailAfterVerify, setEmailAfterVerify] = useState();

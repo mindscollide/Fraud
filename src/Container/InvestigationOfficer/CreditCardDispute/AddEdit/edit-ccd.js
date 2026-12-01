@@ -38,7 +38,7 @@ import {
   TimeDisplayFormat,
   removeDashesFromDate,
 } from "../../../../Common/Functions/date-formatter";
-import moment from "moment";
+import dayjs from "dayjs";
 
 import {
   HideNotification,
@@ -86,7 +86,6 @@ const EditCreditCardDispute = () => {
 
   const [recordIndex, setRecordIndex] = useState();
 
-  const state = useSelector((state) => state);
 
   const dispatch = useDispatch();
 
@@ -102,7 +101,9 @@ const EditCreditCardDispute = () => {
     message: "",
   });
 
-  const { setupForms, investigationOfficer, reports } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const reports = useSelector((state) => state.reports);
 
   const [searchData, setSearchData] = useState({
     TransactionDate: "",
@@ -183,7 +184,7 @@ const EditCreditCardDispute = () => {
   ] = useState([]);
 
   const current = new Date();
-  const date = moment().format("YYYY-MM-DD");
+  const date = dayjs().format("YYYY-MM-DD");
 
   //Date Handler
   const DateHandler = (e, val) => {

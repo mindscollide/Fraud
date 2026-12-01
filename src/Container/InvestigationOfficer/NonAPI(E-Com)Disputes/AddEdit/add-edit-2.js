@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { PlusOutlined as AddIcon } from "@ant-design/icons";
 import { Typography, Radio, DatePicker, Space, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   Paper,
   InputWithBtn,
@@ -36,7 +36,7 @@ import {
   accountNumberNotFoundModal,
 } from "../../../../store/actions/investigation-officer-actions";
 import { HideNotification } from "../../../../store/actions/setup-forms-actions";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const AddEditBBKDispute2 = () => {
   const { RangePicker } = DatePicker;
@@ -52,8 +52,7 @@ const AddEditBBKDispute2 = () => {
   const [accountNumber, setAccountNumber] = useState([]);
   // account number actually searched, shown in the "not found" dialog
   const [searchedAccount, setSearchedAccount] = useState("");
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const dispatch = useDispatch();
   const [open, setOpen] = useState({
     flag: false,
@@ -160,8 +159,8 @@ const AddEditBBKDispute2 = () => {
   //DataRangeHandler
   const [clearDateSelect, setDateClearSelect] = useState("");
   const current = new Date();
-  const date2 = moment().format("YYYYMMDD");
-  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
+  const date2 = dayjs().format("YYYYMMDD");
+  const previousYearDate = dayjs().subtract(6, "months").format("YYYYMMDD");
 
   const [State, setState] = useState({
     FromDate: previousYearDate,

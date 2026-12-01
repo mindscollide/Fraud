@@ -49,8 +49,8 @@ const RevertCases = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
-  const { reports, setupForms } = state;
+  const reports = useSelector((state) => state.reports);
+  const setupForms = useSelector((state) => state.setupForms);
   const { Title } = Typography;
 
   // data states

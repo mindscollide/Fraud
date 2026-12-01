@@ -8,7 +8,7 @@ import {
   EyeInvisibleOutlined,
 } from "@ant-design/icons";
 import { Loader, Notification, AuthLayout } from "../../../Components/Elements";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import {
   signIn,
@@ -18,10 +18,10 @@ import Helper from "../../../Common/Functions/history_logout";
 import { clearestateBackbutton } from "./../../../store/actions/auth-actions";
 import ErrorBar from "../SignUp/ErrorBar/error-bar";
 const Login = () => {
-  const state = useSelector((state) => state);
   const UserIDInput = useRef(null);
   const dispatch = useDispatch();
-  const { auth, ui } = state;
+  const auth = useSelector((state) => state.auth);
+  const ui = useSelector((state) => state.ui);
   const navigate = useNavigate();
   Helper.navigate = navigate;
   const [credentials, setCredentials] = useState({

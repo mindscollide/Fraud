@@ -34,7 +34,7 @@ import {
 } from "../../../../Common/Functions/date-formatter";
 import { enableGoBack } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const CustomerDetailsADCAccount = () => {
@@ -46,7 +46,6 @@ const CustomerDetailsADCAccount = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
   const navigate = useNavigate();
 
@@ -66,7 +65,8 @@ const CustomerDetailsADCAccount = () => {
     message: "",
   });
 
-  const { investigationOfficer, setupForms } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
 
   const [allTransactionDetailsByAccount, setAllTransactionDetailsByAccount] =
     useState([]);

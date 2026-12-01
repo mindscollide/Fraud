@@ -32,7 +32,7 @@ import {
 } from "../../../../store/actions/ui-actions";
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchDebitCardDispute = () => {
@@ -40,11 +40,11 @@ const SearchDebitCardDispute = () => {
 
   const { Title, Text } = Typography;
 
-  const state = useSelector((state) => state);
 
   const dispatch = useDispatch();
 
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
 
   const [actions, setAction] = useState({
     viewApprovalHistory: false,

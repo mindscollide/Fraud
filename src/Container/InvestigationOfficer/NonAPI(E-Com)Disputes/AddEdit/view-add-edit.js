@@ -31,7 +31,7 @@ import {
 import { SearchNonApiDisputesByCnicAndReferenceNumber } from "../../../../store/actions/investigation-officer-actions";
 import { enableGoBack } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const ViewCustomerDetailsNONAPI = () => {
   var cnic = localStorage.getItem("CNICNumber");
@@ -39,16 +39,13 @@ const ViewCustomerDetailsNONAPI = () => {
   const navigate = useNavigate();
   const { Title } = Typography;
 
-  const state = useSelector((state) => state);
 
   const dispatch = useDispatch();
 
-  const {
-    setupForms,
-    investigationOfficer,
-    selectedRowKeys,
-    investigationManager,
-  } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const selectedRowKeys = useSelector((state) => state.selectedRowKeys);
+  const investigationManager = useSelector((state) => state.investigationManager);
 
   // for select rows from table
   const [select, setSelect] = useState({

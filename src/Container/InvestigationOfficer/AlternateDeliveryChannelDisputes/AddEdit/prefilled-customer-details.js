@@ -21,8 +21,7 @@ const PreFilledCustomerDetails = () => {
     open: false,
     message: "",
   });
-  const state = useSelector((state) => state);
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
 
   const [goToSave, setGoToSave] = useState(false);
 

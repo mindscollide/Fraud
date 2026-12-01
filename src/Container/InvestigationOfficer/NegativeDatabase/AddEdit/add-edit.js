@@ -10,7 +10,7 @@ import {
   setDisputemodal,
   GetNegativeDBViewByCnic,
 } from "../../../../store/actions/investigation-officer-actions";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import {
   InputWithBtn,
   Modal,
@@ -30,8 +30,7 @@ const AddEditNegativeDatabase = () => {
   const [btnStatus, setBtnStatus] = useState(true);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [open, setOpen] = useState({
     flag: false,
     message: "",

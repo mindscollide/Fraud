@@ -26,8 +26,7 @@ import {
 const NONAPIDisputes = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
   const [actions, setAction] = useState({
     add: false,
     update: false,

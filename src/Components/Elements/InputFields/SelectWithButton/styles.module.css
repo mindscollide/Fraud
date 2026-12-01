@@ -40,19 +40,21 @@
   color: #FFFFFF !important;
 }
 
-/* Account dropdown + search button: one rounded 44px bar, same as the CNIC search field */
-.selectBar :global(.ant-select-selector) {
+/* Account dropdown + search button: one rounded 44px bar, same as the CNIC search field.
+   antd 6: the visible box is the .ant-select root (no .ant-select-selector),
+   the text input is .ant-select-input and the placeholder .ant-select-placeholder. */
+.selectBar :global(.ant-select) {
   height: 44px !important;
   align-items: center;
   border-radius: 8px !important;
 }
 
-.selectBar :global(.ant-select-selection-search-input) {
+.selectBar :global(.ant-select-input) {
   height: 42px !important;
 }
 
 .selectBar :global(.ant-select-selection-item),
-.selectBar :global(.ant-select-selection-placeholder) {
+.selectBar :global(.ant-select-placeholder) {
   line-height: 42px !important;
 }
 

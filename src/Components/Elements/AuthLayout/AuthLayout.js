@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import styles from "./style.module.css";
 
 // Which auth page was shown last in this tab. Arriving at the other one slides

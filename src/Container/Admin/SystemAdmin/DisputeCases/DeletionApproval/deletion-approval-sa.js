@@ -16,7 +16,7 @@ import {
   Button,
 } from "../../../../../Components/Elements";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import {
   GetCreditCardDisputesByCnic,
@@ -56,8 +56,8 @@ const PendingDeletionApprovals = () => {
   const role = parseInt(JSON.parse(localStorage.getItem("role")));
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [btnStatus, setBtnStatus] = useState(true);
   const [approvalReason, setApprovalReason] = useState([]);
   const [approvalReasonValue, setApprovalReasonValue] = useState(null);

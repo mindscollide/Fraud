@@ -8,7 +8,7 @@ import InputMask from "react-input-mask";
 
 import { Typography, Radio, Row, Col } from "antd";
 
-import moment from "moment";
+import dayjs from "dayjs";
 
 import {
   Paper,
@@ -65,7 +65,6 @@ const lbl = (value, text) => (hasValue(value) ? text : "");
 const AddNewCustomerDetails = () => {
   var cnic = localStorage.getItem("cnic");
   const { Title } = Typography;
-  const state = useSelector((state) => state);
   const [saveValue, setsaveValue] = useState([]);
   const dispatch = useDispatch();
   const [fraudType, setFraudType] = useState([]);
@@ -84,7 +83,9 @@ const AddNewCustomerDetails = () => {
   });
   const [records, setRecords] = useState([]);
   const [recordIndex, setRecordIndex] = useState();
-  const { setupForms, investigationOfficer, reports } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const reports = useSelector((state) => state.reports);
   const [clearDateSelect, setDateClearSelect] = useState("");
   const [searchData, setSearchData] = useState({
     TransactionDate: "",
@@ -110,7 +111,7 @@ const AddNewCustomerDetails = () => {
     FK_DisputeTableID: 0,
   });
 
-  const date = moment().format("YYYY-MM-DD");
+  const date = dayjs().format("YYYY-MM-DD");
 
   const [CCDispute, setCCDispute] = useState({
     CreditCardLimit: -99999999999999999999,

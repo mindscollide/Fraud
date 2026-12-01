@@ -62,8 +62,8 @@ const getTransactionLabel = (item) => {
 
 const EditUser = () => {
   const { Title } = Typography;
-  const state = useSelector((state) => state);
-  const { requestReducer, setupForms } = state;
+  const requestReducer = useSelector((state) => state.requestReducer);
+  const setupForms = useSelector((state) => state.setupForms);
   const dispatch = useDispatch();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [id, setId] = useState();

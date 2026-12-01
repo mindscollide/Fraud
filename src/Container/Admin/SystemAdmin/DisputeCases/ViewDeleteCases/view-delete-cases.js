@@ -44,7 +44,7 @@ import {
 } from "../../../../../store/actions/ui-actions";
 
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { armNotFound } from "../../../../../store/actions/ui-actions";
 
 const ViewDeleteCases = () => {
@@ -52,7 +52,6 @@ const ViewDeleteCases = () => {
   const { Title } = Typography;
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
   const [actions, setAction] = useState({
     viewApprovalHistory: false,
   });
@@ -64,7 +63,7 @@ const ViewDeleteCases = () => {
   const showModal = () => {
     setIsModalVisible(true);
   };
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
   const [clearDateSelect, setDateClearSelect] = useState("");
   const [row, setRow] = useState([]);
   const [searchData, setSearchData] = useState({

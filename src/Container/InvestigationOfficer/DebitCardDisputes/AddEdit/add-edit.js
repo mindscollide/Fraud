@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   InputWithBtn,
   Button,
@@ -31,12 +31,11 @@ import {
 
 const AddEditDebitCardDispute = () => {
   const { Title } = Typography;
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const dispatch = useDispatch();
 
-  const date2 = moment().format("YYYYMMDD");
-  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
+  const date2 = dayjs().format("YYYYMMDD");
+  const previousYearDate = dayjs().subtract(6, "months").format("YYYYMMDD");
   const defaultDates = { FromDate: previousYearDate, ToDate: date2 };
 
   // true = search by CNIC, false = search by Account Number

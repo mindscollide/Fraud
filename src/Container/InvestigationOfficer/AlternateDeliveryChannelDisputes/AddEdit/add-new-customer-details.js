@@ -5,7 +5,7 @@ import InputMask from "react-input-mask";
 import CustomUpload from "../../../../Components/Elements/Upload/Upload";
 
 import { EditOutlined as Edit } from "@ant-design/icons";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   Paper,
   InputWithBtn,
@@ -56,9 +56,11 @@ const AddNewCustomerDetailsADC = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
-  const { investigationOfficer, setupForms, reports, selectedRowKeys } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
+  const reports = useSelector((state) => state.reports);
+  const selectedRowKeys = useSelector((state) => state.selectedRowKeys);
   const [isReload, setReload] = useState(false);
   //   for  Customer Details section state handler
   const [customerDetails, setCustomerDetails] = useState({
@@ -197,7 +199,7 @@ const AddNewCustomerDetailsADC = () => {
   );
 
   //   for current date
-  const date = moment().format("YYYY-MM-DD");
+  const date = dayjs().format("YYYY-MM-DD");
 
   let checkDataForDate =
     investigationOfficer.GetTransactionDetailsByAccountADCData;
@@ -3547,7 +3549,7 @@ const AddNewCustomerDetailsADC = () => {
                 }
                 change={DateHandler}
                 disable={true}
-                // defaultValue="{moment()}"
+                // defaultValue="{dayjs()}"
               />
             </Col>
             <Col lg={5} md={5} sm={24}>

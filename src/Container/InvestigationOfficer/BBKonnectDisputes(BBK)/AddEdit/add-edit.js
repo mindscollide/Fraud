@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography, DatePicker, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   InputWithBtn,
   Button,
@@ -70,8 +70,7 @@ const AddEditBBKDispute = () => {
     setSelectedCnic("");
     setAccountConfirmed(false);
   };
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const dispatch = useDispatch();
   const [open, setOpen] = useState({
     flag: false,
@@ -197,9 +196,9 @@ const AddEditBBKDispute = () => {
   //DataRangeHandler
   const [clearDateSelect, setDateClearSelect] = useState("");
   const current = new Date();
-  const date2 = moment().format("YYYYMMDD");
+  const date2 = dayjs().format("YYYYMMDD");
   // default range: the last 6 months (the backend finds nothing for From = To = today)
-  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
+  const previousYearDate = dayjs().subtract(6, "months").format("YYYYMMDD");
 
   const [State, setState] = useState({
     FromDate: previousYearDate,

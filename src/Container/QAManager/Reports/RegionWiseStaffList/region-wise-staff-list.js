@@ -22,7 +22,6 @@ const IMRegionWiseStaffList = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
   return (
     <>
