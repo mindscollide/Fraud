@@ -607,7 +607,7 @@ const AddEditDebitCardDispute = () => {
                         applyClass="btnDarkSolid"
                         text="Search"
                         className="downloadButton"
-                        disable={!canSearchAccount}
+                        disableBtn={!canSearchAccount}
                         click={accountTransactionsHandler}
                       />
                     </div>
