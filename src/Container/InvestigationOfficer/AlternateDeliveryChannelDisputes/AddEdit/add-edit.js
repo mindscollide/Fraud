@@ -178,17 +178,11 @@ const AddEditADCDispute = () => {
     // setCnicFound(true);
   };
 
-  // Proceed: not in System Database — fetch the CNICs linked to this account so
-  // the user can pick one before searching Bank Database
+  // Proceed: no disputes in the System Database — search the Bank Database
+  // with the CNIC and date range picked under the account field
   const newDataHAndlerForAccount = async () => {
-    dispatch(accountNumberFoundModal(false));
-    const cnics = await dispatch(
-      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIADC)
-    );
-    setCnicList(cnics || []);
-    if (cnics && cnics.length === 1) {
-      setSelectedCnic(cnics[0]);
-    }
+    await dispatch(accountNumberFoundModal(false));
+    searchHandlerForAccountCnic();
   };
 
   // Search IRIBank DatabaseS with the account + the CNIC picked from the dropdown
@@ -330,10 +324,33 @@ const AddEditADCDispute = () => {
     // dispatch(SearchTransactionDetailsByAccountNumberInIRISADC(Data));
   };
 
-  const accountSearch2Handler = () => {
+  // Step 1 (search icon): does the account exist? Fetch the CNICs linked to
+  // it (none = not in the Bank Database, which opens the "System will not
+  // create new record" modal). A single CNIC is preselected in the dropdown.
+  const accountSearch2Handler = async () => {
     clearAccountResults();
     setInputDataACModal(inputDataAC);
-    dispatch(GetTransactionDetailsByAccountNumberADC(inputDataAC));
+    const cnics = await dispatch(
+      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIADC)
+    );
+    setCnicList(cnics || []);
+    if (cnics && cnics.length === 1) {
+      setSelectedCnic(cnics[0]);
+    }
+  };
+
+  // Step 2 (arrow beside the CNIC): does the account have disputes in the
+  // System Database? Found = customer details; none = "create a new record?"
+  // modal, whose Proceed searches the Bank Database.
+  const accountTransactionsHandler = () => {
+    if (!selectedCnic || !State.FromDate || !State.ToDate) return;
+    setInputDataACModal(inputDataAC);
+    dispatch(
+      GetTransactionDetailsByAccountNumberADC({
+        object: inputDataAC,
+        setAccountFoundAccTab: () => {},
+      })
+    );
     setFound(true);
   };
 
@@ -554,7 +571,7 @@ const AddEditADCDispute = () => {
                         autoComplete="off"
                         required
                         option={cnicList}
-                        click={searchHandlerForAccountCnic}
+                        click={accountTransactionsHandler}
                         change={(e, value) => setSelectedCnic(value || "")}
                         value={selectedCnic}
                         disableButton={

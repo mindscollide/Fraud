@@ -15,6 +15,8 @@ import {
   Loader,
   Button,
 } from "../../../Components/Elements";
+import { showNotification } from "../../../Components/Elements/Notifications";
+import { NOT_FOUND_MESSAGE } from "../../../Common/Functions/messages";
 import {
   enableGoBack,
   disableGoBack,
@@ -705,6 +707,11 @@ const PendingApprovals = () => {
         }
       );
       setAllPendingForApproval(filteredData);
+      // this search only filters the loaded list (no request), so the
+      // not-found middleware never sees it: say so here, on every click
+      if (filteredData.length === 0) {
+        showNotification(NOT_FOUND_MESSAGE);
+      }
     } else {
       setSearchData("");
     }

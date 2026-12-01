@@ -207,17 +207,11 @@ const AddEditNONAPIDispute = () => {
     // setCnicFound(true);
   };
 
-  // Proceed: not in System Database — fetch the CNICs linked to this account so
-  // the user can pick one before searching Bank Database
+  // Proceed: the account has no disputes in the System Database — search the
+  // Bank Database with the CNIC and date range picked under the account field
   const newDataHAndlerForAccount = async () => {
-    dispatch(accountNumberFoundModal(false));
-    const cnics = await dispatch(
-      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPINONAPI)
-    );
-    setCnicList(cnics || []);
-    if (cnics && cnics.length === 1) {
-      setSelectedCnic(cnics[0]);
-    }
+    await dispatch(accountNumberFoundModal(false));
+    searchHandlerForAccountCnic();
   };
 
   // Search Bank Database with the account + the CNIC picked from the dropdown
@@ -348,8 +342,27 @@ const AddEditNONAPIDispute = () => {
     // dispatch(SearchTransactionDetailsByAccountNumberInIRISNONAPI(Data));
   };
 
+  // Account Number search, step 1: does the account exist? Fetch the CNICs
+  // linked to it (none = not in the Bank Database, which opens the
+  // "System will not create new record" modal). A joint account (more than
+  // one CNIC) gets a CNIC dropdown; a single CNIC is used as is.
   const accountSearch2Handler = async () => {
     clearAccountResults();
+    setInputDataACModal(inputDataAC);
+    const cnics = await dispatch(
+      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPINONAPI)
+    );
+    setCnicList(cnics || []);
+    if (cnics && cnics.length === 1) {
+      setSelectedCnic(cnics[0]);
+    }
+  };
+
+  // Step 2 (arrow beside the date range): does the account have disputes in
+  // the System Database? Found = customer details; none = "create a new
+  // record?" modal, whose Proceed searches the Bank Database.
+  const accountTransactionsHandler = async () => {
+    if (!selectedCnic || !State.FromDate || !State.ToDate) return;
     setInputDataACModal(inputDataAC);
     await dispatch(GetTransactionDetailsByAccountNumberNonApi(inputDataAC));
     setFound(true);
@@ -539,9 +552,10 @@ const AddEditNONAPIDispute = () => {
                   click={accountSearch2Handler}
                 />
 
-                {/* Account found: date range (default last 6 months) with a
-                    Proceed icon. A joint account (more than one CNIC) also
-                    gets a CNIC dropdown above it; a single CNIC is used as is. */}
+                {/* Account exists: date range (default last 6 months) with an
+                    arrow that checks the System Database for disputes. A joint
+                    account (more than one CNIC) also gets a CNIC dropdown above
+                    it; a single CNIC is used as is. */}
                 {cnicList.length > 0 ? (
                   <>
                     {isJointAccount ? (
@@ -580,7 +594,7 @@ const AddEditNONAPIDispute = () => {
                       <Button
                         applyClass="btnDarkSolid"
                         icon={<i className="icon-arrow-right icon-size-one"></i>}
-                        click={searchHandlerForAccountCnic}
+                        click={accountTransactionsHandler}
                         disableBtn={
                           !selectedCnic || !State.FromDate || !State.ToDate
                         }

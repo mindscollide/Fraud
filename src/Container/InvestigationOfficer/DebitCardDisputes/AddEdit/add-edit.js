@@ -226,21 +226,34 @@ const AddEditDebitCardDispute = () => {
 
   // ---- Account Number flow ----
 
-  const accountSearch2Handler = () => {
+  // Step 1 (search icon): does the account exist? Fetch the CNICs linked to
+  // it (none = not in the Bank Database, which opens the "System will not
+  // create new record" modal). A joint account (more than one CNIC) gets a
+  // CNIC dropdown; a single CNIC is used as is.
+  const accountSearch2Handler = async () => {
     clearAccountResults();
     setInputDataACModal(inputDataAC);
-    dispatch(GetTransactionDetailsByAccountNumber(inputDataAC));
-  };
-
-  // Proceed: not in System Database — fetch the CNICs linked to this account so
-  // the user can pick one before searching Bank Database
-  const newDataHAndlerForAccount = async () => {
-    dispatch(accountNumberFoundModal(false));
     const cnics = await dispatch(GetAllCnicByAccountNumber(inputDataAC));
     setCnicList(cnics || []);
     if (cnics && cnics.length === 1) {
       setSelectedCnic(cnics[0]);
     }
+  };
+
+  // Step 2 (Search beside the date range): does the account have disputes in
+  // the System Database? Found = customer details; none = "create a new
+  // record?" modal, whose Proceed searches the Bank Database.
+  const accountTransactionsHandler = () => {
+    if (!canSearchAccount) return;
+    setInputDataACModal(inputDataAC);
+    dispatch(GetTransactionDetailsByAccountNumber(inputDataAC));
+  };
+
+  // Proceed: no disputes in the System Database — search the Bank Database
+  // with the CNIC and date range picked under the account field
+  const newDataHAndlerForAccount = async () => {
+    await dispatch(accountNumberFoundModal(false));
+    searchHandlerForAccountCnic();
   };
 
   // Search Bank Database with the account + the CNIC picked from the dropdown
@@ -595,7 +608,7 @@ const AddEditDebitCardDispute = () => {
                         text="Search"
                         className="downloadButton"
                         disable={!canSearchAccount}
-                        click={searchHandlerForAccountCnic}
+                        click={accountTransactionsHandler}
                       />
                     </div>
                   </div>
