@@ -164,7 +164,9 @@ const signIn = (UserData) => {
         if (response.data.responseResult.isExecuted === true) {
           await localStorage.setItem(
             "allowedTransactionTypes",
-            JSON.stringify(response.data.responseResult.allowedTransactionTypes)
+            JSON.stringify(
+              response.data.responseResult.allowedTransactionTypes,
+            ),
           );
           let currentUser = response.data.responseResult.roleID;
           localStorage.setItem("CurrentUserID", currentUser);
@@ -183,13 +185,13 @@ const signIn = (UserData) => {
               localStorage.setItem("UserID", userId);
               localStorage.setItem("roleID", 2);
               localStorage.setItem("parent", "sub1");
-              localStorage.setItem("child", "24");
+              localStorage.setItem("child", "1");
               await dispatch(newRequestListCount(userId));
               await dispatch(
                 signinSuccess(
                   response.data.responseResult,
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/SystemAdmin/PendingDeletionApprovals");
             }
@@ -201,8 +203,8 @@ const signIn = (UserData) => {
               await dispatch(
                 signinSuccess(
                   response.data.responseResult,
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               await dispatch(LOADERFALSE());
               navigate("/Fraud/DisputeCases/Search");
@@ -217,8 +219,8 @@ const signIn = (UserData) => {
               dispatch(
                 signinSuccess(
                   response.data.responseResult,
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/DisputeCases/PendingApprovals");
             }
@@ -230,8 +232,8 @@ const signIn = (UserData) => {
               await dispatch(
                 signinSuccess(
                   response.data.responseResult,
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/DisputeCases/DeleteDisputeCases");
             }
@@ -241,8 +243,8 @@ const signIn = (UserData) => {
               dispatch(
                 signinSuccess(
                   response.data.responseResult,
-                  response.data.responseResult
-                )
+                  response.data.responseResult,
+                ),
               );
               navigate("/Fraud/MIS/AuditTrail");
             }
@@ -252,16 +254,16 @@ const signIn = (UserData) => {
             dispatch(
               signinFail(
                 response.data.responseResult,
-                "Not allowed to login with Current Role"
-              )
+                "Not allowed to login with Current Role",
+              ),
             );
           }
         } else {
           dispatch(
             signinFail(
               response.data.responseResult,
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -269,8 +271,8 @@ const signIn = (UserData) => {
         dispatch(
           signinFail(
             "Unable  to connect to server please check your connection or contact support",
-            "Unable  to connect to server please check your connection or contact support"
-          )
+            "Unable  to connect to server please check your connection or contact support",
+          ),
         );
         dispatch(SomeThingWentWrong(response));
       });
@@ -332,8 +334,8 @@ const refreshToken = (props) => {
           await dispatch(
             refrshtokenSuccess(
               response.data.responseResult,
-              "Refresh Token Update Successfully"
-            )
+              "Refresh Token Update Successfully",
+            ),
           );
         } else {
           let message2 = "Your Session has expired. Please login again";
@@ -341,8 +343,8 @@ const refreshToken = (props) => {
           await dispatch(
             refrshtokenFail(
               response.data.responseResult,
-              "Your Session has expired. Please login again."
-            )
+              "Your Session has expired. Please login again.",
+            ),
           );
         }
       })
@@ -372,15 +374,15 @@ const validateEmailAddress = (UserData) => {
           dispatch(
             validateEmailAddressSuccess(
               response.data.responseResult,
-              "validate Email Successfully"
-            )
+              "validate Email Successfully",
+            ),
           );
         } else {
           dispatch(
             validateEmailAddressFail(
               response.data.responseResult,
-              "User could not be verified"
-            )
+              "User could not be verified",
+            ),
           );
         }
       })
@@ -388,8 +390,8 @@ const validateEmailAddress = (UserData) => {
         dispatch(
           validateEmailAddressFail(
             "Unable to connect to server please check your connection or contact support",
-            "Unable to connect to server please check your connection or contact support"
-          )
+            "Unable to connect to server please check your connection or contact support",
+          ),
         );
         dispatch(SomeThingWentWrong(response));
       });
@@ -417,14 +419,14 @@ const validateEmailAndPassword = (email, password) => {
           dispatch(
             validateEmailAndPasswordSuccess(
               response.data.responseResult,
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         } else {
           dispatch(
             validateEmailAndPasswordFail(
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
         }
       })
@@ -446,8 +448,8 @@ const signUp = (UserData) => {
       UserData.email.content === undefined
         ? null
         : UserData.email.content.search("@") !== -1
-        ? UserData.email.content.split("@")[0]
-        : UserData.email.content,
+          ? UserData.email.content.split("@")[0]
+          : UserData.email.content,
     Email: UserData.email.content,
     RoleID: UserData.FK_GSSUserRoleID,
     FK_RID: UserData.FK_RID,
@@ -469,8 +471,8 @@ const signUp = (UserData) => {
           await dispatch(
             signUpSuccess(
               response.data.responseResult,
-              response.data.responseResult.responseMessage
-            )
+              response.data.responseResult.responseMessage,
+            ),
           );
           dispatch(clearestateBackbutton);
           Helper.navigate("/");

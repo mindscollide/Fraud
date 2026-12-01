@@ -713,7 +713,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByAccountData: action.response,
         ShowNotification: true,
       };
@@ -831,7 +834,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByCnicDCexsitData: action.response,
         ShowNotification: true,
       };
@@ -852,7 +858,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         AccountsData: action.response.accountNumbers,
       };
 
@@ -937,7 +946,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByAccountADCData: action.response,
         ShowNotification: true,
       };
@@ -965,7 +977,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByCnicBBKexsitData: action.response,
         ShowNotification: true,
       };
@@ -1208,7 +1223,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByAccountBBKData: action.response,
         ShowNotification: true,
       };
@@ -1229,7 +1247,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByMobileBBKData: action.response,
         ShowNotification: true,
       };
@@ -1381,7 +1402,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByCnicNONAPIexistData: action.response,
         ShowNotification: true,
       };
@@ -1420,7 +1444,10 @@ const InvestigationOfficerReducers = (state = initialState, action) => {
       return {
         ...state,
         Loading: false,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         GetTransactionDetailsByCnicNONAPIexistData: action.response,
         ShowNotification: true,
       };

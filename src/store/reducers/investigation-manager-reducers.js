@@ -47,12 +47,15 @@ const IMManagerReducers = (state = initialState, action) => {
       let PendingForApprovalArray = action.response.pendingForApprovalCases.map(
         (item, index) => {
           return { ...item, key: index };
-        }
+        },
       );
 
       return {
         ...state,
-        ResponseMessage: action.response.responseMessage,
+        ResponseMessage:
+          action.response.responseMessage === "Record Found"
+            ? ""
+            : action.response.responseMessage,
         PendingForApprovalData: PendingForApprovalArray,
         ShowNotification: true,
       };
