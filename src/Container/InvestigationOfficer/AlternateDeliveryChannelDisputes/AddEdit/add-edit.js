@@ -114,6 +114,7 @@ const AddEditADCDispute = () => {
     setInputData("");
     setInputDataAC("");
     clearAccountResults();
+    setState(defaultDates);
 
     setCnicFound(false);
     dispatch(RESETALLSTATE());
@@ -127,6 +128,7 @@ const AddEditADCDispute = () => {
     setInputData("");
     setInputDataAC("");
     clearAccountResults();
+    setState(defaultDates);
     dispatch(RESETALLSTATE());
   };
 
@@ -135,11 +137,11 @@ const AddEditADCDispute = () => {
   const date2 = dayjs().format("YYYYMMDD");
   // default range: the last 6 months (the backend finds nothing for From = To = today)
   const previousYearDate = dayjs().subtract(6, "months").format("YYYYMMDD");
+  // every new search starts again from this range (as Debit Card does), so a
+  // range cleared earlier never leaves the next search's picker empty
+  const defaultDates = { FromDate: previousYearDate, ToDate: date2 };
 
-  const [State, setState] = useState({
-    FromDate: previousYearDate,
-    ToDate: date2,
-  });
+  const [State, setState] = useState(defaultDates);
 
   const setDate = (e, val) => {
     if (
@@ -148,22 +150,25 @@ const AddEditADCDispute = () => {
       e.startDate !== null &&
       e.endDate !== null
     ) {
-      setState({
-        ...State,
+      setState((prev) => ({
+        ...prev,
         FromDate: DateSendingFormat(e.endDate),
         ToDate: DateSendingFormat(e.startDate),
-      });
+      }));
     } else {
-      setState({
-        ...State,
+      setState((prev) => ({
+        ...prev,
         FromDate: "",
         ToDate: "",
-      });
+      }));
     }
   };
 
+  // Proceed on "create a new record?" (CNIC flow): show the date range with
+  // the default last 6 months unless the user already picked one
   const newDataHAndler = async (e) => {
     await dispatch(customerFoundModal(false));
+    setState((prev) => (prev.FromDate && prev.ToDate ? prev : defaultDates));
     setAccountFound(true);
     setBtnStatusSelect(true);
     // dispatch(RESETALLSTATE());
@@ -212,6 +217,7 @@ const AddEditADCDispute = () => {
     setAccountFound(false);
     setInputDataAC("");
     clearAccountResults();
+    setState(defaultDates);
   };
   const handleCancel2 = () => {
     dispatch(accountNumberFoundModal(false));
@@ -223,6 +229,7 @@ const AddEditADCDispute = () => {
     // setAccountNumber("");
     // dispatch(RESETALLSTATE());
     if (inputData) {
+      setState(defaultDates);
       dispatch(GetAllAccountsByCnicADC({ object: inputData, setCnicFound }));
     }
     // dispatch(customerFoundModal(false));
@@ -329,6 +336,7 @@ const AddEditADCDispute = () => {
   // create new record" modal). A single CNIC is preselected in the dropdown.
   const accountSearch2Handler = async () => {
     clearAccountResults();
+    setState(defaultDates);
     setInputDataACModal(inputDataAC);
     const cnics = await dispatch(
       GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIADC)

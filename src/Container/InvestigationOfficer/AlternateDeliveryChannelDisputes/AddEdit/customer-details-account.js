@@ -128,30 +128,26 @@ const CustomerDetailsADCAccount = () => {
     setCityValue(match ? match.name : "");
   }, [setupForms.CityData, customer.fK_CTID]);
 
-  //To show notification
+  //To show notification. "Record Found" is just how this page was reached
+  // (the account's existing cases), so it isn't shown, as on Non API.
   useEffect(() => {
     if (investigationOfficer.ShowNotification) {
-      setOpen({
-        flag: true,
-        message: investigationOfficer.ResponseMessage,
-      });
+      const message = investigationOfficer.ResponseMessage;
+      if (message && !/^\s*records?\s+found\s*$/i.test(message)) {
+        setOpen({ flag: true, message });
+      }
       dispatch(HideNotification());
     }
   }, [investigationOfficer.ShowNotification]);
 
   useEffect(() => {
-    if (investigationOfficer.ShowNotification) {
-      setOpen({
-        flag: true,
-        message: investigationOfficer.Message,
-      });
-      dispatch(HideNotification());
-    }
-  }, [investigationOfficer.Loading]);
-
-  useEffect(() => {
     if (isPageReload()) {
-      dispatch(GetTransactionDetailsByAccountNumberADC(accountNumber));
+      dispatch(
+        GetTransactionDetailsByAccountNumberADC({
+          object: accountNumber,
+          setAccountFoundAccTab: () => {},
+        })
+      );
     }
     dispatch(ensureLookup("city"));
   }, []);

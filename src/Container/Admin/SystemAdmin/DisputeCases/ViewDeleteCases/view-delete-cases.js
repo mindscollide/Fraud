@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { isNotFoundMessage } from "../../../../../Common/Functions/messages";
 import { Typography, Space, Checkbox, Tooltip, Row, Col } from "antd";
 import {
   CardNumberFormatter,
@@ -456,36 +457,29 @@ const ViewDeleteCases = () => {
     }
   }, [setupForms.ShowNotification]);
 
+  // Response messages: the one already in the store when the page opens
+  // belongs to the previous page (e.g. Pending Deletion Approvals' "No Records
+  // Found"), so it is skipped. "Records Not Found" for a search comes from the
+  // not-found middleware (armed by the Search button) and only when the search
+  // really found nothing; "Record Found" / "Displaying All Records" are not
+  // shown. Anything else (an error) is.
+  const isFirstResponseMessage = useRef(true);
   useEffect(() => {
-    if (setupForms.ShowNotification) {
-      setOpen({
-        flag: true,
-        message: setupForms.Message,
-      });
-      dispatch(HideNotification());
+    if (isFirstResponseMessage.current) {
+      isFirstResponseMessage.current = false;
+      return;
     }
-  }, [setupForms.Loading]);
-
-  useEffect(() => {
-    if (setupForms.ResponseMessage === "Record Found") {
-      setOpen({
-        flag: true,
-        message: setupForms.ResponseMessage,
-      });
-      dispatch(HideNotification());
-    } else if (setupForms.ResponseMessage === "Displaying All Records") {
-      setOpen({
-        flag: false,
-        message: setupForms.ResponseMessage,
-      });
-      dispatch(HideNotification());
-    } else {
-      setOpen({
-        flag: true,
-        message: setupForms.ResponseMessage,
-      });
-      dispatch(HideNotification());
+    const message = setupForms.ResponseMessage;
+    if (
+      !message ||
+      message === "Record Found" ||
+      message === "Displaying All Records" ||
+      isNotFoundMessage(message)
+    ) {
+      return;
     }
+    setOpen({ flag: true, message });
+    dispatch(HideNotification());
   }, [setupForms.ResponseMessage]);
 
   return (

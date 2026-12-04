@@ -374,7 +374,7 @@ const EditUser = () => {
       click: () => handleProceed(),
     },
     secondaryButton: {
-      text: "Cancle",
+      text: "Cancel",
       icon: <i className="icon-close icon-size-one"></i>,
       endIcon: "",
       class: "btnBorderStyledRed",

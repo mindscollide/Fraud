@@ -717,7 +717,7 @@ const AddEditNONAPIDispute = () => {
           <>
             <div>
               <div className="NoRecordFound">
-                <p>No records available for Account Number in Bank Database.</p>
+                <p>No Account Number found in Bank Database.</p>
                 <span>{inputDataACModal}</span>
               </div>
             </div>
