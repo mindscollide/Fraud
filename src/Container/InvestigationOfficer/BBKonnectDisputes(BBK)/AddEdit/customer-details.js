@@ -24,7 +24,7 @@ import {
 } from "../../../../Common/Functions/date-formatter";
 import { enableGoBack } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const CustomerDetailsBBKDispute = () => {
   var cnic = localStorage.getItem("CNICNumber");
@@ -35,7 +35,6 @@ const CustomerDetailsBBKDispute = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
   const navigate = useNavigate();
 
@@ -56,7 +55,8 @@ const CustomerDetailsBBKDispute = () => {
     message: "",
   });
 
-  const { investigationOfficer, setupForms } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
 
   const [allTransactionDetailsByCNIC, setAllTransactionDetailsByCNIC] =
     useState([]);

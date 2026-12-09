@@ -110,7 +110,7 @@ const reportsReducer = (state = initialState, action) => {
     case actions.LOADER_REPORT:
       return { ...state, isLoading: false };
     default:
-      return { ...state };
+      return state;
   }
 };
 

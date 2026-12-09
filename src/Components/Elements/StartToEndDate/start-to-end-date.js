@@ -1,7 +1,11 @@
 import React from "react";
 import { DatePicker } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 import styles from "../floating-label.module.css";
+
+// lets dayjs parse "DD-MM-YYYY"-style strings with an explicit format
+dayjs.extend(customParseFormat);
 const StartToEndDate = ({
   label,
   width,
@@ -15,16 +19,18 @@ const StartToEndDate = ({
   const { RangePicker } = DatePicker;
   let dateFormat = "DD-MM-YYYY";
   const picker = (e, dateStr) => {
+    // antd 6 passes null (not ["", ""]) when the range is cleared
+    const [from, to] = dateStr || [];
     const date = {
       name: "dater",
-      startDate: dateStr[1] ? dateStr[1] : null,
-      endDate: dateStr[0] ? dateStr[0] : null,
+      startDate: to ? to : null,
+      endDate: from ? from : null,
     };
     change(date, null);
   };
   const disabledDate = (value) => {
     // Can not select future dates
-    return value && value > moment().endOf("day");
+    return value && value > dayjs().endOf("day");
   };
   return (
     <div className={`${label ? styles.wrapper : undefined} u-display-flex u-align-items-center`}>
@@ -34,7 +40,7 @@ const StartToEndDate = ({
         onChange={picker}
         value={
           startvalue && endvalue
-            ? [moment(startvalue, dateFormat), moment(endvalue, dateFormat)]
+            ? [dayjs(startvalue, dateFormat), dayjs(endvalue, dateFormat)]
             : null
         }
         format={dateFormat}

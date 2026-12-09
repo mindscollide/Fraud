@@ -4,7 +4,7 @@ import { Typography, Radio, Row, Col } from "antd";
 
 import CustomUpload from "../../../../Components/Elements/Upload/Upload";
 import { EditOutlined as Edit } from "@ant-design/icons";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   Paper,
   InputWithBtn,
@@ -60,18 +60,15 @@ const AddNewCustomerDetailsBBK = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
-  const {
-    investigationOfficer,
-    setupForms,
-    loading,
-    reports,
-    selectedRowKeys,
-  } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
+  const loading = useSelector((state) => state.loading);
+  const reports = useSelector((state) => state.reports);
+  const selectedRowKeys = useSelector((state) => state.selectedRowKeys);
 
   //   for current date
-  const date = moment().format("YYYY-MM-DD");
+  const date = dayjs().format("YYYY-MM-DD");
 
   const [BBKDispute, setBBKDispute] = useState({
     FK_FTID: 0,

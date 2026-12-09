@@ -2579,7 +2579,10 @@ const GetTransactionDetailsByADCFail = (response) => {
   };
 };
 // For adc dispute search of ADC
-const GetTransactionDetailsByCnicADC = (object) => {
+// onNotFound (optional): called instead of opening "create a new record?"
+// when the CNIC has nothing to show or the lookup fails (used by the CNIC
+// search's direct jump to Customer Details)
+const GetTransactionDetailsByCnicADC = (object, onNotFound) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
   // let Data = {
@@ -2604,7 +2607,17 @@ const GetTransactionDetailsByCnicADC = (object) => {
       .then(async (response) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
-          dispatch(GetTransactionDetailsByCnicADC(object));
+          dispatch(GetTransactionDetailsByCnicADC(object, onNotFound));
+        } else if (
+          onNotFound &&
+          !(
+            response.data.responseCode === 200 &&
+            response.data.responseResult?.isExecuted === true &&
+            response.data.responseResult.responseMessage === "Record Found"
+          )
+        ) {
+          dispatch(LOADERFALSE());
+          onNotFound();
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             if (
@@ -2635,6 +2648,11 @@ const GetTransactionDetailsByCnicADC = (object) => {
         }
       })
       .catch((response) => {
+        if (onNotFound) {
+          dispatch(LOADERFALSE());
+          onNotFound();
+          return;
+        }
         dispatch(SomeThingWentWrong(response));
         dispatch(LOADERFALSE());
       });
@@ -2679,7 +2697,20 @@ const GetAllAccountsByCnicADC = ({ object, setCnicFound }) => {
           await dispatch(refreshToken());
           dispatch(GetAllAccountsByCnicADC({ object, setCnicFound }));
         } else if (response.data.responseCode === 200) {
-          if (response.data.responseResult.isExecuted === true) {
+          const result = response.data.responseResult;
+          if (result.isExecuted === true && result.existsInFraudDb === true) {
+            // As on Debit Card: the CNIC already has disputes in the Fraud DB,
+            // so go straight to its Customer Details page. If that lookup has
+            // nothing to show (or fails), fall back to the account dropdown.
+            // (Needs the ADC backend to send existsInFraudDb; without it,
+            // unchanged.)
+            dispatch(
+              GetTransactionDetailsByCnicADC({ CNIC: object }, async () => {
+                await dispatch(GetAllAccountsADCSuccess(result));
+                setCnicFound(true);
+              }),
+            );
+          } else if (result.isExecuted === true) {
             await dispatch(
               GetAllAccountsADCSuccess(response.data.responseResult),
             );
@@ -3820,6 +3851,16 @@ const GetAllAccountsByCnicBBK = (object, setCnicFound) => {
             // "System will not create new record": no account dropdown
             dispatch(customerNotFoundModal(true));
             dispatch(GetAllAccountsFail(result.responseMessage));
+          } else if (status === "Found" && result.existsInFraudDb === true) {
+            // As on Debit Card: the CNIC already has disputes in the Fraud DB,
+            // so go straight to its Customer Details page. If that lookup has
+            // nothing to show (or fails), fall back to the account dropdown.
+            dispatch(
+              GetTransactionDetailsByCnicBBK({ CNIC: object }, () => {
+                dispatch(GetAllAccountsBBKSuccess(result));
+                if (setCnicFound) setCnicFound(true);
+              }),
+            );
           } else {
             // ask "create a new record?" first; Proceed shows the dropdown
             if (status === "NotInFraudDb") dispatch(customerFoundModal(true));
@@ -3890,7 +3931,10 @@ const GetAllAccountsByMobileNumberBBK = (object) => {
 };
 
 //GetTransactionDetailsByCnic
-const GetTransactionDetailsByCnicBBK = (object) => {
+// onNotFound (optional): called instead of opening "create a new record?"
+// when the CNIC has nothing to show or the lookup fails (used by the CNIC
+// search's direct jump to Customer Details)
+const GetTransactionDetailsByCnicBBK = (object, onNotFound) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
   // let Data = {
@@ -3915,21 +3959,22 @@ const GetTransactionDetailsByCnicBBK = (object) => {
       .then(async (response) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
-          dispatch(GetTransactionDetailsByCnicBBK(object));
+          dispatch(GetTransactionDetailsByCnicBBK(object, onNotFound));
+        } else if (
+          response.data.responseCode === 200 &&
+          response.data.responseResult?.isExecuted === true &&
+          response.data.responseResult.responseMessage === "Record Found"
+        ) {
+          dispatch(
+            GetTransactionDetailsByCnicBBKSuccess(response.data.responseResult),
+          );
+          await localStorage.setItem("CNICNumber", object.CNIC);
+          navigate("/Fraud/BBKonnect/CustomerDetailsBBKDispute");
+        } else if (onNotFound) {
+          dispatch(LOADERFALSE());
+          onNotFound();
         } else if (response.data.responseCode === 200) {
-          if (response.data.responseResult.isExecuted === true) {
-            if (
-              response.data.responseResult.responseMessage === "Record Found"
-            ) {
-              dispatch(
-                GetTransactionDetailsByCnicBBKSuccess(
-                  response.data.responseResult,
-                ),
-              );
-              await localStorage.setItem("CNICNumber", object.CNIC);
-              navigate("/Fraud/BBKonnect/CustomerDetailsBBKDispute");
-            }
-          } else {
+          if (response.data.responseResult.isExecuted !== true) {
             dispatch(customerFoundModal(true));
             dispatch(GetTransactionDetailsByCnicBBKFail(response.data));
           }
@@ -3939,6 +3984,11 @@ const GetTransactionDetailsByCnicBBK = (object) => {
         }
       })
       .catch((response) => {
+        if (onNotFound) {
+          dispatch(LOADERFALSE());
+          onNotFound();
+          return;
+        }
         dispatch(SomeThingWentWrong(response));
         dispatch(LOADERFALSE());
       });
@@ -5100,7 +5150,9 @@ const GetDisputeStatusNonApiFail = (response) => {
 
 // ====>> NON APIS APIS<<==== \\
 //Get Transactions By CNIC (ADD EDIT PAGE 1st API)
-const GetTransactionDetailsByCnicNONAPI = (object) => {
+// onNotFound (optional): called instead of opening "create a new record?"
+// when the CNIC has nothing to show (used by the CNIC search's direct jump)
+const GetTransactionDetailsByCnicNONAPI = (object, onNotFound) => {
   let navigate = Helper.navigate;
   let token = JSON.parse(localStorage.getItem("token"));
   // let Data = {
@@ -5125,7 +5177,7 @@ const GetTransactionDetailsByCnicNONAPI = (object) => {
       .then(async (response) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
-          dispatch(GetTransactionDetailsByCnicNONAPI(object));
+          dispatch(GetTransactionDetailsByCnicNONAPI(object, onNotFound));
         } else if (response.data.responseCode === 200) {
           if (response.data.responseResult.isExecuted === true) {
             if (
@@ -5138,7 +5190,13 @@ const GetTransactionDetailsByCnicNONAPI = (object) => {
               );
               localStorage.setItem("CNICNumber", object.CNIC);
               navigate("/Fraud/NONAPIDisputes/CustomerDetailsNONAPIDispute");
+            } else if (onNotFound) {
+              dispatch(LOADERFALSE());
+              onNotFound();
             }
+          } else if (onNotFound) {
+            dispatch(LOADERFALSE());
+            onNotFound();
           } else {
             localStorage.setItem("CNICNumber", object.CNIC);
             dispatch(customerFoundModal(true));
@@ -5181,8 +5239,19 @@ const GetAllAccountsByCnicNonAPI = (object) => {
           await dispatch(refreshToken());
           dispatch(GetAllAccountsByCnicNonAPI(object));
         } else if (response.data.responseCode === 200) {
-          if (response.data.responseResult.isExecuted === true) {
-            dispatch(GetAllAccountsNonApiSuccess(response.data.responseResult));
+          const result = response.data.responseResult;
+          if (result.isExecuted === true && result.existsInFraudDb === true) {
+            // As on Debit Card: the CNIC already has disputes in the Fraud DB,
+            // so go straight to its Customer Details page. If that lookup has
+            // nothing to show, fall back to the account dropdown. (Needs the
+            // NPI backend to send existsInFraudDb; without it, unchanged.)
+            dispatch(
+              GetTransactionDetailsByCnicNONAPI({ CNIC: object }, () =>
+                dispatch(GetAllAccountsNonApiSuccess(result)),
+              ),
+            );
+          } else if (result.isExecuted === true) {
+            dispatch(GetAllAccountsNonApiSuccess(result));
           } else {
             dispatch(customerNotFoundModal(true));
             dispatch(

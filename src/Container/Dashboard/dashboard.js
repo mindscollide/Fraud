@@ -6,20 +6,17 @@ import { UserSelection, } from "../../Routes/routingData";
 import { Loader } from "../../Components/Elements";
 import { useSelector ,useDispatch} from "react-redux";
 import {SomeThingWentWrongRemove} from '../../store/actions/ui-actions'
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Helper from "../../Common/Functions/history_logout";
 import { preloadLookups } from "../../store/actions/lookup-actions";
 import { showNotification } from "../../Components/Elements/Notifications";
 import { NOT_FOUND_MESSAGE } from "../../Common/Functions/messages";
 const Dashboard = () => {
-  const state = useSelector((state) => state);
   const navigate = useNavigate();
   Helper.navigate = navigate;
-  const {
-    reports,
-    auth,
-    ui
-  } = state;
+  const reports = useSelector((state) => state.reports);
+  const auth = useSelector((state) => state.auth);
+  const ui = useSelector((state) => state.ui);
   const dispatch = useDispatch();
   const { Content } = Layout;
   const [load, setLoad] = useState(false);

@@ -17,7 +17,7 @@ import {
 
 import { DownloadUploadFile } from "../../../../store/actions/reports_actions";
 
-import moment from "moment";
+import dayjs from "dayjs";
 
 import {
   DateDisplayFormat,
@@ -37,7 +37,7 @@ import {
 
 import { enableGoBack } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const ViewCustomerDetailsBBK = () => {
@@ -47,7 +47,6 @@ const ViewCustomerDetailsBBK = () => {
 
   const { Title } = Typography;
 
-  const state = useSelector((state) => state);
 
   const dispatch = useDispatch();
 
@@ -70,12 +69,10 @@ const ViewCustomerDetailsBBK = () => {
     ReportingDate: "",
   });
 
-  const {
-    setupForms,
-    investigationOfficer,
-    selectedRowKeys,
-    investigationManager,
-  } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const selectedRowKeys = useSelector((state) => state.selectedRowKeys);
+  const investigationManager = useSelector((state) => state.investigationManager);
   // for select rows from table
 
   const [fDCusotmerAccount, sefDCusotmerAccount] = useState({
@@ -327,7 +324,7 @@ const ViewCustomerDetailsBBK = () => {
   // }, [setupForms.FraudTypeData]);
 
   //   for current date
-  // const date = moment().format("YYYY-MM-DD");
+  // const date = dayjs().format("YYYY-MM-DD");
   // const current = new Date();
 
   const columns = [

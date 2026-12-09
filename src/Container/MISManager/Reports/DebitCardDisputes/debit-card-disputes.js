@@ -27,7 +27,6 @@ import {
 const IMDebitCardDisputes = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
   //DateRange States
   const [State, setState] = useState({
     FromDate: "",

@@ -1,6 +1,6 @@
 import React from "react";
 import { Layout } from "antd";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import Footer from "../Footer/footer";
 import styles from "./main.module.css";
 import { MaxWidthContainer } from "../../Elements";

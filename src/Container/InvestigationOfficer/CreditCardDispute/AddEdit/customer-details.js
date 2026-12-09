@@ -31,7 +31,7 @@ import {
   CommaFormter,
 } from "../../../../Common/Functions/date-formatter";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const CustomerDetailsCreditCardDispute = () => {
@@ -39,7 +39,6 @@ const CustomerDetailsCreditCardDispute = () => {
   const { Title } = Typography;
   const [btnStatus, setBtnStatus] = useState(true);
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
   const navigate = useNavigate();
   const [CNIC, setCNIC] = useState({
     CNIC: "",
@@ -54,7 +53,8 @@ const CustomerDetailsCreditCardDispute = () => {
     flag: false,
     message: "",
   });
-  const { investigationOfficer, setupForms } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
   const [allTransactionDetailsByCNIC, setAllTransactionDetailsByCNIC] =
     useState([]);
   const [transactionDetails, setTransactionDetailsNIC] = useState([]);

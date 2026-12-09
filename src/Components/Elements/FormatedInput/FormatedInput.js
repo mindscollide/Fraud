@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { Input } from "antd";
-import NumberFormat from "react-number-format";
+import { NumericFormat } from "react-number-format";
 import styles from "../floating-label.module.css";
 
 export const FormattedInputs = ({
@@ -45,7 +45,7 @@ export const FormattedInputs = ({
             hand-built forwardRef/inputRef-stripping dance entirely, rather
             than porting it (that plumbing caused a real crash earlier in
             this migration and was fragile). */}
-        <NumberFormat
+        <NumericFormat
           customInput={Input}
           required={required ? true : false}
           thousandsGroupStyle="thousand"
@@ -71,6 +71,8 @@ export const FormattedInputs = ({
           // blocked every change. In v4 a keystroke runs onValueChange, then
           // onChange; a programmatic update runs onValueChange only. So keep
           // the parsed value from onValueChange and forward it from onChange.
+          // (react-number-format v5 keeps that order; its sourceInfo argument
+          // is not needed for this.)
           onValueChange={(values) => {
             lastValues.current = values;
           }}

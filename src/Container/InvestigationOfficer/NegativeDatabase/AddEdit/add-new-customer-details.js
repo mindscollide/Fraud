@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   SaveDisputeNegativeDB,
   RESETALLSTATE,
@@ -17,7 +17,7 @@ import {
   Loader,
 } from "../../../../Components/Elements";
 import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import {
   DateDisplayFormat,
@@ -28,9 +28,9 @@ import {
 
 const AddNewCustomerDetailsND = () => {
   var cnic = localStorage.getItem("cnic");
-  const state = useSelector((state) => state);
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const { Title } = Typography;
   const dispatch = useDispatch();
   const [channelType, setChannelType] = useState([]);
@@ -46,7 +46,7 @@ const AddNewCustomerDetailsND = () => {
   const [companySegmentTypeName, setCompanySegmentTypeName] = useState("");
   const [cityValue, setCityValue] = useState("");
   const [city, setCity] = useState("");
-  const [date, setDate] = useState(moment(new Date()).format("YYYYMMDDHHmmss"));
+  const [date, setDate] = useState(dayjs(new Date()).format("YYYYMMDDHHmmss"));
   const [recordIndex, setRecordIndex] = useState();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [btnRole, setBtnRole] = useState(false);

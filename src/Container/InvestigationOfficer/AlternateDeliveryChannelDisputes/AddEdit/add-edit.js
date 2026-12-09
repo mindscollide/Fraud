@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   InputWithBtn,
   Button,
@@ -45,8 +45,7 @@ const AddEditADCDispute = () => {
   const [cnicFound, setCnicFound] = useState(false);
   const [account, setAccount] = useState([]);
   const [accountNumber, setAccountNumber] = useState([]);
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const dispatch = useDispatch();
   const [open, setOpen] = useState({
     flag: false,
@@ -115,6 +114,7 @@ const AddEditADCDispute = () => {
     setInputData("");
     setInputDataAC("");
     clearAccountResults();
+    setState(defaultDates);
 
     setCnicFound(false);
     dispatch(RESETALLSTATE());
@@ -128,19 +128,20 @@ const AddEditADCDispute = () => {
     setInputData("");
     setInputDataAC("");
     clearAccountResults();
+    setState(defaultDates);
     dispatch(RESETALLSTATE());
   };
 
   //DataRangeHandler
   const [clearDateSelect, setDateClearSelect] = useState("");
-  const date2 = moment().format("YYYYMMDD");
+  const date2 = dayjs().format("YYYYMMDD");
   // default range: the last 6 months (the backend finds nothing for From = To = today)
-  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
+  const previousYearDate = dayjs().subtract(6, "months").format("YYYYMMDD");
+  // every new search starts again from this range (as Debit Card does), so a
+  // range cleared earlier never leaves the next search's picker empty
+  const defaultDates = { FromDate: previousYearDate, ToDate: date2 };
 
-  const [State, setState] = useState({
-    FromDate: previousYearDate,
-    ToDate: date2,
-  });
+  const [State, setState] = useState(defaultDates);
 
   const setDate = (e, val) => {
     if (
@@ -149,22 +150,25 @@ const AddEditADCDispute = () => {
       e.startDate !== null &&
       e.endDate !== null
     ) {
-      setState({
-        ...State,
+      setState((prev) => ({
+        ...prev,
         FromDate: DateSendingFormat(e.endDate),
         ToDate: DateSendingFormat(e.startDate),
-      });
+      }));
     } else {
-      setState({
-        ...State,
+      setState((prev) => ({
+        ...prev,
         FromDate: "",
         ToDate: "",
-      });
+      }));
     }
   };
 
+  // Proceed on "create a new record?" (CNIC flow): show the date range with
+  // the default last 6 months unless the user already picked one
   const newDataHAndler = async (e) => {
     await dispatch(customerFoundModal(false));
+    setState((prev) => (prev.FromDate && prev.ToDate ? prev : defaultDates));
     setAccountFound(true);
     setBtnStatusSelect(true);
     // dispatch(RESETALLSTATE());
@@ -179,17 +183,11 @@ const AddEditADCDispute = () => {
     // setCnicFound(true);
   };
 
-  // Proceed: not in System Database — fetch the CNICs linked to this account so
-  // the user can pick one before searching Bank Database
+  // Proceed: no disputes in the System Database — search the Bank Database
+  // with the CNIC and date range picked under the account field
   const newDataHAndlerForAccount = async () => {
-    dispatch(accountNumberFoundModal(false));
-    const cnics = await dispatch(
-      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIADC)
-    );
-    setCnicList(cnics || []);
-    if (cnics && cnics.length === 1) {
-      setSelectedCnic(cnics[0]);
-    }
+    await dispatch(accountNumberFoundModal(false));
+    searchHandlerForAccountCnic();
   };
 
   // Search IRIBank DatabaseS with the account + the CNIC picked from the dropdown
@@ -219,6 +217,7 @@ const AddEditADCDispute = () => {
     setAccountFound(false);
     setInputDataAC("");
     clearAccountResults();
+    setState(defaultDates);
   };
   const handleCancel2 = () => {
     dispatch(accountNumberFoundModal(false));
@@ -230,6 +229,7 @@ const AddEditADCDispute = () => {
     // setAccountNumber("");
     // dispatch(RESETALLSTATE());
     if (inputData) {
+      setState(defaultDates);
       dispatch(GetAllAccountsByCnicADC({ object: inputData, setCnicFound }));
     }
     // dispatch(customerFoundModal(false));
@@ -331,10 +331,34 @@ const AddEditADCDispute = () => {
     // dispatch(SearchTransactionDetailsByAccountNumberInIRISADC(Data));
   };
 
-  const accountSearch2Handler = () => {
+  // Step 1 (search icon): does the account exist? Fetch the CNICs linked to
+  // it (none = not in the Bank Database, which opens the "System will not
+  // create new record" modal). A single CNIC is preselected in the dropdown.
+  const accountSearch2Handler = async () => {
     clearAccountResults();
+    setState(defaultDates);
     setInputDataACModal(inputDataAC);
-    dispatch(GetTransactionDetailsByAccountNumberADC(inputDataAC));
+    const cnics = await dispatch(
+      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIADC)
+    );
+    setCnicList(cnics || []);
+    if (cnics && cnics.length === 1) {
+      setSelectedCnic(cnics[0]);
+    }
+  };
+
+  // Step 2 (arrow beside the CNIC): does the account have disputes in the
+  // System Database? Found = customer details; none = "create a new record?"
+  // modal, whose Proceed searches the Bank Database.
+  const accountTransactionsHandler = () => {
+    if (!selectedCnic || !State.FromDate || !State.ToDate) return;
+    setInputDataACModal(inputDataAC);
+    dispatch(
+      GetTransactionDetailsByAccountNumberADC({
+        object: inputDataAC,
+        setAccountFoundAccTab: () => {},
+      })
+    );
     setFound(true);
   };
 
@@ -555,7 +579,7 @@ const AddEditADCDispute = () => {
                         autoComplete="off"
                         required
                         option={cnicList}
-                        click={searchHandlerForAccountCnic}
+                        click={accountTransactionsHandler}
                         change={(e, value) => setSelectedCnic(value || "")}
                         value={selectedCnic}
                         disableButton={

@@ -17,8 +17,7 @@ import { ADCReportExcel } from "../../../../store/actions/reports_actions";
 const IMADCDisputes = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { reports } = state;
+  const reports = useSelector((state) => state.reports);
 
   //DateRange States
   const [State, setState] = useState({

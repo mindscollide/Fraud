@@ -25,7 +25,7 @@ import {
   disableGoBack,
 } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import { armNotFound } from "../../../../store/actions/ui-actions";
 
@@ -33,8 +33,8 @@ const SearchNegativeDatabase = () => {
   const { Title, Text } = Typography;
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { investigationOfficer, setupForms } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
   const [open, setOpen] = useState({
     flag: false,
     message: "",

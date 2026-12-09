@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
-import { useHistory, Link, useRouteMatch } from "react-router-dom";
+import { useHistory, Link, useRouteMatch } from "react-router";
 import { Loader, Notification } from "../../../components/Layout/Common";
 import { UserContext } from "../../../context";
 

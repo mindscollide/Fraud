@@ -23,9 +23,8 @@ import {
   FormattedInputs,
 } from "../../../../../Components/Elements";
 
-import Title from "antd/lib/skeleton/Title";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import {
   HideNotification,
@@ -52,8 +51,8 @@ const PendingDeletionApprovals = () => {
   var userID = localStorage.getItem("UserID");
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { investigationManager, setupForms } = state;
+  const investigationManager = useSelector((state) => state.investigationManager);
+  const setupForms = useSelector((state) => state.setupForms);
   const [btnStatus, setBtnStatus] = useState(true);
   const [filteredApprovalHistRow, setFilteredApprovalHistRow] = useState([]);
   const [approvalReason, setApprovalReason] = useState([]);

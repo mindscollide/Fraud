@@ -19,7 +19,6 @@ import { useDispatch, useSelector } from "react-redux";
 const SystemAdminAuditTrail = () => {
   const { Title, Text } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
   const [open, setOpen] = useState({
     flag: false,
     message: "",
@@ -234,17 +233,17 @@ const SystemAdminAuditTrail = () => {
             <div className="u-padding-10px u-display-flex u-justify-content-center">
               <Row gutter={16}>
                 <Col lg={12} md={12} sm={24} className="u-margin-top-1pct">
-                  <Text className="u-width-25pct u-color-025f5c">
+                  <Text className="u-width-25pct u-color-ec8d57">
                     Action By
                   </Text>
                 </Col>
                 <Col lg={12} md={12} sm={24} className="u-margin-top-1pct">
-                  <Text className="u-width-25pct u-color-025f5c">
+                  <Text className="u-width-25pct u-color-ec8d57">
                     Action On
                   </Text>
                 </Col>
                 <Col lg={12} md={12} sm={24} className="u-margin-top-1pct">
-                  <Text className="u-width-25pct u-color-025f5c">
+                  <Text className="u-width-25pct u-color-ec8d57">
                     Description
                   </Text>
                 </Col>

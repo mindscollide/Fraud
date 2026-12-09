@@ -10,8 +10,8 @@ const IORegionWiseStaffList = () => {
   const { Title } = Typography;
 
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { reports, setupForms } = state;
+  const reports = useSelector((state) => state.reports);
+  const setupForms = useSelector((state) => state.setupForms);
   // for already selected value
   const [region, setRegion] = useState("");
   const [userRegion, setUserRegion] = useState([]);

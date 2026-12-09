@@ -20,7 +20,6 @@ import { useDispatch, useSelector } from "react-redux";
 const UserAudit = () => {
   const { Title, Text } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
   const [open, setOpen] = useState({
     flag: false,
     message: "",

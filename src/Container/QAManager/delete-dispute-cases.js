@@ -21,7 +21,7 @@ import {
   MultipleSelectCheckmarks,
 } from "../../Components/Elements";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ensureLookup } from "./../../store/actions/lookup-actions";
 import { enableGoBack, disableGoBack } from "./../../store/actions/ui-actions";
 import {
@@ -42,8 +42,9 @@ import { armNotFound } from "../../store/actions/ui-actions";
 
 const DeleteDisputeCases = () => {
   const { Title } = Typography;
-  const state = useSelector((state) => state);
-  const { setupForms, qaManager, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const qaManager = useSelector((state) => state.qaManager);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isModalVisible2, setIsModalVisible2] = useState(false);

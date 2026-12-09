@@ -15,8 +15,10 @@ import {
   Loader,
   Button,
 } from "../../../../../Components/Elements";
+import { showNotification } from "../../../../../Components/Elements/Notifications";
+import { NOT_FOUND_MESSAGE } from "../../../../../Common/Functions/messages";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import {
   GetCreditCardDisputesByCnic,
@@ -56,8 +58,8 @@ const PendingDeletionApprovals = () => {
   const role = parseInt(JSON.parse(localStorage.getItem("role")));
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [btnStatus, setBtnStatus] = useState(true);
   const [approvalReason, setApprovalReason] = useState([]);
   const [approvalReasonValue, setApprovalReasonValue] = useState(null);
@@ -725,6 +727,11 @@ const PendingDeletionApprovals = () => {
         }
       );
       setAllPendingForApproval(filteredData);
+      // this search only filters the loaded list (no request), so the
+      // not-found middleware never sees it: say so here, on every click
+      if (filteredData.length === 0) {
+        showNotification(NOT_FOUND_MESSAGE);
+      }
     } else if (searchData === "" || searchData === null) {
       let data = setupForms.PendingForDeletionSystemAdminData;
       setSearchData("");

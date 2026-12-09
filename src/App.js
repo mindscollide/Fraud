@@ -1,6 +1,6 @@
 import "./App.less";
 import PrivateRoute from "./Routes/PrivateRoute";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router";
 import Login from "./Container/Authentication/Login/Login";
 import SignUp from "./Container/Authentication/SignUp/SignUp";
 import NotFound from "./Container/404/404";

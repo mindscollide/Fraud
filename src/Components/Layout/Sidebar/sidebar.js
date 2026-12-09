@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styles from "./sidebar.module.css";
 import { Layout, Menu } from "antd";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useDispatch } from "react-redux";
 import { makeTabDisable } from "../../../store/actions/ui-actions";
 import { RESETALLSTATE } from "../../../store/actions/investigation-officer-actions";

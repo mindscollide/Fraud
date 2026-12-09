@@ -34,7 +34,7 @@ import {
 } from "../../../../Common/Functions/date-formatter";
 import { enableGoBack } from "../../../../store/actions/ui-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const CustomerDetailsADCAccount = () => {
@@ -46,7 +46,6 @@ const CustomerDetailsADCAccount = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
   const navigate = useNavigate();
 
@@ -66,7 +65,8 @@ const CustomerDetailsADCAccount = () => {
     message: "",
   });
 
-  const { investigationOfficer, setupForms } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
 
   const [allTransactionDetailsByAccount, setAllTransactionDetailsByAccount] =
     useState([]);
@@ -128,30 +128,26 @@ const CustomerDetailsADCAccount = () => {
     setCityValue(match ? match.name : "");
   }, [setupForms.CityData, customer.fK_CTID]);
 
-  //To show notification
+  //To show notification. "Record Found" is just how this page was reached
+  // (the account's existing cases), so it isn't shown, as on Non API.
   useEffect(() => {
     if (investigationOfficer.ShowNotification) {
-      setOpen({
-        flag: true,
-        message: investigationOfficer.ResponseMessage,
-      });
+      const message = investigationOfficer.ResponseMessage;
+      if (message && !/^\s*records?\s+found\s*$/i.test(message)) {
+        setOpen({ flag: true, message });
+      }
       dispatch(HideNotification());
     }
   }, [investigationOfficer.ShowNotification]);
 
   useEffect(() => {
-    if (investigationOfficer.ShowNotification) {
-      setOpen({
-        flag: true,
-        message: investigationOfficer.Message,
-      });
-      dispatch(HideNotification());
-    }
-  }, [investigationOfficer.Loading]);
-
-  useEffect(() => {
     if (isPageReload()) {
-      dispatch(GetTransactionDetailsByAccountNumberADC(accountNumber));
+      dispatch(
+        GetTransactionDetailsByAccountNumberADC({
+          object: accountNumber,
+          setAccountFoundAccTab: () => {},
+        })
+      );
     }
     dispatch(ensureLookup("city"));
   }, []);

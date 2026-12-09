@@ -15,12 +15,14 @@ import {
   Loader,
   Button,
 } from "../../../Components/Elements";
+import { showNotification } from "../../../Components/Elements/Notifications";
+import { NOT_FOUND_MESSAGE } from "../../../Common/Functions/messages";
 import {
   enableGoBack,
   disableGoBack,
 } from "./../../../store/actions/ui-actions";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import {
   HideNotification,
@@ -51,8 +53,9 @@ const PendingApprovals = () => {
   var flagValue = localStorage.getItem("FlagValue");
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { investigationManager, setupForms, investigationOfficer } = state;
+  const investigationManager = useSelector((state) => state.investigationManager);
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const [btnStatus, setBtnStatus] = useState(true);
   const [approvalReason, setApprovalReason] = useState([]);
   const [approvalReasonValue, setApprovalReasonValue] = useState([]);
@@ -704,6 +707,11 @@ const PendingApprovals = () => {
         }
       );
       setAllPendingForApproval(filteredData);
+      // this search only filters the loaded list (no request), so the
+      // not-found middleware never sees it: say so here, on every click
+      if (filteredData.length === 0) {
+        showNotification(NOT_FOUND_MESSAGE);
+      }
     } else {
       setSearchData("");
     }

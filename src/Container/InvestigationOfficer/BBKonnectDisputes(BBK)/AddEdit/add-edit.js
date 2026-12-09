@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography, DatePicker, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   InputWithBtn,
   Button,
@@ -70,8 +70,7 @@ const AddEditBBKDispute = () => {
     setSelectedCnic("");
     setAccountConfirmed(false);
   };
-  const state = useSelector((state) => state);
-  const { investigationOfficer } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
   const dispatch = useDispatch();
   const [open, setOpen] = useState({
     flag: false,
@@ -197,9 +196,9 @@ const AddEditBBKDispute = () => {
   //DataRangeHandler
   const [clearDateSelect, setDateClearSelect] = useState("");
   const current = new Date();
-  const date2 = moment().format("YYYYMMDD");
+  const date2 = dayjs().format("YYYYMMDD");
   // default range: the last 6 months (the backend finds nothing for From = To = today)
-  const previousYearDate = moment().subtract(6, "months").format("YYYYMMDD");
+  const previousYearDate = dayjs().subtract(6, "months").format("YYYYMMDD");
 
   const [State, setState] = useState({
     FromDate: previousYearDate,
@@ -252,20 +251,11 @@ const AddEditBBKDispute = () => {
     // setCnicFound(true);
   };
 
-  // Proceed: account not in Fraud DB. Fetch the CNICs linked to it, then show
-  // the date range + Proceed icon (with a CNIC dropdown for a joint account).
-  // quiet: if the lookup returns nothing (e.g. a backend without this call),
-  // carry on without a CNIC, as before, instead of stopping here.
+  // Proceed: no disputes in the System Database — search the Bank Database
+  // with the CNIC and date range picked under the account field
   const newDataHAndlerForAccount = async (e) => {
     await dispatch(accountNumberFoundModal(false));
-    const cnics = await dispatch(
-      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIBBK, {
-        quiet: true,
-      })
-    );
-    setCnicList(cnics || []);
-    setSelectedCnic(cnics && cnics.length === 1 ? cnics[0] : "");
-    setAccountConfirmed(true);
+    searchHandlerForAccountCnic();
   };
 
   // Search the Bank Database with the account, the date range and the CNIC
@@ -286,20 +276,12 @@ const AddEditBBKDispute = () => {
     dispatch(SearchTransactionDetailsByAccountNumberInIRISBBK(Data));
   };
 
-  const newDataHAndlerForMobile = (e) => {
-    setIsModalVisible(false);
-    dispatch(RESETALLSTATE());
-    if (inputDataMobile) {
-      dispatch(GetAllAccountsByMobileNumberBBK(inputDataMobile));
-    }
-    dispatch(customerFoundModal(false));
-    dispatch(customerNotFoundModal(false));
-    dispatch(accountNumberFoundModal(false));
-    dispatch(accountNumberNotFoundModal(false));
-    dispatch(mobileNumberFoundModal(false));
-    dispatch(mobileNumberNotFoundModal(false));
-    setBtnStatus(true);
-    setCnicFound(true);
+  // Proceed: no disputes in the System Database for this mobile number —
+  // search the Bank Database with the account and date range picked under
+  // the mobile number field
+  const newDataHAndlerForMobile = async (e) => {
+    await dispatch(mobileNumberFoundModal(false));
+    accountForMobileSearchHandler();
   };
 
   const handleCancel = () => {
@@ -348,9 +330,24 @@ const AddEditBBKDispute = () => {
     setBtnStatus(true);
   };
 
+  // Mobile Number search, step 1 (search icon): does the mobile number exist?
+  // Fetch its accounts (none = not in the Bank Database, which opens the
+  // "System will not create new record" modal); then the account dropdown
+  // and date range show.
   const mobileSearchHandler = () => {
-    dispatch(GetTransactionDetailsByMobileNumberBBK(inputDataMobile));
     setAccountNumber("");
+    setAccountForMobile([]);
+    setBtnStatus(true);
+    dispatch(GetAllAccountsByMobileNumberBBK(inputDataMobile));
+    setCnicFound(true);
+  };
+
+  // Step 2 (arrow beside the account): does the mobile number have disputes
+  // in the System Database? Found = customer details; none = "create a new
+  // record?" modal, whose Proceed searches the Bank Database.
+  const mobileTransactionsHandler = () => {
+    if (!accountNumber || !State.FromDate || !State.ToDate) return;
+    dispatch(GetTransactionDetailsByMobileNumberBBK(inputDataMobile));
   };
 
   const addButtonProps = {
@@ -467,16 +464,35 @@ const AddEditBBKDispute = () => {
     // dispatch(SearchTransactionDetailsByAccountNumberInIRISBBK(Data));
   };
 
+  // Step 1 (search icon): does the account exist? Fetch the CNICs linked to
+  // it (none = not in the Bank Database, which opens the "System will not
+  // create new record" modal). Then the date range shows, with a CNIC
+  // dropdown for a joint account; a single CNIC is used as is.
   const accountSearch2Handler = async () => {
     clearAccountResults();
+    setInputDataACModal(inputDataAC);
+    const cnics = await dispatch(
+      GetAllCnicByAccountNumber(inputDataAC, InvestigationOfficerAPIBBK)
+    );
+    if (cnics && cnics.length > 0) {
+      setCnicList(cnics);
+      setSelectedCnic(cnics.length === 1 ? cnics[0] : "");
+      setAccountConfirmed(true);
+    }
+  };
+
+  // Step 2 (arrow beside the date range): does the account have disputes in
+  // the System Database? Found = customer details; none = "create a new
+  // record?" modal, whose Proceed searches the Bank Database.
+  const accountTransactionsHandler = async () => {
+    if (isJointAccount && !selectedCnic) return;
+    if (!State.FromDate || !State.ToDate) return;
     localStorage.setItem("State", JSON.stringify(State));
     localStorage.setItem("route", JSON.stringify(2));
     setInputDataACModal(inputDataAC);
     await dispatch(
       GetTransactionDetailsByAccountNumberBBK({ object: inputDataAC, setFound })
     );
-    // dispatch(RESETALLSTATE());
-    // setFound(true);
   };
 
   const accountForMobileSearchHandler = () => {
@@ -722,9 +738,9 @@ const AddEditBBKDispute = () => {
                   name="AccountNumber"
                   click={accountSearch2Handler}
                 />
-                {/* Account confirmed as a new record: date range (default
-                    last 6 months) with a Proceed icon. A joint account (more
-                    than one CNIC) also gets a CNIC dropdown above it. */}
+                {/* Account exists: date range (default last 6 months) with an
+                    arrow that checks the System Database for disputes. A joint
+                    account (more than one CNIC) also gets a CNIC dropdown. */}
                 {accountConfirmed ? (
                   <>
                     {isJointAccount ? (
@@ -762,7 +778,7 @@ const AddEditBBKDispute = () => {
                       <Button
                         applyClass="btnDarkSolid"
                         icon={<i className="icon-arrow-right icon-size-one"></i>}
-                        click={searchHandlerForAccountCnic}
+                        click={accountTransactionsHandler}
                         disableBtn={
                           (isJointAccount && !selectedCnic) ||
                           !State.FromDate ||
@@ -792,7 +808,7 @@ const AddEditBBKDispute = () => {
                   name="MobileNumber"
                   click={mobileSearchHandler}
                 />
-                {cnicFound ? (
+                {cnicFound && accountForMobile.length > 0 ? (
                   <>
                     <div className="u-margin-top-15px">
                       <SelectBoxWithButton
@@ -812,7 +828,7 @@ const AddEditBBKDispute = () => {
                         autoComplete="off"
                         required
                         option={accountForMobile}
-                        click={accountForMobileSearchHandler}
+                        click={mobileTransactionsHandler}
                         change={accountNumberForMobileHandler}
                         value={accountNumber}
                         // disable={btnStatusSelect}
@@ -821,7 +837,9 @@ const AddEditBBKDispute = () => {
                           accountNumber == null ||
                           accountNumber === "" ||
                           (Array.isArray(accountNumber) &&
-                            accountNumber.length === 0)
+                            accountNumber.length === 0) ||
+                          !State.FromDate ||
+                          !State.ToDate
                         }
                       />
                     </div>

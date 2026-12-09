@@ -25,11 +25,11 @@ import { AuditTrailReportDownload } from "../../store/actions/reports_actions";
 const AuditTrail = () => {
   const { Title } = Typography;
 
-  const state = useSelector((state) => state);
 
   const dispatch = useDispatch();
 
-  const { setupForms, reports } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const reports = useSelector((state) => state.reports);
 
   const [actionType, setActionType] = useState([]);
 

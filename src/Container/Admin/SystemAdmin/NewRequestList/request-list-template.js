@@ -18,8 +18,7 @@ import { ControlOutlined } from "@ant-design/icons";
 const RequestListTemplate = ({ data }) => {
   const { item, index } = data;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { requestReducer } = state;
+  const requestReducer = useSelector((state) => state.requestReducer);
   const [userRequestDetails, setUserRequestDetails] = useState(
     requestReducer.UserRequestDetails
   );

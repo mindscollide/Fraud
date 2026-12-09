@@ -19,8 +19,7 @@ import styles from "../../investigationOfficer.module.css";
 const IONONAPIDisputes = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
 
   //DateRange States
   const [State, setState] = useState({

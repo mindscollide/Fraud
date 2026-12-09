@@ -33,7 +33,7 @@ import {
 } from "../../../../store/actions/investigation-officer-actions";
 import { ensureLookup } from "../../../../store/actions/lookup-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import {
   enableGoBack,
   disableGoBack,
@@ -47,13 +47,13 @@ const SearchBBKDispute = () => {
 
   const { Title, Text } = Typography;
 
-  const state = useSelector((state) => state);
 
   const [row, setRow] = useState([]);
 
   const dispatch = useDispatch();
 
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
 
   const [open, setOpen] = useState({
     flag: false,

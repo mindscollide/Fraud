@@ -40,7 +40,6 @@ import { armNotFound } from "../../../../store/actions/ui-actions";
 const SearchCreditCardDispute = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
 
   const [actions, setAction] = useState({
     viewApprovalHistory: false,
@@ -57,7 +56,8 @@ const SearchCreditCardDispute = () => {
     setIsModalVisible(true);
   };
 
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
 
   const [clearDateSelect, setDateClearSelect] = useState("");
 

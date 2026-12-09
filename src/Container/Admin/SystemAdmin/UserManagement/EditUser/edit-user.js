@@ -62,8 +62,8 @@ const getTransactionLabel = (item) => {
 
 const EditUser = () => {
   const { Title } = Typography;
-  const state = useSelector((state) => state);
-  const { requestReducer, setupForms } = state;
+  const requestReducer = useSelector((state) => state.requestReducer);
+  const setupForms = useSelector((state) => state.setupForms);
   const dispatch = useDispatch();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [id, setId] = useState();
@@ -374,7 +374,7 @@ const EditUser = () => {
       click: () => handleProceed(),
     },
     secondaryButton: {
-      text: "Cancle",
+      text: "Cancel",
       icon: <i className="icon-close icon-size-one"></i>,
       endIcon: "",
       class: "btnBorderStyledRed",
@@ -674,7 +674,7 @@ const EditUser = () => {
             <div className="u-padding-40px u-display-flex u-justify-content-center">
               <div className="icon-update-user icon-size-two"></div>
               <Title level={3} align="center" className="u-margin-top-2pct">
-                Are you sure you want to upda te the user?
+                Are you sure you want to update the user?
               </Title>
             </div>
             <GroupedButtons data={buttonProps} />

@@ -8,3 +8,6 @@ FRUAD API DOCUMENTATION.docx
 
 # Postman collections are local-machine only — never committed
 *.postman_collection.json
+
+# Local overrides (e.g. VITE_API_HOST for local backend services) — never committed
+*.local

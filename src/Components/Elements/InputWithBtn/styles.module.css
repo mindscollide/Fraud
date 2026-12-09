@@ -1,5 +1,4 @@
 .uploadButton {
-  border: 1 solid black !important;
   border-radius: 0 !important;
   background-color: #EC8D57 !important;
   box-shadow: none !important;
@@ -9,7 +8,6 @@
 .search2 {
   background: #dfe8e8 !important;
   color: #EC8D57 !important;
-  border: 1 solid black !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   height: 38px !important;
@@ -17,7 +15,6 @@
 .search {
   background: #dfe8e8 !important;
   color: #EC8D57 !important;
-  border: 1 solid black !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   height: 40px !important;
@@ -27,7 +24,6 @@
     background: #EC8D57 !important;
   /* background: #dfe8e8 !important;
   color: #EC8D57 !important; */
-  border: 1 solid black !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   height: 40px !important;

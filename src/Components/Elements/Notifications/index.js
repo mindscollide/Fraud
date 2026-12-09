@@ -26,7 +26,8 @@ const showNotification = (message, onClose) => {
   const duration = Math.min(8, Math.max(3.5, length / 14));
   notification.open({
     ...(notFound ? { key: NOT_FOUND_KEY } : {}),
-    message: text,
+    // antd 6 renamed the notice's `message` field to `title`
+    title: text,
     placement: "topRight",
     duration,
     icon: (

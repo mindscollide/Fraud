@@ -44,12 +44,12 @@ const ViewCustomerDetails = () => {
 
   const { Title } = Typography;
 
-  const state = useSelector((state) => state);
-
   const dispatch = useDispatch();
 
-  const { setupForms, investigationOfficer, reports, investigationManager } =
-    state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const reports = useSelector((state) => state.reports);
+  const investigationManager = useSelector((state) => state.investigationManager);
 
   const [open, setOpen] = useState({
     flag: false,

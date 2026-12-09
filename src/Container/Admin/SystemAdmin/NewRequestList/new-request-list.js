@@ -20,8 +20,9 @@ import { ControlOutlined } from "@ant-design/icons";
 const NewRequestList = () => {
   const { Title, Text } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { wofApprovals, requestReducer, ui } = state;
+  const wofApprovals = useSelector((state) => state.wofApprovals);
+  const requestReducer = useSelector((state) => state.requestReducer);
+  const ui = useSelector((state) => state.ui);
   const [userRequestDetails, setUserRequestDetails] = useState(
     requestReducer.UserRequestDetails
   );

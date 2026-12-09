@@ -22,7 +22,7 @@ import {
   CommaFormter,
 } from "../../../../Common/Functions/date-formatter";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const CustomerDetailsADCD = () => {
   var cnic = localStorage.getItem("CNICNumber");
@@ -31,7 +31,6 @@ const CustomerDetailsADCD = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
   const navigate = useNavigate();
 
@@ -48,7 +47,8 @@ const CustomerDetailsADCD = () => {
     message: "",
   });
 
-  const { investigationOfficer, setupForms } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
 
   const [allTransactionDetailsByCNIC, setAllTransactionDetailsByCNIC] =
     useState([]);

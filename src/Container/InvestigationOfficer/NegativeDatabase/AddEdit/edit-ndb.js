@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   EditDisputeNegativeDB,
   RESETALLSTATE,
@@ -18,7 +18,7 @@ import {
   Loader,
 } from "../../../../Components/Elements";
 import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import {
   GetAllChannel,
   GetAllCity,
@@ -37,10 +37,10 @@ import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const EditNegativeDataBase = () => {
   var cnic = localStorage.getItem("cnic");
-  const state = useSelector((state) => state);
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
   const currentUserID = JSON.parse(localStorage.getItem("CurrentLoggedInUser"));
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
 
   const { Title } = Typography;
   const dispatch = useDispatch();
@@ -57,8 +57,8 @@ const EditNegativeDataBase = () => {
   const [companySegmentTypeName, setCompanySegmentTypeName] = useState("");
   const [city, setCity] = useState("");
   const [cityValue, setCityValue] = useState("");
-  const [date, setDate] = useState(moment(new Date()).format("YYYYMMDDHHmmss"));
-  const [time, setTime] = useState(moment(new Date()).format("HH:mm:ss"));
+  const [date, setDate] = useState(dayjs(new Date()).format("YYYYMMDDHHmmss"));
+  const [time, setTime] = useState(dayjs(new Date()).format("HH:mm:ss"));
   const [recordIndex, setRecordIndex] = useState();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [btnRole, setBtnRole] = useState(false);

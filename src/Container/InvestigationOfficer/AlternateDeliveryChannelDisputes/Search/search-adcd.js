@@ -41,7 +41,7 @@ import {
   GetAllCity,
 } from "../../../../store/actions/setup-forms-actions";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { armNotFound } from "../../../../store/actions/ui-actions";
 
 const SearchADCD = () => {
@@ -49,11 +49,11 @@ const SearchADCD = () => {
   // GET INPROGRESS FROM SAVE
   const { Title, Text } = Typography;
 
-  const state = useSelector((state) => state);
 
   const dispatch = useDispatch();
 
-  const { setupForms, investigationOfficer } = state;
+  const setupForms = useSelector((state) => state.setupForms);
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
 
   const [open, setOpen] = useState({
     flag: false,

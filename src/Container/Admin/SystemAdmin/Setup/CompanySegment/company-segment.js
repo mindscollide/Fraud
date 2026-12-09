@@ -26,8 +26,7 @@ import styles from "../systemAdmin.module.css";
 const CompanySegment = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const state = useSelector((state) => state);
-  const { setupForms } = state;
+  const setupForms = useSelector((state) => state.setupForms);
   const [btnStatus, setBtnStatus] = useState(true);
   const [btnStatusSelect, setBtnStatusSelect] = useState(true);
   const [allCompanySegment, setAllCompanySegment] = useState([]);

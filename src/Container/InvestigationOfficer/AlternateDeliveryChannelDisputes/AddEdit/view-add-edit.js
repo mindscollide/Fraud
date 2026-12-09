@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Typography, Radio, Tooltip, Row, Col } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   Paper,
   TextField,
@@ -33,7 +33,7 @@ import {
   removeDashesFromDate,
 } from "../../../../Common/Functions/date-formatter";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { isPageReload } from "../../../../Common/Functions/page-reload";
 
 const ViewCustomerDetailsADC = () => {
@@ -43,15 +43,12 @@ const ViewCustomerDetailsADC = () => {
 
   const dispatch = useDispatch();
 
-  const state = useSelector((state) => state);
 
-  const {
-    investigationOfficer,
-    setupForms,
-    reports,
-    selectedRowKeys,
-    investigationManager,
-  } = state;
+  const investigationOfficer = useSelector((state) => state.investigationOfficer);
+  const setupForms = useSelector((state) => state.setupForms);
+  const reports = useSelector((state) => state.reports);
+  const selectedRowKeys = useSelector((state) => state.selectedRowKeys);
+  const investigationManager = useSelector((state) => state.investigationManager);
   var TTID = localStorage.getItem("FK_TTID");
   var TTIDQM = localStorage.getItem("ttid");
   localStorage.setItem("FK_TTID", TTID);
@@ -155,7 +152,7 @@ const ViewCustomerDetailsADC = () => {
   );
 
   //   for current date
-  const date = moment().format("YYYY-MM-DD");
+  const date = dayjs().format("YYYY-MM-DD");
 
   //   for date
   const [ADCDisputes, setADCDisputes] = useState({
