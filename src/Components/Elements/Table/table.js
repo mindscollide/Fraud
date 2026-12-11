@@ -11,6 +11,7 @@ const CustomTable = ({
   rowSelection,
   id,
   className,
+  rowKey,
 }) => {
   return (
     <Table
@@ -19,6 +20,8 @@ const CustomTable = ({
         index % 2 === 0 ? "rowColor" : "rowColor rowColorAlt"
       }
       rowSelection={rowSelection}
+      // optional: which field identifies a row (React needs a unique key per row)
+      rowKey={rowKey}
       columns={columns}
       dataSource={rows}
       pagination={pagination}

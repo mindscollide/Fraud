@@ -499,6 +499,7 @@ const EscalationMatrix = () => {
         <Col lg={24} md={22} sm={24} className="u-margin-top-1pct">
           <Table
             rows={allEscalationMatrix}
+            rowKey={(record) => record.days.pK_EMID}
             columns={columns}
             scroll={{ x: "max-content" }}
             pagination={{

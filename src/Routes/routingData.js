@@ -89,6 +89,7 @@ import {
   EditNegativeDataBase,
   AddNewCustomerDetailsND,
   ViewNDB,
+  DataVisualization,
 } from "../Container";
 
 import {
@@ -101,6 +102,12 @@ import {
 
 const SystemAdminRouteData = [
   { component: EditUser, path: "SystemAdmin/EditUser", ttid: 12 },
+  // Data Visualization dashboard: Summary + one tab per channel with data.
+  // Kept after the landing route (RoutingData[0] is the index page).
+  { component: DataVisualization, path: "DataVisualization", ttid: 12 },
+  { component: DataVisualization, path: "DataVisualization/CreditCard", ttid: 1 },
+  { component: DataVisualization, path: "DataVisualization/DebitCard", ttid: 2 },
+  { component: DataVisualization, path: "DataVisualization/BBKonnect", ttid: 5 },
   {
     component: PendingDeletionApprovals,
     path: "SystemAdmin/PendingDeletionApprovals",
@@ -586,7 +593,12 @@ const MISManagerRouteData = [
     path: "Reports/RegionWiseStaffList",
     ttid: 12,
   },
-  { component: AuditTrail, path: "MIS/AuditTrail", ttid: 12 },
+  { component: AuditTrail, path: "MIS/AuditTrail", ttid: 12 },  // Data Visualization dashboard: Summary + one tab per channel with data.
+  // Kept after the landing route (RoutingData[0] is the index page).
+  { component: DataVisualization, path: "DataVisualization", ttid: 12 },
+  { component: DataVisualization, path: "DataVisualization/CreditCard", ttid: 1 },
+  { component: DataVisualization, path: "DataVisualization/DebitCard", ttid: 2 },
+  { component: DataVisualization, path: "DataVisualization/BBKonnect", ttid: 5 },
 ];
 
 const UserSelection = (token, role) => {

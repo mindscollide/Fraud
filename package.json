@@ -9,6 +9,7 @@
     "antd": "^6.6.5",
     "axios": "^1.20.0",
     "dayjs": "^1.11.23",
+    "echarts": "^6.1.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-highlight-words": "^0.21.0",
@@ -25,7 +26,11 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
+    "dev:local": "vite --mode localhost",
+    "dev:staging": "vite --mode staging",
     "build": "vite build",
+    "build:local": "vite build --mode localhost",
+    "build:staging": "vite build --mode staging",
     "preview": "vite preview"
   }
 }

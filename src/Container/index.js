@@ -129,3 +129,6 @@ export { default as IMRegionWiseStaffList } from "./InvestigationManager/Reports
 
 //QA Manager
 export { default as DeleteDisputeCases } from "./QAManager/delete-dispute-cases";
+
+// Data Visualization dashboard (System Admin, MIS Manager)
+export { default as DataVisualization } from "./DataVisualization";

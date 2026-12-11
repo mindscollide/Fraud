@@ -1280,6 +1280,16 @@ const allTransactionCurrency = {
   RequestMethod: "ServiceManager.AllTransactionCurrency",
 };
 
+// Data Visualization dashboard (Fraud_Admin, roleID 2 and 6 only)
+const getDashboardSummary = {
+  _token: _token,
+  RequestMethod: "ServiceManager.GetDashboardSummary",
+};
+const getDashboardChannel = {
+  _token: _token,
+  RequestMethod: "ServiceManager.GetDashboardChannel",
+};
+
 export {
   getAllPendingForDeletion,
   searchIRISTransactionDetailsByAccountNumber,
@@ -1507,4 +1517,6 @@ export {
   updateCaseDecision,
   allTransactionCurrency,
   getTransactionDetailsByCnicAndAccountNumberDebitCard,
+  getDashboardSummary,
+  getDashboardChannel,
 };

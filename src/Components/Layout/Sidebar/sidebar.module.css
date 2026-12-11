@@ -174,3 +174,35 @@
   background-color: #EC8D57 !important;
   color: #FFFFFF !important;
 }
+
+/* ---------- Top-level link (a card with no sub-menu, e.g. Data Visualization) ---------- */
+.menuSidebarStyle :global(.ant-menu-item).menuLinkItem {
+  margin: 0 0 12px 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 46px;
+  line-height: 20px !important;
+  padding: 12px !important;
+  font-size: 14px;
+  color: #2F2F2F !important;
+  border-radius: 10px !important;
+  display: flex;
+  align-items: center;
+}
+
+.menuSidebarStyle :global(.ant-menu-item).menuLinkItem :global(.anticon) {
+  font-size: 20px;
+  min-width: 30px;
+}
+
+.menuSidebarStyle :global(.ant-menu-item).menuLinkItem:not(:global(.ant-menu-item-selected)):hover,
+.menuSidebarStyle :global(.ant-menu-item).menuLinkItem:not(:global(.ant-menu-item-selected)):hover a {
+  color: #EC8D57 !important;
+  background-color: #FFFFFF !important;
+}
+
+.menuSidebarStyle :global(.ant-menu-item-selected).menuLinkItem,
+.menuSidebarStyle :global(.ant-menu-item-selected).menuLinkItem a {
+  background-color: #EC8D57 !important;
+  color: #FFFFFF !important;
+}

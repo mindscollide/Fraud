@@ -28,9 +28,12 @@ const Sidebar = ({ Links, ui }) => {
   const [selectedKey, setSelectedKey] = useState(
     () => localStorage.getItem("child") || "1"
   );
-  const [openKeys, setOpenKeys] = useState(() => [
-    localStorage.getItem("parent") || "sub1",
-  ]);
+  // "parent" is "" after a top-level link (Data Visualization) was clicked.
+  const [openKeys, setOpenKeys] = useState(() => {
+    const parent = localStorage.getItem("parent");
+    if (parent === null) return ["sub1"];
+    return parent ? [parent] : [];
+  });
 
   function ttidCheck(num) {
     if (num === 12) {
@@ -73,17 +76,40 @@ const Sidebar = ({ Links, ui }) => {
       dispatch(makeTabDisable());
     }
     dispatch(RESETALLSTATE());
-    localStorage.setItem("parent", keyPath[1]);
+    // A top-level link (no sub-menu) has no parent: close the open card.
+    const parent = keyPath[1] || "";
+    localStorage.setItem("parent", parent);
     localStorage.setItem("child", keyPath[0]);
     setSelectedKey(key);
+    if (!parent) setOpenKeys([]);
   };
 
   // antd's items API (Menu children are deprecated). Parent keys stay
-  // "sub<position in Links>" counted before filtering, as before.
+  // "sub<position among the menus with a sub-menu>" counted before filtering,
+  // so a top-level link (an item with `link` and no `subMenu`, e.g. Data
+  // Visualization) doesn't shift the keys that login and the actions store
+  // in localStorage ("parent": "sub1", ...).
+  const parentKeys = [];
+  let parentCount = 0;
+  Links.forEach((item, index) => {
+    parentKeys[index] = item.subMenu ? `sub${++parentCount}` : null;
+  });
   const menuItems = Links.map((item, index) =>
-    ttidCheck(item.ttid)
+    !ttidCheck(item.ttid)
+      ? null
+      : !item.subMenu
       ? {
-          key: `sub${index + 1}`,
+          key: item.key,
+          icon: item.icon,
+          label: (
+            <Link to={`${path}${item.link}`} className={styles.noLinkStyles}>
+              {item.menuName}
+            </Link>
+          ),
+          className: `${styles.menuMainItem} ${styles.menuLinkItem}`,
+        }
+      : {
+          key: parentKeys[index],
           icon: <i className={`${item.icon}`}></i>,
           label: `${item.menuName}`,
           className: styles.menuMainItem,
@@ -101,7 +127,6 @@ const Sidebar = ({ Links, ui }) => {
               ),
             })),
         }
-      : null
   ).filter(Boolean);
 
   return (

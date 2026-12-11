@@ -1,5 +1,17 @@
+import { PieChartOutlined } from "@ant-design/icons";
+
+// A top-level link with no sub-menu: same card as the menus, opens the page itself.
+const DataVisualizationLink = {
+  menuName: "Data Visualization",
+  key: "dataVisualization",
+  link: "/DataVisualization",
+  icon: <PieChartOutlined />,
+  ttid: 12,
+};
+
 //System Admin Links
 const SystemAdminLinks = [
+  DataVisualizationLink,
   {
     menuName: "Dispute Cases",
     icon: "icon-doc-edit icon-size-one",
@@ -605,6 +617,7 @@ const QAManager = [
 
 //MISManager
 const MISManager = [
+  DataVisualizationLink,
   {
     menuName: "Audit Trail",
     icon: "icon-search-list2 icon-size-one",
