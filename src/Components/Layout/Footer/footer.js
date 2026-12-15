@@ -11,10 +11,7 @@ const Footer = () => {
       <section className={styles.footer}>
         <section className={styles.innerContent}>
           <div>
-            <small>Privacy policy | Disclaimer</small>{" "}
-          </div>
-          <div>
-            <small>{`© ${year} Minds Collides All Rights Reserved`}</small>{" "}
+            <small>{`© ${year} Minds Collide All Rights Reserved`}</small>{" "}
           </div>
         </section>
       </section>

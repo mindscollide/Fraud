@@ -125,11 +125,11 @@ export const donutOption = (items = []) => ({
   series: [
     {
       type: "pie",
-      radius: ["42%", "66%"],
+      radius: ["36%", "56%"],
       center: ["50%", "50%"],
       avoidLabelOverlap: true,
       minShowLabelAngle: 14,
-      labelLayout: { hideOverlap: true },
+      labelLayout: { hideOverlap: true, moveOverlap: "shiftY" },
       itemStyle: { borderColor: "#FFFFFF", borderWidth: 2 },
       emphasis: { scaleSize: 6 },
       label: {
@@ -139,7 +139,8 @@ export const donutOption = (items = []) => ({
         overflow: "none",
         formatter: (p) => `${formatShort(p.value)}\n(${p.percent}%)`,
       },
-      labelLine: { length: 6, length2: 4 },
+      // the line leaves the ring with room, so the text never touches it
+      labelLine: { length: 14, length2: 8, minTurnAngle: 120 },
       data: items.map((i) => ({ name: i.name, value: num(i.value) })),
     },
   ],
@@ -286,6 +287,43 @@ export const topCitiesOption = (rows = []) => ({
     },
   ],
 });
+
+// Quarter wise Comparison: Q1..Q4 on the x-axis, one bar per year. Quarters
+// without cases are 0. `rows` = disputesByQuarter [{ year, quarter, disputes }].
+export const quarterOption = (rows = []) => {
+  const years = [...new Set(rows.map((r) => Number(r.year)))].sort((a, b) => a - b);
+  const value = (year, q) => {
+    const hit = rows.find((r) => Number(r.year) === year && Number(r.quarter) === q);
+    return hit ? num(hit.disputes) : 0;
+  };
+  return {
+    textStyle: baseText,
+    color: CHART_COLORS,
+    grid: { left: 8, right: 16, top: 40, bottom: 8, containLabel: true },
+    legend: { top: 0, textStyle: { ...baseText, fontSize: 11 }, itemWidth: 12, itemHeight: 8 },
+    tooltip: tooltip({
+      trigger: "axis",
+      axisPointer: { type: "shadow" },
+      valueFormatter: (v) => formatCount(v),
+    }),
+    xAxis: categoryAxis(["Q1", "Q2", "Q3", "Q4"]),
+    yAxis: valueAxis(),
+    series: years.map((year) => ({
+      name: `${year}`,
+      type: "bar",
+      barMaxWidth: 28,
+      itemStyle: { borderRadius: [4, 4, 0, 0] },
+      label: {
+        show: years.length <= 3,
+        position: "top",
+        ...baseText,
+        fontSize: 10,
+        formatter: (p) => (p.value ? formatShort(p.value) : ""),
+      },
+      data: [1, 2, 3, 4].map((q) => value(year, q)),
+    })),
+  };
+};
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

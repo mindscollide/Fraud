@@ -29,6 +29,7 @@ import {
   disputesTrend,
   disputesTrendOption,
   donutOption,
+  quarterOption,
   resolvedOption,
   segmentationOption,
   topCitiesOption,
@@ -46,8 +47,9 @@ const TABS = [
   { label: "Summary", slug: "", ttid: null },
   { label: "Credit Card", slug: "CreditCard", ttid: 1, title: "Credit Card Dispute" },
   { label: "Debit Card", slug: "DebitCard", ttid: 2, title: "Debit Card Dispute" },
-  { label: "ADC", slug: null, ttid: 3 },
-  { label: "Non API", slug: null, ttid: 4 },
+  // ADC cases have no fraud type: its filter buttons are case decisions
+  { label: "ADC", slug: "ADC", ttid: 3, title: "ADC Dispute", filterBy: "caseDecision" },
+  { label: "Non API", slug: "NonAPI", ttid: 4, title: "Non API Dispute" },
   { label: "BBKonnect", slug: "BBKonnect", ttid: 5, title: "BBKonnect Dispute" },
 ];
 
@@ -184,42 +186,33 @@ const RegionStrip = ({ rows }) => {
   if (!total) return null;
   return (
     <div className={`${styles.card} ${styles.regionStrip}`}>
-      <span className={styles.regionTitle}>Disputes by Region</span>
       <div className={styles.regionBody}>
       <div className={styles.regionBar}>
         {list.map((r, i) => {
           const color = CHART_COLORS[i % CHART_COLORS.length];
           const share = ((Number(r.disputes) / total) * 100).toFixed(1);
           return (
-            <Tooltip key={r.name} title={`${r.name}: ${formatCount(r.disputes)} (${share}%)`}>
-              <div
+            <div
+              key={r.name}
                 className={`${styles.regionBlock} ${LIGHT_COLORS.includes(color) ? styles.regionBlockLight : ""}`}
                 // width = share of the disputes; colour = chart palette
                 style={{ flexGrow: Number(r.disputes), backgroundColor: color }}
               >
-                {/* a narrow block has room for the count only; the legend names it */}
-                {share >= 15 ? <span className={styles.regionName}>{r.name}</span> : null}
-                {share >= 4 ? <span className={styles.regionValue}>{formatCount(r.disputes)}</span> : null}
+                {/* name, then count with its percentage; a narrow block drops what doesn't fit */}
+                {share >= 18 ? <span className={styles.regionName}>{r.name}</span> : null}
+                {share >= 10 ? (
+                  <span className={styles.regionValue}>{`${formatCount(r.disputes)} (${share}%)`}</span>
+                ) : share >= 3 ? (
+                  // too narrow for one line: count above, percentage below
+                  <span className={`${styles.regionValue} ${styles.regionStacked}`}>
+                    <span>{formatCount(r.disputes)}</span>
+                    <span>{share}%</span>
+                  </span>
+                ) : null}
               </div>
-            </Tooltip>
           );
         })}
       </div>
-      <ul className={styles.legend}>
-        {list.map((r, i) => (
-          <li key={r.name} className={styles.legendItem}>
-            <span
-              className={styles.legendSwatch}
-              // the block's colour, from the chart palette
-              style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }}
-            />
-            <span className={styles.legendName}>{r.name}</span>
-            <span className={styles.legendValue}>
-              {formatCount(r.disputes)} ({((Number(r.disputes) / total) * 100).toFixed(1)}%)
-            </span>
-          </li>
-        ))}
-      </ul>
       </div>
     </div>
   );
@@ -474,8 +467,9 @@ const SummaryView = ({ header, range, navigateTo }) => {
 
 const ChannelView = ({ header, tab, range, navigateTo }) => {
   const dispatch = useDispatch();
-  const [fraudTypeIDs, setFraudTypeIDs] = useState([]); // [] = Select all
+  const [fraudTypeIDs, setFraudTypeIDs] = useState([]); // [] = Select all (fraud types or case decisions)
   const [state, run] = useDashboardData();
+  const byDecision = tab.filterBy === "caseDecision";
 
   const load = (background) =>
     run(
@@ -484,7 +478,7 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
           TTID: tab.ttid,
           FromDate: range.FromDate,
           ToDate: range.ToDate,
-          FraudTypeIDs: fraudTypeIDs,
+          ...(byDecision ? { CaseDecisionIDs: fraudTypeIDs } : { FraudTypeIDs: fraudTypeIDs }),
         })
       ),
       background,
@@ -496,7 +490,14 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
   );
 
   const { data, loading, error } = state;
-  const fraudTypes = (data && data.fraudTypes) || [];
+  // The filter buttons: fraud types, or case decisions for ADC -> { id, name }
+  const fraudTypes = useMemo(
+    () =>
+      byDecision
+        ? ((data && data.caseDecisions) || []).map((d) => ({ ftid: d.cdeid, name: d.name }))
+        : (data && data.fraudTypes) || [],
+    [data, byDecision]
+  );
 
   // Drop selected types that are no longer in the date range.
   useEffect(() => {
@@ -519,6 +520,10 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
   const fraudTypeItems = useMemo(() => toItems(data && data.byFraudType), [data]);
   const decisionItems = useMemo(() => toItems(data && data.byCaseDecision), [data]);
   const receivedItems = useMemo(() => toItems(data && data.byCaseReceivedChannel), [data]);
+  const sourceItems = useMemo(() => toItems(data && data.bySource), [data]);
+  const registrationItems = useMemo(() => toItems(data && data.byRegistration), [data]);
+  const quarterChartOption = useMemo(() => quarterOption(data ? data.disputesByQuarter : []), [data]);
+  const branchesOption = useMemo(() => topCitiesOption(data ? data.topBranches : []), [data]);
 
   return (
     <ViewFrame
@@ -593,16 +598,38 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
               </Panel>
             </div>
           </div>
+          <div className={styles.pair}>
+            <Panel title="Quarter wise Comparison">
+              <Chart
+                hasData={hasAny(data.disputesByQuarter, "disputes")}
+                option={quarterChartOption}
+                className={styles.chartBar}
+              />
+            </Panel>
+            <Panel title="Branch wise - Top 5 Branches">
+              <Chart
+                hasData={hasAny(data.topBranches, "disputes")}
+                option={branchesOption}
+                className={styles.chartBar}
+              />
+            </Panel>
+          </div>
           <div className={styles.donuts}>
-            <Panel title="by Fraud Type">
-              <DonutChart items={fraudTypeItems} />
-            </Panel>
-            <Panel title="by Case Decision">
-              <DonutChart items={decisionItems} />
-            </Panel>
-            <Panel title="by Case Received Channel">
-              <DonutChart items={receivedItems} />
-            </Panel>
+            {[
+              ["by Fraud Type", fraudTypeItems],
+              ["by Case Decision", decisionItems],
+              ["by Case Received Channel", receivedItems],
+              ["by Source", sourceItems],
+              ["New Vs Old Registration", registrationItems],
+            ]
+              // a donut with nothing to show (e.g. ADC has no fraud type, Non API
+              // has no case decision: only "Not Specified") is left out
+              .filter(([, items]) => items.some((i) => i.value > 0 && i.name !== "Not Specified"))
+              .map(([title, items]) => (
+                <Panel key={title} title={title}>
+                  <DonutChart items={items} />
+                </Panel>
+              ))}
           </div>
         </>
       ) : null}

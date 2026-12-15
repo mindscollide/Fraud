@@ -107,6 +107,8 @@ const SystemAdminRouteData = [
   { component: DataVisualization, path: "DataVisualization", ttid: 12 },
   { component: DataVisualization, path: "DataVisualization/CreditCard", ttid: 1 },
   { component: DataVisualization, path: "DataVisualization/DebitCard", ttid: 2 },
+  { component: DataVisualization, path: "DataVisualization/ADC", ttid: 3 },
+  { component: DataVisualization, path: "DataVisualization/NonAPI", ttid: 4 },
   { component: DataVisualization, path: "DataVisualization/BBKonnect", ttid: 5 },
   {
     component: PendingDeletionApprovals,
@@ -598,6 +600,8 @@ const MISManagerRouteData = [
   { component: DataVisualization, path: "DataVisualization", ttid: 12 },
   { component: DataVisualization, path: "DataVisualization/CreditCard", ttid: 1 },
   { component: DataVisualization, path: "DataVisualization/DebitCard", ttid: 2 },
+  { component: DataVisualization, path: "DataVisualization/ADC", ttid: 3 },
+  { component: DataVisualization, path: "DataVisualization/NonAPI", ttid: 4 },
   { component: DataVisualization, path: "DataVisualization/BBKonnect", ttid: 5 },
 ];
 
