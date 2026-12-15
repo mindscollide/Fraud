@@ -196,18 +196,19 @@ const RegionStrip = ({ rows }) => {
               key={r.name}
                 className={`${styles.regionBlock} ${LIGHT_COLORS.includes(color) ? styles.regionBlockLight : ""}`}
                 // width = share of the disputes; colour = chart palette
-                style={{ flexGrow: Number(r.disputes), backgroundColor: color }}
+                style={{
+                  flexGrow: Number(r.disputes),
+                  backgroundColor: color,
+                  // a block of 3%+ never gets narrower than its own text
+                  minWidth: share >= 3 ? "max-content" : undefined,
+                }}
+                title={`${r.name}: ${formatCount(r.disputes)} (${share}%)`}
               >
-                {/* name, then count with its percentage; a narrow block drops what doesn't fit */}
-                {share >= 18 ? <span className={styles.regionName}>{r.name}</span> : null}
-                {share >= 10 ? (
+                {/* name, then count with its percentage, on one line like every block;
+                    a block of 3%+ is kept wide enough to show both */}
+                {share >= 3 ? <span className={styles.regionName}>{r.name}</span> : null}
+                {share >= 3 ? (
                   <span className={styles.regionValue}>{`${formatCount(r.disputes)} (${share}%)`}</span>
-                ) : share >= 3 ? (
-                  // too narrow for one line: count above, percentage below
-                  <span className={`${styles.regionValue} ${styles.regionStacked}`}>
-                    <span>{formatCount(r.disputes)}</span>
-                    <span>{share}%</span>
-                  </span>
                 ) : null}
               </div>
           );
