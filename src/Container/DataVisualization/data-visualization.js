@@ -178,10 +178,21 @@ const Kpis = ({ data }) => (
 // region, each block as wide as its share of the disputes, with the region
 // name and count inside ("Central 12,127 | North 7,224 | South 3,246").
 // "Not Specified" is kept as its own block so the blocks add up to the total.
-// `rows` = byRegion, highest first; hidden when there's none.
+// `rows` = byRegion (shown in REGION_ORDER); hidden when there's none.
 const LIGHT_COLORS = ["#F0BA94", "#F7D3B8", "#FCE3D2", "#BFBFBF"];
+// Fixed order (and so a fixed colour per region) wherever the strip is shown;
+// a region not in this list goes after these, in the order it arrived.
+const REGION_ORDER = ["Central", "North", "South", "East", "West", "Not Specified"];
+const regionRank = (name) => {
+  const i = REGION_ORDER.findIndex((n) => n.toLowerCase() === String(name || "").trim().toLowerCase());
+  return i === -1 ? REGION_ORDER.length : i;
+};
 const RegionStrip = ({ rows }) => {
-  const list = (rows || []).filter((r) => Number(r.disputes) > 0);
+  const list = (rows || [])
+    .filter((r) => Number(r.disputes) > 0)
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => regionRank(a.r.name) - regionRank(b.r.name) || a.i - b.i)
+    .map(({ r }) => r);
   const total = list.reduce((sum, r) => sum + Number(r.disputes), 0);
   if (!total) return null;
   return (
@@ -373,7 +384,9 @@ const SummaryView = ({ header, range, navigateTo }) => {
   }, [all, view, selectedYear, range]);
   const yearOption = useMemo(() => disputesTrendOption(trend, selectedYear), [trend, selectedYear]);
   const channelItems = useMemo(() => toItems(view && view.channels), [view]);
-  const lastSixOption = useMemo(() => resolvedOption(view && view.lastSixMonths), [view]);
+  // Resolved vs Unresolved for the selected range/year (older backends sent it as lastSixMonths)
+  const resolved = view && (view.resolvedUnresolved || view.lastSixMonths);
+  const resolvedChartOption = useMemo(() => resolvedOption(resolved), [resolved]);
   const segmentation = view && view.segmentationByYear;
   const segmentOption = useMemo(() => segmentationOption(segmentation), [segmentation]);
   const segmentYears = (segmentation && segmentation.years) || [];
@@ -433,13 +446,10 @@ const SummaryView = ({ header, range, navigateTo }) => {
                   }}
                 />
               </Panel>
-              <Panel title="Last 6 months">
+              <Panel title="Resolved vs Unresolved">
                 <Chart
-                  hasData={
-                    !!view.lastSixMonths &&
-                    Number(view.lastSixMonths.resolved) + Number(view.lastSixMonths.unresolved) > 0
-                  }
-                  option={lastSixOption}
+                  hasData={!!resolved && Number(resolved.resolved) + Number(resolved.unresolved) > 0}
+                  option={resolvedChartOption}
                   className={styles.chartSmall}
                 />
               </Panel>
@@ -472,41 +482,72 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
   const [state, run] = useDashboardData();
   const byDecision = tab.filterBy === "caseDecision";
 
-  const load = (background) =>
-    run(
-      dispatch(
-        fetchDashboardChannel({
-          TTID: tab.ttid,
-          FromDate: range.FromDate,
-          ToDate: range.ToDate,
-          ...(byDecision ? { CaseDecisionIDs: fraudTypeIDs } : { FraudTypeIDs: fraudTypeIDs }),
-        })
-      ),
-      background,
-      (r) => r.data
-    );
+  // Year filter, as on the Summary: it belongs to the date range it was
+  // picked in, so a new range clears it.
+  const rangeKey = `${range.FromDate}-${range.ToDate}`;
+  const [yearPick, setYearPick] = useState({ rangeKey, year: null });
+  const selectedYear = yearPick.rangeKey === rangeKey ? yearPick.year : null;
+  const setSelectedYear = (update) =>
+    setYearPick((prev) => {
+      const current = prev.rangeKey === rangeKey ? prev.year : null;
+      return { rangeKey, year: typeof update === "function" ? update(current) : update };
+    });
+  const yearRange = (year) => ({
+    FromDate: [`${year}0101`, range.FromDate].filter(Boolean).sort().pop(),
+    ToDate: [`${year}1231`, range.ToDate].filter(Boolean).sort()[0],
+  });
+
+  const request = (dates) =>
+    fetchDashboardChannel({
+      TTID: tab.ttid,
+      FromDate: dates.FromDate,
+      ToDate: dates.ToDate,
+      ...(byDecision ? { CaseDecisionIDs: fraudTypeIDs } : { FraudTypeIDs: fraudTypeIDs }),
+    });
+
+  // Year selected: the year line still shows every year in the range, the
+  // rest of the page shows the selected year. Both calls run together.
+  const load = (background) => {
+    const calls = [dispatch(request(range))];
+    if (selectedYear) calls.push(dispatch(request(yearRange(selectedYear))));
+    const promise = Promise.all(calls).then(([whole, year]) => {
+      if (!whole.ok) return whole;
+      if (year && !year.ok) return year;
+      return { ok: true, data: { all: whole.data, view: (year || whole).data } };
+    });
+    return run(promise, background, (r) => r.data);
+  };
   const refresh = usePolling(
     load,
-    `${tab.ttid}-${range.FromDate}-${range.ToDate}-${fraudTypeIDs.join(",")}`
+    `${tab.ttid}-${rangeKey}-${fraudTypeIDs.join(",")}-${selectedYear}`
   );
 
-  const { data, loading, error } = state;
+  const onYearClick = (params) => {
+    const year = Number(params.name);
+    if (!year || trend.monthly) return;
+    setSelectedYear((prev) => (prev === year ? null : year));
+  };
+
+  const { data: loaded, loading, error } = state;
+  const data = loaded && loaded.view;
+  const all = loaded && loaded.all;
   // The filter buttons: fraud types, or case decisions for ADC -> { id, name }
+  // (from the whole range, so the buttons don't change when a year is picked)
   const fraudTypes = useMemo(
     () =>
       byDecision
-        ? ((data && data.caseDecisions) || []).map((d) => ({ ftid: d.cdeid, name: d.name }))
-        : (data && data.fraudTypes) || [],
-    [data, byDecision]
+        ? ((all && all.caseDecisions) || []).map((d) => ({ ftid: d.cdeid, name: d.name }))
+        : (all && all.fraudTypes) || [],
+    [all, byDecision]
   );
 
   // Drop selected types that are no longer in the date range.
   useEffect(() => {
-    if (!data || !fraudTypeIDs.length) return;
+    if (!all || !fraudTypeIDs.length) return;
     const present = new Set(fraudTypes.map((f) => f.ftid));
     const kept = fraudTypeIDs.filter((id) => present.has(id));
     if (kept.length !== fraudTypeIDs.length) setFraudTypeIDs(kept);
-  }, [data]);
+  }, [all]);
 
   const toggleType = (ftid) =>
     setFraudTypeIDs((prev) => {
@@ -515,10 +556,27 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
       return next.length === fraudTypes.length ? [] : next;
     });
 
-  const trend = useMemo(() => disputesTrend(data, range), [data, range]);
-  const yearOption = useMemo(() => disputesTrendOption(trend), [trend]);
+  // A one-year range shows months. A picked year drills down to its months.
+  const trend = useMemo(() => {
+    if (selectedYear && data) {
+      const drill = disputesTrend(data, yearRange(selectedYear));
+      if (drill.monthly) return drill;
+    }
+    return disputesTrend(all, range);
+  }, [all, data, selectedYear, range]);
+  const yearOption = useMemo(() => disputesTrendOption(trend, selectedYear), [trend, selectedYear]);
   const citiesOption = useMemo(() => topCitiesOption(data ? data.topCities : []), [data]);
   const fraudTypeItems = useMemo(() => toItems(data && data.byFraudType), [data]);
+  // Resolved vs Unresolved for the selected range. Until the backend sends
+  // `resolvedUnresolved` on the channel call, derive it: Case Closed TAT counts
+  // the resolved cases, the rest of the total is unresolved.
+  const resolved = useMemo(() => {
+    if (!data) return null;
+    if (data.resolvedUnresolved) return data.resolvedUnresolved;
+    const done = Number(data.caseClosedTAT && data.caseClosedTAT.totalCases) || 0;
+    return { resolved: done, unresolved: Math.max(0, (Number(data.totalDisputes) || 0) - done) };
+  }, [data]);
+  const resolvedChartOption = useMemo(() => resolvedOption(resolved), [resolved]);
   const decisionItems = useMemo(() => toItems(data && data.byCaseDecision), [data]);
   const receivedItems = useMemo(() => toItems(data && data.byCaseReceivedChannel), [data]);
   const sourceItems = useMemo(() => toItems(data && data.bySource), [data]);
@@ -534,6 +592,13 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
       hasData={!!data}
       generatedAt={data && data.generatedAt}
       onRefresh={refresh}
+      filters={
+        selectedYear ? (
+          <button type="button" className={styles.yearChip} onClick={() => setSelectedYear(null)}>
+            Year {selectedYear} <CloseOutlined />
+          </button>
+        ) : null
+      }
       heading={
         <div className={styles.channelHeading}>
           <Tooltip title="Back to Summary">
@@ -571,11 +636,16 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
             <div className={styles.column}>
               <Kpis data={data} />
               <RegionStrip rows={data.byRegion} />
-              <Panel title={trendTitle(trend)} className={styles.grow}>
+              <Panel
+                title={trendTitle(trend)}
+                className={styles.grow}
+                extra={trend.monthly ? null : <span className={styles.hint}>Click a year to filter</span>}
+              >
                 <Chart
                   hasData={hasAny(trend.rows, "disputes")}
                   option={yearOption}
-                  className={styles.chartLine}
+                  className={`${styles.chartLine} ${trend.monthly ? "" : styles.chartClickable}`}
+                  onEvents={{ axisClick: onYearClick }}
                 />
               </Panel>
             </div>
@@ -594,8 +664,12 @@ const ChannelView = ({ header, tab, range, navigateTo }) => {
               </Panel>
             </div>
             <div className={styles.column}>
-              <Panel title="Aging" className={styles.grow}>
-                <BucketTable buckets={data.aging} />
+              <Panel title="Resolved vs Unresolved" className={styles.grow}>
+                <Chart
+                  hasData={!!resolved && Number(resolved.resolved) + Number(resolved.unresolved) > 0}
+                  option={resolvedChartOption}
+                  className={styles.chartSmall}
+                />
               </Panel>
             </div>
           </div>

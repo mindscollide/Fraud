@@ -125,7 +125,7 @@ export const donutOption = (items = []) => ({
   series: [
     {
       type: "pie",
-      radius: ["36%", "56%"],
+      radius: ["33%", "51%"],
       center: ["50%", "50%"],
       avoidLabelOverlap: true,
       minShowLabelAngle: 14,
@@ -140,16 +140,16 @@ export const donutOption = (items = []) => ({
         formatter: (p) => `${formatShort(p.value)}\n(${p.percent}%)`,
       },
       // the line leaves the ring with room, so the text never touches it
-      labelLine: { length: 14, length2: 8, minTurnAngle: 120 },
+      labelLine: { length: 10, length2: 6, minTurnAngle: 120 },
       data: items.map((i) => ({ name: i.name, value: num(i.value) })),
     },
   ],
 });
 
-// Last 6 months: Resolved vs Unresolved.
-export const resolvedOption = (lastSixMonths) => {
-  const resolved = num(lastSixMonths && lastSixMonths.resolved);
-  const unresolved = num(lastSixMonths && lastSixMonths.unresolved);
+// Resolved vs Unresolved for the selected date range.
+export const resolvedOption = (counts) => {
+  const resolved = num(counts && counts.resolved);
+  const unresolved = num(counts && counts.unresolved);
   return {
     textStyle: baseText,
     grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
