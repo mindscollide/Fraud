@@ -181,6 +181,9 @@ export const resolvedOption = (counts) => {
 
 // Disputes Segmentation by Year: horizontal stacked bars, one row per year,
 // one segment per channel, the year's total at the end of each bar.
+// palette indexes too light for white text (peach, grey, pale tints)
+const LIGHT_FILLS = new Set([2, 4, 5, 8, 9]);
+
 export const segmentationOption = (segmentation) => {
   const years = ((segmentation && segmentation.years) || []).map((y) => `${y}`);
   const series = (segmentation && segmentation.series) || [];
@@ -216,18 +219,19 @@ export const segmentationOption = (segmentation) => {
     xAxis: valueAxis(),
     yAxis: categoryAxis(years, { inverse: true }),
     series: [
-      ...series.map((s) => ({
+      ...series.map((s, si) => ({
         name: s.name,
         type: "bar",
         stack: "total",
         barMaxWidth: 26,
         label: {
           show: true,
-          color: "#FFFFFF",
+          // dark text on the light / grey palette colours, white on the dark ones
+          color: LIGHT_FILLS.has(si % CHART_COLORS.length) ? "#2F2F2F" : "#FFFFFF",
           fontFamily: FONT,
           fontSize: 10,
           // only label segments wide enough to hold the text
-          formatter: (p) => (num(p.value) / max >= 0.06 ? formatShort(p.value) : ""),
+          formatter: (p) => (num(p.value) / max >= 0.012 ? formatShort(p.value) : ""),
         },
         data: (s.data || []).map(num),
       })),
